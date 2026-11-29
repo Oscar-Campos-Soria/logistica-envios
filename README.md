@@ -23,7 +23,9 @@ Ver [AGENTS.md](AGENTS.md).
 ```
 logistica-envios/
 ├── Logistica.slnx
-├── Directory.Build.props          # Nullable, TreatWarningsAsErrors, docs XML
+├── Directory.Build.props          # Nullable, TreatWarningsAsErrors, docs XML, analizador
+├── Directory.Build.targets        # Quita el using implicito de System.Linq donde aplica el analizador
+├── BannedSymbols.txt              # Simbolos prohibidos (RS0030) para todo src/ excepto Benchmark
 ├── .editorconfig
 ├── AGENTS.md                      # Reglas permanentes
 ├── benchmark/
@@ -31,11 +33,10 @@ logistica-envios/
 ├── src/
 │   ├── Logistica.Estructuras/     # TDAs genericos desde cero
 │   │   ├── Contratos/             # IColaPrioridad, IPila, IDiccionario, IGrafo
-│   │   ├── Excepciones/           # EstructuraVaciaException, ...
-│   │   ├── Lineales/              # Pila, ListaEnlazada, ArregloDinamico
-│   │   ├── NoLineales/            # ColaPrioridad (heap), TablaHash, ABB, Grafo ponderado
-│   │   ├── Ordenamiento/          # QuickSort
-│   │   └── BannedSymbols.txt
+│   │   ├── Excepciones/           # EstructuraDatosException y derivadas
+│   │   ├── Lineales/              # ArregloDinamico, ListaEnlazada (+NodoLista), Pila
+│   │   ├── NoLineales/            # ColaPrioridad (monticulo binario minimo); pendientes: TablaHash, ABB, Grafo
+│   │   └── Ordenamiento/          # QuickSort
 │   ├── Logistica.Dominio/         # Paquete, Cliente, Pedido, NodoDistribucion, ConexionVial, Vehiculo
 │   │   ├── Entidades/
 │   │   └── Enumeraciones/         # Prioridad, EstadoPedido, TipoNodo
@@ -44,8 +45,7 @@ logistica-envios/
 │   │   ├── Auditoria/             # Deshacer (Pila)
 │   │   ├── Catalogo/              # Catalogo de guias (TablaHash / ABB)
 │   │   ├── Ruteo/                 # Rutas optimas (Grafo)
-│   │   ├── AsignacionCarga/       # Asignacion de carga a vehiculos
-│   │   └── BannedSymbols.txt
+│   │   └── AsignacionCarga/       # Asignacion de carga a vehiculos
 │   ├── Logistica.Consola/         # Menu interactivo
 │   │   └── Menus/
 │   └── Logistica.Benchmark/       # Banco de pruebas -> CSV

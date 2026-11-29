@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    En los proyectos con analizador anti-colecciones se quita el "global using System.Linq"
+    implicito, para que los metodos de extension de LINQ ni siquiera queden a la mano.
+    Va en .targets (no en .props) porque el SDK agrega los usings implicitos despues de los .props.
+  -->
+  <ItemGroup Condition="'$(AplicarAnalizadorColecciones)' == 'true'">
+    <Using Remove="System.Linq" />
+  </ItemGroup>
+
+</Project>

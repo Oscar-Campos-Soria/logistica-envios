@@ -8,14 +8,34 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <!-- Clasificacion de proyectos. -->
+  <PropertyGroup>
+    <EsProyectoDePruebas>$(MSBuildProjectName.EndsWith('.Tests'))</EsProyectoDePruebas>
+    <!-- Benchmark y Tests pueden usar colecciones nativas para comparar o verificar. -->
+    <AplicarAnalizadorColecciones>true</AplicarAnalizadorColecciones>
+    <AplicarAnalizadorColecciones Condition="'$(EsProyectoDePruebas)' == 'true' Or '$(MSBuildProjectName)' == 'Logistica.Benchmark'">false</AplicarAnalizadorColecciones>
+  </PropertyGroup>
+
   <!-- Proyectos de produccion (src/): documentacion XML obligatoria. -->
-  <PropertyGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
+  <PropertyGroup Condition="'$(EsProyectoDePruebas)' != 'true'">
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <!-- Proyectos de prueba: no se exige comentario XML en cada miembro publico. -->
-  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+  <PropertyGroup Condition="'$(EsProyectoDePruebas)' == 'true'">
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+
+  <!--
+    Analizador anti-colecciones: el build FALLA (RS0030) si se usa un simbolo de BannedSymbols.txt.
+    Se aplica a todos los proyectos de src/ excepto Logistica.Benchmark.
+  -->
+  <ItemGroup Condition="'$(AplicarAnalizadorColecciones)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="[5.6.0]">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
 
 </Project>

@@ -15,7 +15,8 @@ Todo agente (humano o IA) que modifique este repositorio DEBE cumplir estas regl
 - Se permiten las interfaces `IEnumerable<T>`, `IEnumerator<T>`, `IComparer<T>`, `IEqualityComparer<T>`
   y `Comparer<T>.Default` / `EqualityComparer<T>.Default` (no son colecciones).
 - Excepcion: `tests/` y `src/Logistica.Benchmark` pueden usar colecciones nativas SOLO para comparar o verificar.
-- La regla se refuerza con `Microsoft.CodeAnalysis.BannedApiAnalyzers` (`BannedSymbols.txt`, error `RS0030`).
+- La regla se refuerza con `Microsoft.CodeAnalysis.BannedApiAnalyzers` (error `RS0030`): un solo
+  `BannedSymbols.txt` en la raiz, aplicado desde `Directory.Build.props` a todo `src/` excepto Benchmark.
   Nunca se elimina ni se debilita ese archivo, ni se suprime `RS0030` con `#pragma` o `NoWarn`.
 
 ## 2. Idioma y nombres
@@ -32,9 +33,12 @@ Todo agente (humano o IA) que modifique este repositorio DEBE cumplir estas regl
 
 ## 4. Manejo de errores
 
-- Toda operacion invalida lanza una excepcion propia (p. ej. `EstructuraVaciaException`,
-  `ClaveNoEncontradaException`, `IndiceFueraDeRangoException`) definida en
+- Toda operacion invalida para el ESTADO de la estructura lanza una excepcion propia que hereda de
+  `EstructuraDatosException` (p. ej. `EstructuraVaciaException`, `DesbordamientoException`,
+  `ClaveDuplicadaException`, `ClaveNoEncontradaException`, `ElementoNoEncontradoException`), definida en
   `src/Logistica.Estructuras/Excepciones`. Nunca se devuelve `null` ni valores centinela para senalar error.
+- Los ARGUMENTOS invalidos usan las excepciones estandar de .NET: `ArgumentOutOfRangeException`
+  (indices, capacidades) y `ArgumentNullException`.
 - Los metodos `Intentar...(out ...)` son la unica alternativa sin excepcion y devuelven `bool`.
 
 ## 5. Pruebas

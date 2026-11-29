@@ -14,7 +14,7 @@ public interface IDiccionario<TClave, TValor>
     where TClave : notnull
 {
     /// <summary>Numero de pares almacenados. Tiempo O(1), espacio O(1).</summary>
-    int Cantidad { get; }
+    int Contar { get; }
 
     /// <summary>Indica si el diccionario no contiene pares. Tiempo O(1), espacio O(1).</summary>
     bool EstaVacia { get; }
