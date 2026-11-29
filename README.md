@@ -1,0 +1,96 @@
+# Logistica de Envios
+
+## Descripcion
+
+Plataforma de consola en C#/.NET 10 para administrar envios, almacen/inventario, despacho priorizado
+de pedidos y calculo de rutas optimas de distribucion. Proyecto escolar (TecNM) de Estructura de Datos
+e Ingenieria de Software.
+
+Requisito central: **todas las estructuras de datos se implementan desde cero** (nodos enlazados y
+arreglos propios). En la logica de estructuras y servicios esta prohibido usar colecciones nativas
+de .NET (`List<T>`, `Dictionary<,>`, `PriorityQueue<,>`, LINQ, `Array.Sort`, etc.). La regla se
+verifica en compilacion con `Microsoft.CodeAnalysis.BannedApiAnalyzers` (error `RS0030`).
+Ver [AGENTS.md](AGENTS.md).
+
+## Requerimientos
+
+- .NET SDK 10.0.400 o superior (`net10.0`).
+- Probado en Fedora 44 con VS Code.
+- Requerimientos funcionales detallados: Pendiente.
+
+## Arquitectura
+
+```
+logistica-envios/
+├── Logistica.slnx
+├── Directory.Build.props          # Nullable, TreatWarningsAsErrors, docs XML
+├── .editorconfig
+├── AGENTS.md                      # Reglas permanentes
+├── benchmark/
+│   └── resultados/                # CSV exportados por el benchmark (se versionan)
+├── src/
+│   ├── Logistica.Estructuras/     # TDAs genericos desde cero
+│   │   ├── Contratos/             # IColaPrioridad, IPila, IDiccionario, IGrafo
+│   │   ├── Excepciones/           # EstructuraVaciaException, ...
+│   │   ├── Lineales/              # Pila, ListaEnlazada, ArregloDinamico
+│   │   ├── NoLineales/            # ColaPrioridad (heap), TablaHash, ABB, Grafo ponderado
+│   │   ├── Ordenamiento/          # QuickSort
+│   │   └── BannedSymbols.txt
+│   ├── Logistica.Dominio/         # Paquete, Cliente, Pedido, NodoDistribucion, ConexionVial, Vehiculo
+│   │   ├── Entidades/
+│   │   └── Enumeraciones/         # Prioridad, EstadoPedido, TipoNodo
+│   ├── Logistica.Servicios/       # Logica de negocio
+│   │   ├── Despacho/              # Despacho priorizado (ColaPrioridad)
+│   │   ├── Auditoria/             # Deshacer (Pila)
+│   │   ├── Catalogo/              # Catalogo de guias (TablaHash / ABB)
+│   │   ├── Ruteo/                 # Rutas optimas (Grafo)
+│   │   ├── AsignacionCarga/       # Asignacion de carga a vehiculos
+│   │   └── BannedSymbols.txt
+│   ├── Logistica.Consola/         # Menu interactivo
+│   │   └── Menus/
+│   └── Logistica.Benchmark/       # Banco de pruebas -> CSV
+│       └── Escenarios/
+└── tests/
+    └── Logistica.Tests/           # xUnit
+```
+
+Dependencias entre proyectos:
+
+| Proyecto    | Referencia a                  |
+|-------------|-------------------------------|
+| Dominio     | Estructuras                   |
+| Servicios   | Dominio, Estructuras          |
+| Consola     | Servicios                     |
+| Benchmark   | Estructuras, Dominio          |
+| Tests       | Todos los proyectos de `src/` |
+
+Decisiones de diseno y diagramas: Pendiente.
+
+## Compilacion y ejecucion
+
+```bash
+dotnet build Logistica.slnx
+dotnet run --project src/Logistica.Consola
+```
+
+Uso del menu: Pendiente.
+
+## Pruebas
+
+```bash
+dotnet test Logistica.slnx
+```
+
+Cobertura y listado de casos por estructura: Pendiente.
+
+## Benchmark
+
+```bash
+dotnet run --project src/Logistica.Benchmark -c Release
+```
+
+Escenarios, formato del CSV y analisis de resultados: Pendiente.
+
+## Autor
+
+Oscar Campos Soria

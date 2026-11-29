@@ -1,0 +1,80 @@
+// Simbolos prohibidos (Microsoft.CodeAnalysis.BannedApiAnalyzers -> diagnostico RS0030).
+// Regla del proyecto: toda estructura se implementa desde cero; solo se permiten T[] y clases propias.
+// Formato: <IdDocumentacion>;<Mensaje>. Comentarios con //.
+// Los metodos se prohiben por sobrecarga (el ID sin parametros solo cubre la sobrecarga sin parametros).
+// Nota: NO se prohiben las interfaces IEnumerable<T>, IEnumerator<T>, IComparer<T>,
+// IEqualityComparer<T>, Comparer<T> ni EqualityComparer<T>: no son colecciones y se
+// necesitan para foreach y comparaciones genericas en las estructuras propias.
+
+// --- System.Collections.Generic ---
+T:System.Collections.Generic.List`1;Prohibido: usa ArregloDinamico/ListaEnlazada propias
+T:System.Collections.Generic.Dictionary`2;Prohibido: usa TablaHash propia
+T:System.Collections.Generic.HashSet`1;Prohibido: usa TablaHash propia
+T:System.Collections.Generic.Queue`1;Prohibido: usa una cola propia
+T:System.Collections.Generic.Stack`1;Prohibido: usa Pila propia
+T:System.Collections.Generic.PriorityQueue`2;Prohibido: usa ColaPrioridad (heap) propia
+T:System.Collections.Generic.SortedDictionary`2;Prohibido: usa ArbolBinarioBusqueda propio
+T:System.Collections.Generic.SortedSet`1;Prohibido: usa ArbolBinarioBusqueda propio
+T:System.Collections.Generic.SortedList`2;Prohibido: usa estructuras propias
+T:System.Collections.Generic.LinkedList`1;Prohibido: usa ListaEnlazada propia
+T:System.Collections.Generic.LinkedListNode`1;Prohibido: usa ListaEnlazada propia
+T:System.Collections.Generic.CollectionExtensions;Prohibido: extensiones de colecciones nativas
+
+// --- System.Collections (no genericas) ---
+T:System.Collections.ArrayList;Prohibido: usa ArregloDinamico propio
+T:System.Collections.Hashtable;Prohibido: usa TablaHash propia
+T:System.Collections.Queue;Prohibido: usa una cola propia
+T:System.Collections.Stack;Prohibido: usa Pila propia
+T:System.Collections.SortedList;Prohibido: usa estructuras propias
+T:System.Collections.BitArray;Prohibido: usa estructuras propias
+
+// --- Espacios de nombres completos de colecciones ---
+N:System.Collections.Concurrent;Prohibido: colecciones concurrentes nativas
+N:System.Collections.Immutable;Prohibido: colecciones inmutables nativas
+N:System.Collections.Frozen;Prohibido: colecciones congeladas nativas
+N:System.Collections.ObjectModel;Prohibido: colecciones ObjectModel nativas
+N:System.Collections.Specialized;Prohibido: colecciones especializadas nativas
+
+// --- LINQ ---
+T:System.Linq.Enumerable;Prohibido: LINQ (OrderBy, Where, Select, ToList...)
+T:System.Linq.Queryable;Prohibido: LINQ
+T:System.Linq.ParallelEnumerable;Prohibido: PLINQ
+
+// --- Ordenamiento / busqueda nativos (todas las sobrecargas de .NET 10) ---
+M:System.Array.Sort(System.Array);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Array);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Int32,System.Int32);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Array,System.Int32,System.Int32);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Collections.IComparer);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Array,System.Collections.IComparer);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Int32,System.Int32,System.Collections.IComparer);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort(System.Array,System.Array,System.Int32,System.Int32,System.Collections.IComparer);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``1(``0[]);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``2(``0[],``1[]);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``1(``0[],System.Int32,System.Int32);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``2(``0[],``1[],System.Int32,System.Int32);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``1(``0[],System.Collections.Generic.IComparer{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``2(``0[],``1[],System.Collections.Generic.IComparer{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``1(``0[],System.Int32,System.Int32,System.Collections.Generic.IComparer{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``2(``0[],``1[],System.Int32,System.Int32,System.Collections.Generic.IComparer{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.Sort``1(``0[],System.Comparison{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.Array.BinarySearch(System.Array,System.Object);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch(System.Array,System.Int32,System.Int32,System.Object);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch(System.Array,System.Object,System.Collections.IComparer);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch(System.Array,System.Int32,System.Int32,System.Object,System.Collections.IComparer);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch``1(``0[],``0);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch``1(``0[],``0,System.Collections.Generic.IComparer{``0});Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch``1(``0[],System.Int32,System.Int32,``0);Prohibido: implementa la busqueda binaria propia
+M:System.Array.BinarySearch``1(``0[],System.Int32,System.Int32,``0,System.Collections.Generic.IComparer{``0});Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.Sort``1(System.Span{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.Sort``2(System.Span{``0},``1);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.Sort``1(System.Span{``0},System.Comparison{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.Sort``2(System.Span{``0},System.Span{``1});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.Sort``3(System.Span{``0},System.Span{``1},``2);Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.Sort``2(System.Span{``0},System.Span{``1},System.Comparison{``0});Prohibido: usa Ordenamiento.QuickSort propio
+M:System.MemoryExtensions.BinarySearch``1(System.Span{``0},System.IComparable{``0});Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.BinarySearch``2(System.Span{``0},``1);Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.BinarySearch``2(System.Span{``0},``0,``1);Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.BinarySearch``1(System.ReadOnlySpan{``0},System.IComparable{``0});Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.BinarySearch``2(System.ReadOnlySpan{``0},``1);Prohibido: implementa la busqueda binaria propia
+M:System.MemoryExtensions.BinarySearch``2(System.ReadOnlySpan{``0},``0,``1);Prohibido: implementa la busqueda binaria propia

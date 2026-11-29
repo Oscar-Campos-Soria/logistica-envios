@@ -1,0 +1,45 @@
+# ===== .NET =====
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+
+# ===== Pruebas y cobertura =====
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.trx
+
+# ===== Benchmark =====
+# Los CSV de benchmark/resultados/ SI se versionan (evidencia para la rubrica).
+# Solo se ignoran los artefactos de BenchmarkDotNet, si se llegara a usar.
+BenchmarkDotNet.Artifacts/
+
+# ===== IDEs =====
+.vs/
+.idea/
+*.swp
+*~
+
+# VS Code: se ignora todo excepto la configuracion compartible.
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===== Sistema operativo =====
+.DS_Store
+Thumbs.db
