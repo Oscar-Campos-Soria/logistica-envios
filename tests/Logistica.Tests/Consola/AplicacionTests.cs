@@ -153,3 +153,18 @@ public class AplicacionTests
         Assert.True(consola.Errores.Count > 50, $"Solo {consola.Errores.Count} errores: la basura casi no se valido");
     }
 }
+
+public class DemoPendientesDeCargaTests
+{
+    [Fact]
+    public void Demo_Seccion5_AsignaLosFolios6Y8DespachadosEnLaSeccion3()
+    {
+        var consola = new ConsolaFalsa();
+
+        Aplicacion.Ejecutar(new[] { "--demo", "--sin-pausa" }, consola, new RelojFijo(Fabrica.FechaBase));
+
+        string seccion5 = consola.Salida[consola.Salida.IndexOf("--- 5.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 6.", StringComparison.Ordinal)];
+        Assert.Contains("Folio     6 ->", seccion5);
+        Assert.Contains("Folio     8 ->", seccion5);
+    }
+}

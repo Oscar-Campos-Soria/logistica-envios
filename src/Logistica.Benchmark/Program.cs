@@ -1,2 +1,6 @@
-﻿// Banco de pruebas que exportara resultados CSV a benchmark/resultados/. Pendiente.
-Console.WriteLine("Logistica de envios - benchmark pendiente de implementar.");
+using Logistica.Benchmark;
+
+// Banco de pruebas empirico. Mediciones validas solo en Release:
+//   dotnet run -c Release --project src/Logistica.Benchmark -- --escenario todos
+//   dotnet run -c Release --project src/Logistica.Benchmark -- --rapido --repeticiones 2 --salida /tmp/x
+return Banco.Ejecutar(args, Console.Out);

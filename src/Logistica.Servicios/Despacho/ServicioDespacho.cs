@@ -3,6 +3,7 @@ using Logistica.Dominio.Entidades;
 using Logistica.Dominio.Enumeraciones;
 using Logistica.Dominio.Excepciones;
 using Logistica.Estructuras.Excepciones;
+using Logistica.Estructuras.Lineales;
 using Logistica.Estructuras.NoLineales;
 using Logistica.Estructuras.NoLineales.Hash;
 using Logistica.Servicios.Comun;
@@ -22,6 +23,11 @@ namespace Logistica.Servicios.Despacho;
 /// en el buffer o en la cola, no se busca para sacarlo (el monticulo no permite borrar en medio de forma eficiente):
 /// se DESCARTA de forma perezosa cuando llega al frente (<see cref="PedidosDescartados"/>), igual que las entradas
 /// obsoletas de Dijkstra. Por eso <see cref="PendientesEnCola"/> puede incluir pedidos que se descartaran.</para>
+/// <para><b>Despachados pendientes de carga.</b> <see cref="DespacharSiguiente"/> saca el pedido del monticulo y lo deja
+/// en una <see cref="ListaEnlazada{T}"/> (usada como cola doble) hasta que la asignacion de carga lo sube a un vehiculo;
+/// asi un pedido despachado nunca queda "perdido". Se usa una lista doble y no una cola simple porque deshacer un
+/// despacho debe RETIRAR ese pedido (normalmente el ultimo) y revertir una asignacion debe devolverlo al FRENTE: ambas
+/// cosas son O(1) en la lista doble y no existen en una cola FIFO.</para>
 /// </remarks>
 public sealed class ServicioDespacho
 {
@@ -29,6 +35,7 @@ public sealed class ServicioDespacho
     private readonly IReloj _reloj;
     private readonly ColaPrioridad<Pedido, ClavePrioridadDespacho> _cola = new();
     private readonly TablaHash<long, Pedido> _activos = new();
+    private readonly ListaEnlazada<Pedido> _pendientesDeCarga = new();
 
     /// <summary>Crea el servicio con el buffer de recepcion elegido (estatico o dinamico).</summary>
     /// <param name="buffer">Buffer de recepcion.</param>
@@ -47,6 +54,10 @@ public sealed class ServicioDespacho
     /// <summary>Entradas en la cola de prioridad (incluye las que se descartaran perezosamente al llegar al frente).</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public int PendientesEnCola => _cola.Contar;
+
+    /// <summary>Pedidos ya despachados que esperan ser asignados a un vehiculo.</summary>
+    /// <remarks>Tiempo O(1), espacio O(1).</remarks>
+    public int PendientesDeCarga => _pendientesDeCarga.Contar;
 
     /// <summary>Pedidos descartados porque cambiaron de estado (p. ej. cancelados) mientras esperaban.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
@@ -127,6 +138,42 @@ public sealed class ServicioDespacho
     /// <exception cref="EstructuraVaciaException">Si no hay pedidos en la cola de despacho.</exception>
     public Pedido DespacharSiguiente()
     {
+        Pedido pedido = DespacharParaCarga();
+        _pendientesDeCarga.AgregarAlFinal(pedido); // queda esperando vehiculo
+        return pedido;
+    }
+
+    /// <summary>Copia de los despachados pendientes de carga, en el orden en que se atenderan.</summary>
+    /// <remarks>Tiempo O(p), espacio O(p).</remarks>
+    /// <returns>Arreglo nuevo.</returns>
+    public Pedido[] ObtenerPendientesDeCarga() => _pendientesDeCarga.ACopiaArreglo();
+
+    /// <summary>Primer despachado pendiente de carga, sin sacarlo.</summary>
+    /// <remarks>Tiempo O(1) (mas los que se descarten por haber cambiado de estado fuera del servicio), espacio O(1).</remarks>
+    /// <param name="pedido">Pedido; indefinido si devuelve <c>false</c>.</param>
+    /// <returns><c>true</c> si hay despachados pendientes de carga.</returns>
+    public bool IntentarVerSiguienteDeCarga([MaybeNullWhen(false)] out Pedido pedido)
+    {
+        while (!_pendientesDeCarga.EstaVacia && _pendientesDeCarga.VerPrimero().Estado != EstadoPedido.Despachado)
+        {
+            _pendientesDeCarga.EliminarPrimero();
+            PedidosDescartados++;
+        }
+
+        if (_pendientesDeCarga.EstaVacia)
+        {
+            pedido = null;
+            return false;
+        }
+
+        pedido = _pendientesDeCarga.VerPrimero();
+        return true;
+    }
+
+    /// <summary>Saca de la cola de prioridad el siguiente pedido y lo pasa a Despachado SIN dejarlo en pendientes de carga
+    /// (lo usa la asignacion, que lo sube al vehiculo en la misma operacion).</summary>
+    internal Pedido DespacharParaCarga()
+    {
         DescartarObsoletosDelFrente();
         if (_cola.EstaVacia)
         {
@@ -139,6 +186,30 @@ public sealed class ServicioDespacho
         FechaUltimoDespacho = _reloj.Ahora;
         return pedido;
     }
+
+    /// <summary>Saca el primer despachado pendiente de carga.</summary>
+    internal Pedido TomarSiguienteDeCarga() =>
+        IntentarVerSiguienteDeCarga(out _) ? _pendientesDeCarga.EliminarPrimero() : throw new EstructuraVaciaException("No hay pedidos despachados pendientes de carga.");
+
+    /// <summary>Devuelve un despachado al FRENTE de los pendientes de carga (revertir una asignacion).</summary>
+    internal void DevolverAlFrenteDeCarga(Pedido pedido)
+    {
+        if (pedido.Estado != EstadoPedido.Despachado)
+        {
+            throw new ReglaDeNegocioException($"Solo se devuelven a carga pedidos Despachados; el pedido {pedido.Folio} esta {pedido.Estado}.");
+        }
+
+        _pendientesDeCarga.AgregarAlInicio(pedido);
+    }
+
+    /// <summary>Indica si el pedido esta en pendientes de carga. O(p).</summary>
+    internal bool EstaPendienteDeCarga(Pedido pedido) => _pendientesDeCarga.Contiene(pedido);
+
+    /// <summary>Retira un pedido concreto de pendientes de carga (deshacer un despacho). O(p).</summary>
+    internal bool RetirarDePendientesDeCarga(Pedido pedido) => _pendientesDeCarga.Eliminar(pedido);
+
+    /// <summary>Agrega al final de pendientes de carga (restaurar si falla deshacer un despacho).</summary>
+    internal void RegresarAlFinalDeCarga(Pedido pedido) => _pendientesDeCarga.AgregarAlFinal(pedido);
 
     /// <summary>
     /// Devuelve a la cola un pedido que ya esta en <see cref="EstadoPedido.EnColaDespacho"/> (lo usa el deshacer de un
@@ -183,24 +254,35 @@ public sealed class ServicioDespacho
     }
 
     /// <summary>
-    /// Cancela un pedido que espera en el buffer (Registrado) o en la cola (EnColaDespacho). No se busca dentro del
-    /// monticulo: el pedido queda fisicamente donde estaba y se descartara al llegar al frente.
+    /// Cancela un pedido que espera en el buffer (Registrado), en la cola (EnColaDespacho) o en pendientes de carga
+    /// (Despachado). En el buffer y la cola no se busca dentro de la estructura: el pedido queda fisicamente donde estaba
+    /// y se descartara al llegar al frente. De pendientes de carga si se retira (lista enlazada, O(p)).
     /// </summary>
-    /// <remarks>Tiempo O(1) promedio, espacio O(1).</remarks>
+    /// <remarks>Tiempo O(1) promedio si esta en buffer o cola; O(p) si esta pendiente de carga. Espacio O(1).</remarks>
     /// <param name="folio">Folio del pedido.</param>
-    /// <param name="estadoAnterior">Estado que tenia (Registrado o EnColaDespacho); lo necesita el deshacer.</param>
+    /// <param name="estadoAnterior">Estado que tenia (Registrado, EnColaDespacho o Despachado); lo necesita el deshacer.</param>
     /// <returns>El pedido cancelado.</returns>
-    /// <exception cref="ClaveNoEncontradaException">Si el folio no esta en el buffer ni en la cola.</exception>
+    /// <exception cref="ClaveNoEncontradaException">Si el folio no esta en el buffer, la cola ni pendientes de carga.</exception>
     /// <exception cref="Dominio.Excepciones.TransicionEstadoInvalidaException">Si el pedido ya estaba cancelado.</exception>
     public Pedido Cancelar(long folio, out EstadoPedido estadoAnterior)
     {
-        if (!_activos.IntentarObtener(folio, out Pedido? pedido))
+        if (_activos.IntentarObtener(folio, out Pedido? pedido))
         {
-            throw new ClaveNoEncontradaException($"El pedido {folio} no esta en el buffer ni en la cola de despacho.");
+            estadoAnterior = pedido.CambiarEstado(EstadoPedido.Cancelado);
+            return pedido;
         }
 
-        estadoAnterior = pedido.CambiarEstado(EstadoPedido.Cancelado);
-        return pedido;
+        if (_pendientesDeCarga.IntentarBuscar(p => p.Folio == folio, out Pedido? despachado))
+        {
+            // Despachado -> EnColaDespacho -> Cancelado: dos transiciones validas de la matriz.
+            despachado.CambiarEstado(EstadoPedido.EnColaDespacho);
+            despachado.CambiarEstado(EstadoPedido.Cancelado);
+            _pendientesDeCarga.Eliminar(despachado);
+            estadoAnterior = EstadoPedido.Despachado;
+            return despachado;
+        }
+
+        throw new ClaveNoEncontradaException($"El pedido {folio} no esta en el buffer, en la cola de despacho ni pendiente de carga.");
     }
 
     /// <summary>
@@ -223,9 +305,16 @@ public sealed class ServicioDespacho
             throw new ReglaDeNegocioException($"No se puede restaurar: el pedido {pedido.Folio} esta {pedido.Estado}, no Cancelado.");
         }
 
-        if (estadoAnterior is not (EstadoPedido.Registrado or EstadoPedido.EnColaDespacho))
+        if (estadoAnterior is not (EstadoPedido.Registrado or EstadoPedido.EnColaDespacho or EstadoPedido.Despachado))
         {
-            throw new ReglaDeNegocioException($"Solo se restauran cancelaciones de pedidos Registrados o EnColaDespacho (recibido: {estadoAnterior}).");
+            throw new ReglaDeNegocioException($"Solo se restauran cancelaciones de pedidos Registrados, EnColaDespacho o Despachados (recibido: {estadoAnterior}).");
+        }
+
+        if (estadoAnterior == EstadoPedido.Despachado)
+        {
+            pedido.CambiarEstadoPorReversion(EstadoPedido.Despachado);
+            _pendientesDeCarga.AgregarAlInicio(pedido); // la asignacion lo rechazo cuando era el primero
+            return;
         }
 
         if (_activos.Contiene(pedido.Folio))

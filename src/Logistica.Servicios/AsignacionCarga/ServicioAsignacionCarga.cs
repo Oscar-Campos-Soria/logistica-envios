@@ -9,7 +9,8 @@ using Logistica.Servicios.Despacho;
 namespace Logistica.Servicios.AsignacionCarga;
 
 /// <summary>
-/// Asigna los pedidos de la cola de despacho a los vehiculos de la flota, en orden de prioridad, con la heuristica
+/// Asigna a los vehiculos de la flota, PRIMERO los pedidos ya despachados que esperan carga (salieron antes del monticulo,
+/// asi que eran los mas urgentes) y DESPUES los de la cola de despacho, en orden de prioridad, con la heuristica
 /// BEST-FIT (el vehiculo con MENOR capacidad disponible donde todavia quepa). Cada asignacion es una
 /// <see cref="OperacionAsignarAVehiculo"/> ejecutada por la <see cref="ServicioAuditoria"/>, asi que se puede deshacer.
 /// </summary>
@@ -79,9 +80,15 @@ public sealed class ServicioAsignacionCarga
         var rechazados = new ArregloDinamico<PedidoRechazado>();
         while (true)
         {
-            if (!_despacho.IntentarVerSiguiente(out Pedido? pedido))
+            // Primero los ya despachados (salieron antes del monticulo: eran los mas urgentes); luego la cola.
+            OrigenAsignacion origen = OrigenAsignacion.PendientesDeCarga;
+            if (!_despacho.IntentarVerSiguienteDeCarga(out Pedido? pedido))
             {
-                return Resultado(MotivoDetencion.ColaVacia, null, "Se procesaron todos los pedidos de la cola.");
+                origen = OrigenAsignacion.ColaDespacho;
+                if (!_despacho.IntentarVerSiguiente(out pedido))
+                {
+                    return Resultado(MotivoDetencion.ColaVacia, null, "Se procesaron todos los pedidos de la cola.");
+                }
             }
 
             if (_flota.Length == 0)
@@ -110,12 +117,12 @@ public sealed class ServicioAsignacionCarga
                     $"El pedido {pedido.Folio} ({pedido.Prioridad}, {Kg(pedido.PesoTotalKg)} kg) no cabe ahora en ningun vehiculo; se queda al frente para no ser adelantado.");
             }
 
-            if (!IntentarEjecutar(new OperacionAsignarAVehiculo(_despacho, vehiculo, pedido)))
+            if (!IntentarEjecutar(new OperacionAsignarAVehiculo(_despacho, vehiculo, pedido, origen)))
             {
                 return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, "El historial de la auditoria esta lleno.");
             }
 
-            asignaciones.Agregar(new AsignacionPedido(pedido.Folio, vehiculo.Placa, pedido.PesoTotalKg));
+            asignaciones.Agregar(new AsignacionPedido(pedido.Folio, vehiculo.Placa, pedido.PesoTotalKg, origen));
         }
 
         ResultadoAsignacion Resultado(MotivoDetencion motivo, long? folio, string descripcion) =>

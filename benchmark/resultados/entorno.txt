@@ -1,0 +1,11 @@
+cpu: AMD Ryzen 5 3450U with Radeon Vega Mobile Gfx
+nucleos_logicos: 8
+ram: 5.7 GiB
+so: Fedora Linux 44 (Forty Four)
+dotnet: .NET 10.0.11
+gc_servidor: no
+configuracion: Release
+semilla: 20261129
+argumentos: --escenario todos
+fecha_inicio: 2026-11-29 21:34:18
+duracion_total_s: 296.3

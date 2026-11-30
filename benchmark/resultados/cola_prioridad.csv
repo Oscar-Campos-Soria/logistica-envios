@@ -1,0 +1,7 @@
+escenario,algoritmo,patron,n,repeticiones,mediana_ms,min_ms,max_ms,desv_ms,cpu_mediana_ms,comparaciones,teorico,razon_empirica_teorica,operaciones,estado
+cola_prioridad,Monticulo,aleatorio,10000,7,1.8273,1.8227,1.9368,0.043152,1.856,239194,132877.123795,1.800114,20000,medido
+cola_prioridad,ListaOrdenada,aleatorio,10000,3,109.0492,109.022,109.1629,0.074744,108.711,25111507,50000000,0.50223,20000,medido
+cola_prioridad,Monticulo,aleatorio,50000,7,11.8617,11.707,13.3486,0.592985,11.816,1429957,780482.023722,1.832146,100000,medido
+cola_prioridad,ListaOrdenada,aleatorio,50000,3,5630.049,5626.4643,5640.1716,7.108764,5603.884,625587286,1250000000,0.50047,100000,medido
+cola_prioridad,Monticulo,aleatorio,100000,7,26.6319,25.636,36.0207,3.780912,26.545,3059533,1660964.047444,1.842022,200000,medido
+cola_prioridad,ListaOrdenada,aleatorio,100000,0,,,,,,,5000000000,,200000,omitido: O(n^2)

@@ -24,6 +24,7 @@ public static class Presentador
         consola.EscribirLinea($"Buffer de recepcion: {contexto.DescripcionBuffer}");
         consola.EscribirLinea($"Pendientes en buffer: {contexto.Despacho.PendientesEnBuffer}");
         consola.EscribirLinea($"Pendientes en cola:   {contexto.Despacho.PendientesEnCola}");
+        consola.EscribirLinea($"Despachados pendientes de carga: {contexto.Despacho.PendientesDeCarga}");
         consola.EscribirLinea($"Descartados (cancelados al llegar al frente): {contexto.Despacho.PedidosDescartados}");
         consola.EscribirLinea(contexto.Despacho.IntentarVerSiguiente(out Pedido? siguiente)
             ? $"Siguiente a despachar: {Pedido(siguiente)}"
@@ -95,7 +96,8 @@ public static class Presentador
         consola.EscribirColor($"Asignados: {asignaciones.Length} | rechazados: {resultado.Rechazados.Length}", ColorMensaje.Exito);
         foreach (AsignacionPedido a in asignaciones)
         {
-            consola.EscribirLinea($"  Folio {a.Folio,5} -> {a.Placa} ({Formato.Numero(a.PesoKg)} kg)");
+            string origen = a.Origen == OrigenAsignacion.PendientesDeCarga ? " [ya despachado]" : string.Empty;
+            consola.EscribirLinea($"  Folio {a.Folio,5} -> {a.Placa} ({Formato.Numero(a.PesoKg)} kg){origen}");
         }
 
         foreach (PedidoRechazado r in resultado.Rechazados)

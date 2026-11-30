@@ -6,8 +6,9 @@ using Logistica.Servicios.Despacho;
 namespace Logistica.Servicios.Auditoria;
 
 /// <summary>
-/// Despacha el siguiente pedido de la cola de prioridad. Revertir lo regresa a <see cref="EstadoPedido.EnColaDespacho"/>
-/// y lo reencola en su posicion exacta (la clave de prioridad es determinista).
+/// Despacha el siguiente pedido de la cola de prioridad (queda en "pendientes de carga"). Revertir lo retira de
+/// pendientes de carga, lo regresa a <see cref="EstadoPedido.EnColaDespacho"/> y lo reencola en su posicion exacta (la
+/// clave de prioridad es determinista). Si ya se asigno a un vehiculo, primero hay que deshacer esa asignacion.
 /// </summary>
 /// <remarks>
 /// <para>REHACER despacha el MISMO pedido que la primera vez: antes de despachar verifica que siga siendo el siguiente
@@ -50,15 +51,17 @@ public sealed class OperacionDespachar : IOperacionRevertible
     }
 
     /// <summary>Regresa el pedido a EnColaDespacho y lo reencola.</summary>
-    /// <exception cref="ReglaDeNegocioException">Si no se ha ejecutado o si el pedido ya no esta Despachado.</exception>
+    /// <exception cref="ReglaDeNegocioException">Si no se ha ejecutado o si el pedido ya no esta Despachado en pendientes de carga.</exception>
     public void Revertir()
     {
         Pedido pedido = PedidoDespachado ?? throw new ReglaDeNegocioException("No se puede revertir un despacho que no se ha ejecutado.");
-        if (pedido.Estado != EstadoPedido.Despachado)
+        if (pedido.Estado != EstadoPedido.Despachado || !_despacho.EstaPendienteDeCarga(pedido))
         {
-            throw new ReglaDeNegocioException($"No se puede revertir: el pedido {pedido.Folio} esta {pedido.Estado}, se esperaba Despachado.");
+            throw new ReglaDeNegocioException(
+                $"No se puede revertir: el pedido {pedido.Folio} esta {pedido.Estado} y ya no espera carga (deshaga primero su asignacion).");
         }
 
+        _despacho.RetirarDePendientesDeCarga(pedido);
         EstadoPedido anterior = pedido.CambiarEstadoPorReversion(EstadoPedido.EnColaDespacho);
         try
         {
@@ -67,6 +70,7 @@ public sealed class OperacionDespachar : IOperacionRevertible
         catch
         {
             pedido.CambiarEstadoPorReversion(anterior); // no dejar el estado a medias
+            _despacho.RegresarAlFinalDeCarga(pedido);
             throw;
         }
     }

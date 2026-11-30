@@ -1,0 +1,5 @@
+escenario,algoritmo,patron,n,repeticiones,mediana_ms,min_ms,max_ms,desv_ms,cpu_mediana_ms,comparaciones,teorico,razon_empirica_teorica,vertices,aristas,construccion_ms
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,1000,7,0.2794,0.2767,0.2923,0.006417,0.309,,49828.921423,5.607185,1000,4000,8.6928
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,5000,7,1.7668,1.7568,1.9186,0.058321,1.78,,307192.809489,5.751437,5000,20000,3.6078
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,10000,7,5.0675,4.6141,7.3542,0.916142,5.115,,664385.618977,7.627348,10000,40000,7.7735
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,50000,7,47.6175,47.1966,48.5671,0.438386,47.461,,3902410.118609,12.202075,50000,200000,119.6503
