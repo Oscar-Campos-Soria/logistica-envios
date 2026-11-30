@@ -48,11 +48,12 @@ logistica-envios/
 │   │   └── Excepciones/           # DominioException, ReglaDeNegocio, TransicionEstadoInvalida
 │   ├── Logistica.Servicios/       # Logica de negocio
 │   │   ├── Comun/                 # IReloj, RelojSistema
-│   │   ├── Despacho/              # Buffers de recepcion (estatico/dinamico) + despacho priorizado (ColaPrioridad)
+│   │   ├── Despacho/              # Buffers de recepcion (estatico/dinamico) + despacho priorizado + cancelacion
 │   │   ├── Auditoria/             # Command + deshacer/rehacer (dos Pilas) + bitacora
-│   │   ├── Catalogo/              # Catalogo de guias (TablaHash / ABB)
-│   │   ├── Ruteo/                 # Rutas optimas (Grafo)
-│   │   └── AsignacionCarga/       # Asignacion de carga a vehiculos
+│   │   ├── Catalogo/              # Catalogo de guias: TablaHash + ArbolAvl + arreglo de registro sincronizados
+│   │   ├── Ruteo/                 # RedLogistica, RedEjemplo, ServicioRuteo (Dijkstra con cache, vecino mas cercano)
+│   │   ├── AsignacionCarga/       # Best-fit en orden de prioridad, revertible por la auditoria
+│   │   └── Lotes/                 # Ordenamiento de lotes de paquetes por criterio y algoritmo
 │   ├── Logistica.Consola/         # Menu interactivo
 │   │   └── Menus/
 │   └── Logistica.Benchmark/       # Banco de pruebas -> CSV

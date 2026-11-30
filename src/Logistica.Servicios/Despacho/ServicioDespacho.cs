@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Logistica.Dominio.Entidades;
 using Logistica.Dominio.Enumeraciones;
 using Logistica.Dominio.Excepciones;
@@ -162,6 +163,96 @@ public sealed class ServicioDespacho
 
         _cola.Encolar(pedido, ClavePrioridadDespacho.De(pedido));
         _activos.Agregar(pedido.Folio, pedido);
+    }
+
+    /// <summary>Intenta ver el siguiente pedido a despachar sin lanzar excepcion si la cola esta vacia.</summary>
+    /// <remarks>Tiempo O(1) (O(d log n) si hay d pedidos por descartar al frente), espacio O(1).</remarks>
+    /// <param name="pedido">Pedido de mayor prioridad; indefinido si devuelve <c>false</c>.</param>
+    /// <returns><c>true</c> si hay pedidos en la cola.</returns>
+    public bool IntentarVerSiguiente([MaybeNullWhen(false)] out Pedido pedido)
+    {
+        DescartarObsoletosDelFrente();
+        if (_cola.EstaVacia)
+        {
+            pedido = null;
+            return false;
+        }
+
+        pedido = _cola.VerFrente();
+        return true;
+    }
+
+    /// <summary>
+    /// Cancela un pedido que espera en el buffer (Registrado) o en la cola (EnColaDespacho). No se busca dentro del
+    /// monticulo: el pedido queda fisicamente donde estaba y se descartara al llegar al frente.
+    /// </summary>
+    /// <remarks>Tiempo O(1) promedio, espacio O(1).</remarks>
+    /// <param name="folio">Folio del pedido.</param>
+    /// <param name="estadoAnterior">Estado que tenia (Registrado o EnColaDespacho); lo necesita el deshacer.</param>
+    /// <returns>El pedido cancelado.</returns>
+    /// <exception cref="ClaveNoEncontradaException">Si el folio no esta en el buffer ni en la cola.</exception>
+    /// <exception cref="Dominio.Excepciones.TransicionEstadoInvalidaException">Si el pedido ya estaba cancelado.</exception>
+    public Pedido Cancelar(long folio, out EstadoPedido estadoAnterior)
+    {
+        if (!_activos.IntentarObtener(folio, out Pedido? pedido))
+        {
+            throw new ClaveNoEncontradaException($"El pedido {folio} no esta en el buffer ni en la cola de despacho.");
+        }
+
+        estadoAnterior = pedido.CambiarEstado(EstadoPedido.Cancelado);
+        return pedido;
+    }
+
+    /// <summary>
+    /// Deshace una cancelacion. Si el pedido todavia esta fisicamente en el buffer o en el monticulo (aun no llegaba
+    /// al frente), basta restaurar su estado y conserva su lugar. Si ya se DESCARTO, se reinserta de verdad: en la
+    /// cola de prioridad si estaba EnColaDespacho (recupera su posicion por la clave determinista) o al final del
+    /// buffer si estaba Registrado.
+    /// </summary>
+    /// <remarks>Tiempo O(log n) en el peor caso, espacio O(1) amortizado. Si la reinsercion falla, el pedido sigue Cancelado.</remarks>
+    /// <param name="pedido">Pedido cancelado.</param>
+    /// <param name="estadoAnterior">Estado que devolvio <see cref="Cancelar"/>.</param>
+    /// <exception cref="ArgumentNullException">Si el pedido es <c>null</c>.</exception>
+    /// <exception cref="ReglaDeNegocioException">Si el pedido no esta Cancelado o el estado anterior no es Registrado ni EnColaDespacho.</exception>
+    /// <exception cref="DesbordamientoException">Si hay que devolverlo a un buffer estatico lleno (sigue Cancelado).</exception>
+    public void RestaurarCancelacion(Pedido pedido, EstadoPedido estadoAnterior)
+    {
+        ArgumentNullException.ThrowIfNull(pedido);
+        if (pedido.Estado != EstadoPedido.Cancelado)
+        {
+            throw new ReglaDeNegocioException($"No se puede restaurar: el pedido {pedido.Folio} esta {pedido.Estado}, no Cancelado.");
+        }
+
+        if (estadoAnterior is not (EstadoPedido.Registrado or EstadoPedido.EnColaDespacho))
+        {
+            throw new ReglaDeNegocioException($"Solo se restauran cancelaciones de pedidos Registrados o EnColaDespacho (recibido: {estadoAnterior}).");
+        }
+
+        if (_activos.Contiene(pedido.Folio))
+        {
+            pedido.CambiarEstadoPorReversion(estadoAnterior); // sigue fisicamente en su lugar
+            return;
+        }
+
+        // Ya se descarto: hay que reinsertarlo de verdad.
+        pedido.CambiarEstadoPorReversion(estadoAnterior);
+        try
+        {
+            if (estadoAnterior == EstadoPedido.EnColaDespacho)
+            {
+                Reencolar(pedido);
+            }
+            else
+            {
+                _buffer.Recibir(pedido);
+                _activos.Agregar(pedido.Folio, pedido);
+            }
+        }
+        catch
+        {
+            pedido.CambiarEstadoPorReversion(EstadoPedido.Cancelado); // no dejarlo a medias
+            throw;
+        }
     }
 
     private void DescartarObsoletosDelFrente()

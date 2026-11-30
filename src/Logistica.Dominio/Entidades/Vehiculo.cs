@@ -64,7 +64,7 @@ public sealed class Vehiculo
             throw new ReglaDeNegocioException($"El pedido {pedido.Folio} ya esta cargado en el vehiculo {Placa}.");
         }
 
-        if (CargaActualKg + pedido.PesoTotalKg > CapacidadKg + ToleranciaKg)
+        if (!Cabe(pedido.PesoTotalKg))
         {
             throw new ReglaDeNegocioException(
                 $"El pedido {pedido.Folio} ({Kg(pedido.PesoTotalKg)} kg) excede la capacidad disponible del vehiculo {Placa} ({Kg(CapacidadDisponibleKg)} kg de {Kg(CapacidadKg)}).");
@@ -99,6 +99,18 @@ public sealed class Vehiculo
         CargaActualKg = suma;
         return true;
     }
+
+    /// <summary>Indica si el pedido con el folio indicado esta cargado.</summary>
+    /// <remarks>Tiempo O(n), espacio O(1).</remarks>
+    /// <param name="folio">Folio del pedido.</param>
+    /// <returns><c>true</c> si esta cargado.</returns>
+    public bool Contiene(long folio) => IndiceDe(folio) >= 0;
+
+    /// <summary>Indica si el peso indicado cabe en la capacidad disponible (con la misma tolerancia que <see cref="Cargar"/>).</summary>
+    /// <remarks>Tiempo O(1), espacio O(1).</remarks>
+    /// <param name="pesoKg">Peso a cargar.</param>
+    /// <returns><c>true</c> si cabe.</returns>
+    public bool Cabe(double pesoKg) => CargaActualKg + pesoKg <= CapacidadKg + ToleranciaKg;
 
     /// <summary>Copia de los pedidos cargados, en orden de carga.</summary>
     /// <remarks>Tiempo O(n), espacio O(n).</remarks>

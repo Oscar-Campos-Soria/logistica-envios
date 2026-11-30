@@ -481,6 +481,21 @@ public class VehiculoTests
     }
 
     [Fact]
+    public void ContieneYCabe_ReflejanLaCargaActual()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+        vehiculo.Cargar(Fabrica.Pedido(1, pesoKg: 70));
+
+        Assert.True(vehiculo.Contiene(1));
+        Assert.False(vehiculo.Contiene(2));
+        Assert.True(vehiculo.Cabe(30));     // exacto
+        Assert.False(vehiculo.Cabe(30.01));
+        vehiculo.Descargar(1);
+        Assert.False(vehiculo.Contiene(1));
+        Assert.True(vehiculo.Cabe(100));
+    }
+
+    [Fact]
     public void Pedidos_DevuelveCopia()
     {
         var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
