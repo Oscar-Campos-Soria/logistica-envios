@@ -1,11 +1,11 @@
 {
-  "materia": "Estructura de Datos / Ingeniería de Software (Proyecto Integrador)",
+  "materia": "Estructura de Datos",
   "alumno": "Oscar Uriel Campos Soria",
   "matricula": "I22050324",
   "institucion": "Instituto Tecnológico Superior de Monclova (TecNM campus Monclova)",
-  "carrera": "Ingeniería Informática",
+  "carrera": "Informática",
   "profesor": "Rubén Miguel Riojas Rodríguez",
   "lugar": "Monclova, Coahuila",
-  "fecha_entrega": "POR CONFIRMAR",
+  "fecha_entrega": "2 de diciembre de 2026",
   "titulo": "Plataforma de administración de envíos, almacén, despacho priorizado y ruteo óptimo"
 }

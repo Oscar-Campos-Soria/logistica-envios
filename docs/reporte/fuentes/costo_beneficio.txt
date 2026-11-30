@@ -1,0 +1,23 @@
+ESCENARIO HIPOTETICO (docs/reporte/supuestos/costo_beneficio.json)
+Tasa de descuento mensual equivalente: 0.9489%
+Base: inversion 7,000.00 (desarrollo 112 h = 6,160.00, capacitacion 840.00), mantenimiento 220.00/mes
+Base: beneficio mensual 4,654.87 = ruteo 2,293.20 (748.8 km) + despacho 606.67 + reentregas 1,755.00 (39.0 evitadas)
+Mes | neto | acumulado | acumulado descontado
+  0 | −7,000.00 | −7,000.00 | −7,000.00
+  1 | 4,434.87 | −2,565.13 | −2,606.82
+  2 | 4,434.87 | 1,869.73 | 1,745.07
+  3 | 4,434.87 | 6,304.60 | 6,056.05
+  4 | 4,434.87 | 10,739.47 | 10,326.51
+  5 | 4,434.87 | 15,174.33 | 14,556.83
+  6 | 4,434.87 | 19,609.20 | 18,747.38
+  7 | 4,434.87 | 24,044.07 | 22,898.55
+  8 | 4,434.87 | 28,478.93 | 27,010.69
+  9 | 4,434.87 | 32,913.80 | 31,084.19
+ 10 | 4,434.87 | 37,348.67 | 35,119.39
+ 11 | 4,434.87 | 41,783.53 | 39,116.67
+ 12 | 4,434.87 | 46,218.40 | 43,076.37
+Pesimista: reduccion km 3%, factor desarrollo x2: VPN 20,732.80, B/C 2.33, ROI 144.7%, recuperacion 4.4 meses, descontada 4.5 meses, viable=si
+Base: reduccion km 8%, factor desarrollo x1: VPN 43,076.37, B/C 5.54, ROI 479.4%, recuperacion 1.6 meses, descontada 1.6 meses, viable=si
+Optimista: reduccion km 12%, factor desarrollo x0.8: VPN 57,255.22, B/C 7.94, ROI 728.0%, recuperacion 1.0 meses, descontada 1.0 meses, viable=si
+Equilibrio: el VPN base es 0 con un costo de desarrollo x7.99 = 49,236.37 MXN
+Escrito: docs/reporte/generado/costo_beneficio.md y docs/reporte/img/generadas/costo_beneficio.png

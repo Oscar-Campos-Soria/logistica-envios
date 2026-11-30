@@ -1,0 +1,32 @@
+digraph "Capa web: DTOs principales (solo arreglos, sin estructuras propias)" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Capa web: DTOs principales (solo arreglos, sin estructuras propias)"];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "DespachoDto" [label="{«record»\nDespachoDto|+ Buffer : BufferDto\l+ Monticulo : EntradaMonticuloDto[]\l+ PendientesDeCarga : PedidoDto[]\l+ Pedidos : PedidoDto[]\l|}"];
+  "BufferDto" [label="{«record»\nBufferDto|+ Tipo : string\l+ Capacidad : int?\l+ IndiceFrente : int?\l+ IndiceFinal : int?\l+ Elementos : PedidoDto[]\l|}"];
+  "EntradaMonticuloDto" [label="{«record»\nEntradaMonticuloDto|+ Indice : int\l+ Folio : long\l+ Prioridad : string\l+ Estado : string\l+ FechaRegistro : DateTime\l|}"];
+  "TrazaMonticuloDto" [label="{«record»\nTrazaMonticuloDto|+ Operacion : string\l+ Folio : long\l+ Pasos : PasoMonticuloDto[]\l+ Estados : EntradaMonticuloDto[][]\l|}"];
+  "RedDto" [label="{«record»\nRedDto|+ Nodos : NodoRedDto[]\l+ Aristas : AristaRedDto[]\l+ Matriz : MatrizAdyacenciaDto\l+ Ancho : double\l+ Alto : double\l+ Inaccesible : string\l|}"];
+  "NodoRedDto" [label="{«record»\nNodoRedDto|+ Codigo : string\l+ Nombre : string\l+ Tipo : string\l+ CodigoPostal : string\l+ X : double\l+ Y : double\l|}"];
+  "AristaRedDto" [label="{«record»\nAristaRedDto|+ Origen : string\l+ Destino : string\l+ Km : double\l+ DobleSentido : bool\l|}"];
+  "ResultadoRutaDto" [label="{«record»\nResultadoRutaDto|+ Origen : string\l+ Destino : string\l+ DistanciaKm : double\l+ Camino : string[]\l+ HojaDeRuta : TramoDto[]\l+ Vertices : string[]\l… (+3 más)\l|}"];
+  "PasoDijkstraDto" [label="{«record»\nPasoDijkstraDto|+ Numero : int\l+ Extraido : string\l+ Distancia : double\l+ Relajaciones : RelajacionDto[]\l|}"];
+  "EstadoDijkstraDto" [label="{«record»\nEstadoDijkstraDto|+ Paso : int\l+ Distancias : double?[]\l+ Predecesores : string[]\l+ Visitados : bool[]\l+ Cola : EntradaColaDto[]\l+ Descartadas : int\l|}"];
+  "EntradaColaDto" [label="{«record»\nEntradaColaDto|+ Vertice : string\l+ Distancia : double\l+ Obsoleta : bool\l|}"];
+  "FlotaDto" [label="{«record»\nFlotaDto|+ Vehiculos : VehiculoFlotaDto[]\l+ Entregados : int\l+ EntregasFallidas : int\l+ PendientesDeCarga : int\l+ EnCola : int\l|}"];
+  "VehiculoFlotaDto" [label="{«record»\nVehiculoFlotaDto|+ Placa : string\l+ CapacidadKg : double\l+ CargaKg : double\l+ Estado : string\l+ Base : string\l+ Pedidos : PedidoDto[]\l|}"];
+  "PedidoDto" [label="{«record»\nPedidoDto|+ Folio : long\l+ Prioridad : string\l+ Estado : string\l+ PesoKg : double\l+ Paquetes : int\l+ Cliente : string\l… (+2 más)\l|}"];
+  "DespachoDto" -> "BufferDto" [dir=both, arrowtail=odiamond, arrowhead=vee, label="Buffer"];
+  "DespachoDto" -> "EntradaMonticuloDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Monticulo", headlabel="*"];
+  "DespachoDto" -> "PedidoDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="PendientesDeCarga, Pedidos", headlabel="*"];
+  "BufferDto" -> "PedidoDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Elementos", headlabel="*"];
+  "TrazaMonticuloDto" -> "EntradaMonticuloDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estados", headlabel="*"];
+  "RedDto" -> "NodoRedDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Nodos", headlabel="*"];
+  "RedDto" -> "AristaRedDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Aristas", headlabel="*"];
+  "ResultadoRutaDto" -> "PasoDijkstraDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Pasos", headlabel="*"];
+  "ResultadoRutaDto" -> "EstadoDijkstraDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estados", headlabel="*"];
+  "EstadoDijkstraDto" -> "EntradaColaDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Cola", headlabel="*"];
+  "FlotaDto" -> "VehiculoFlotaDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Vehiculos", headlabel="*"];
+  "VehiculoFlotaDto" -> "PedidoDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Pedidos", headlabel="*"];
+}

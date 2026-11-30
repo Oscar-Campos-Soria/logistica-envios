@@ -16,6 +16,7 @@ DESCRIPCION = {
     "Logistica.Servicios": "despacho, catalogo, ruteo,\\ncarga, reparto, auditoria",
     "Logistica.Consola": "menus, demostracion, E/S",
     "Logistica.Benchmark": "banco empirico -> CSV",
+    "Logistica.Web": "API minima ASP.NET Core\\n+ HTML/CSS/JS (localhost)",
     "Logistica.Tests": "pruebas xUnit",
 }
 

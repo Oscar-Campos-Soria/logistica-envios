@@ -1,0 +1,22 @@
+digraph "Estructuras: contratos y estructuras lineales" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Estructuras: contratos y estructuras lineales"];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "ICola" [label="{«interface»\nICola\<T\>|+ Contar : int\l+ EstaVacia : bool\l|+ Encolar(T) : void\l+ Desencolar() : T\l+ IntentarDesencolar(T) : bool\l+ VerFrente() : T\l+ Limpiar() : void\l}"];
+  "IPila" [label="{«interface»\nIPila\<T\>|+ Contar : int\l+ EstaVacia : bool\l|+ Apilar(T) : void\l+ Desapilar() : T\l+ VerCima() : T\l+ Limpiar() : void\l}"];
+  "IColaPrioridad" [label="{«interface»\nIColaPrioridad\<TElemento, TPrioridad\>|+ Contar : int\l+ EstaVacia : bool\l|+ Encolar(TElemento, TPrioridad) : void\l+ Desencolar() : TElemento\l+ IntentarDesencolar(TElemento, TPrioridad) : bool\l+ VerFrente() : TElemento\l+ Limpiar() : void\l}"];
+  "ArregloDinamico" [label="{ArregloDinamico\<T\>|+ Contar : int\l+ Capacidad : int\l+ EstaVacia : bool\l- _elementos : T[]\l- _contar : int\l- _version : int\l… (+1 más)\l|+ Agregar(T) : void\l+ InsertarEn(int, T) : void\l+ EliminarEn(int) : T\l+ Limpiar() : void\l+ ACopiaArreglo() : T[]\l+ GetEnumerator() : IEnumerator\<T\>\l}"];
+  "ListaEnlazada" [label="{ListaEnlazada\<T\>|+ Cabeza : NodoLista\<T\>\l+ Cola : NodoLista\<T\>\l+ Contar : int\l+ EstaVacia : bool\l- _contar : int\l- _version : int\l|+ AgregarAlInicio(T) : void\l+ AgregarAlFinal(T) : void\l+ VerPrimero() : T\l+ VerUltimo() : T\l+ EliminarPrimero() : T\l+ EliminarUltimo() : T\l+ Contiene(T) : bool\l… (+6 más)\l}"];
+  "NodoLista" [label="{NodoLista\<T\>|+ Valor : T\l+ Siguiente : NodoLista\<T\>\l+ Anterior : NodoLista\<T\>\l|}"];
+  "Pila" [label="{Pila\<T\>|+ Contar : int\l+ EstaVacia : bool\l+ CapacidadMaxima : int?\l- _capacidadMaxima : int?\l- _cima : Nodo\<T\>\l- _contar : int\l… (+1 más)\l|+ Apilar(T) : void\l+ Desapilar() : T\l+ VerCima() : T\l+ Limpiar() : void\l+ GetEnumerator() : IEnumerator\<T\>\l}"];
+  "ColaCircular" [label="{ColaCircular\<T\>|+ Capacidad : int\l+ Contar : int\l+ EstaVacia : bool\l+ EstaLlena : bool\l+ IndiceFrente : int\l- _elementos : T[]\l… (+4 más)\l|+ Encolar(T) : void\l+ Desencolar() : T\l+ IntentarDesencolar(T) : bool\l+ VerFrente() : T\l+ Limpiar() : void\l+ GetEnumerator() : IEnumerator\<T\>\l}"];
+  "ColaEnlazada" [label="{ColaEnlazada\<T\>|+ Contar : int\l+ EstaVacia : bool\l- _frente : Nodo\<T\>\l- _final : Nodo\<T\>\l- _contar : int\l- _version : int\l|+ Encolar(T) : void\l+ Desencolar() : T\l+ IntentarDesencolar(T) : bool\l+ VerFrente() : T\l+ Limpiar() : void\l+ GetEnumerator() : IEnumerator\<T\>\l}"];
+  "ColaPrioridad" [label="{ColaPrioridad\<TElemento, TPrioridad\>|+ Contar : int\l+ EstaVacia : bool\l- _comparador : IComparer\<TPrioridad\>\l- _monticulo : Entrada\<TElemento, TPrioridad\>[]\l- _contar : int\l- _siguienteSecuencia : long\l… (+1 más)\l|+ Encolar(TElemento, TPrioridad) : void\l+ Desencolar() : TElemento\l+ IntentarDesencolar(TElemento, TPrioridad) : bool\l+ VerFrente() : TElemento\l+ Limpiar() : void\l}"];
+  "ListaEnlazada" -> "NodoLista" [dir=both, arrowtail=diamond, arrowhead=vee, label="Cabeza, Cola"];
+  "NodoLista" -> "NodoLista" [arrowhead=vee, label="Siguiente, Anterior"];
+  "Pila" -> "IPila" [style=dashed, arrowhead=empty];
+  "ColaCircular" -> "ICola" [style=dashed, arrowhead=empty];
+  "ColaEnlazada" -> "ICola" [style=dashed, arrowhead=empty];
+  "ColaPrioridad" -> "IColaPrioridad" [style=dashed, arrowhead=empty];
+}

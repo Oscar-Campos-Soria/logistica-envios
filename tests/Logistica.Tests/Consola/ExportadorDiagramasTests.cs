@@ -20,7 +20,7 @@ public class ExportadorDiagramasTests : IDisposable
     }
 
     [Fact]
-    public void Aplicacion_ExportarDiagramas_EscribeLosCincoArchivos()
+    public void Aplicacion_ExportarDiagramas_EscribeLosDiagramasDeEstructurasEstadosYClases()
     {
         var consola = new ConsolaFalsa();
 
@@ -33,7 +33,8 @@ public class ExportadorDiagramasTests : IDisposable
             Assert.Contains(archivo, consola.Salida);
         }
 
-        Assert.Equal(5, ExportadorDiagramas.Archivos.Length);
+        Assert.Equal(5 + CatalogoDiagramasClases.Archivos.Length, ExportadorDiagramas.Archivos.Length);
+        Assert.Contains("clases_web.dot", ExportadorDiagramas.Archivos);
         Assert.Empty(consola.Errores);
     }
 

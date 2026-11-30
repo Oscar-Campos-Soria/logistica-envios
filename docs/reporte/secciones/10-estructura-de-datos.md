@@ -1,8 +1,9 @@
 # Bloque de Estructura de Datos
 
-El sistema se organiza en seis proyectos por capas. Como muestra la @fig:arquitectura, cada capa conoce solamente a las
-de abajo: `Logistica.Estructuras` no depende de nadie y contiene todos los tipos abstractos de datos; el dominio y los
-servicios los usan para resolver el problema de la empresa. Las dependencias del diagrama se leyeron de los archivos
+El sistema se organiza en siete proyectos por capas. Como muestra la @fig:arquitectura, cada capa conoce solamente a
+las de abajo: `Logistica.Estructuras` no depende de nadie y contiene todos los tipos abstractos de datos; el dominio y
+los servicios los usan para resolver el problema de la empresa, y las dos capas de presentación (consola y web) usan
+los servicios. Las dependencias del diagrama se leyeron de los archivos
 `.csproj` reales mediante `scripts/reporte/arquitectura.py`.
 
 ![Arquitectura por capas. Las flechas son referencias entre proyectos; las punteadas, las del proyecto de pruebas.](img/generadas/arquitectura.png){#fig:arquitectura width=11cm}
@@ -119,7 +120,7 @@ nunca se libera: es una fuga lógica de memoria. Por eso:
 | Configuración | Crecimiento (ciclos 200 a 2,000) | Retenido por diseño | Residual | Residual por ciclo | Umbral |
 |-------|--------:|----------:|-------:|-------:|----------:|
 | Debug | 1,573,464 B | 408,504 + 1,151,232 B | 13,728 B | 7.6 B | 115,200 B (64 B/ciclo) |
-| Release | 1,554,240 B | 408,504 + 1,151,232 B | −5,496 B | −3.1 B | 115,200 B (64 B/ciclo) |
+| Release | 1,551,984 B | 409,040 + 1,151,232 B | −8,288 B | −4.6 B | 115,200 B (64 B/ciclo) |
 
 : Prueba de estabilidad de memoria en 2,000 ciclos de vida de pedidos. {#tbl:estabilidad}
 
@@ -584,21 +585,12 @@ No todos los resultados siguen la teoría al pie de la letra. Se presentan sin o
 
 ## Verificación de las estructuras
 
-La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 993 pruebas, todas
+La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 1057 pruebas, todas
 correctas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->. Cada estructura tiene pruebas de casos de borde: estructura
 vacía, un elemento, duplicados, límites de capacidad y redimensionamiento, y entradas inválidas. La nomenclatura sigue
 el formato `Metodo_Escenario_ResultadoEsperado`. La @tbl:cobertura muestra la cobertura medida con coverlet.
 
-| Proyecto | Líneas | % líneas | Ramas | % ramas |
-|--------------|-------:|-----:|-------:|-----:|
-| Logistica.Benchmark | 710/727 | 97.7 % | 220/240 | 91.7 % |
-| Logistica.Consola | 1089/1151 | 94.6 % | 271/304 | 89.1 % |
-| Logistica.Dominio | 324/333 | 97.3 % | 93/96 | 96.9 % |
-| Logistica.Estructuras | 2414/2471 | 97.7 % | 713/732 | 97.4 % |
-| Logistica.Servicios | 1320/1375 | 96.0 % | 394/430 | 91.6 % |
-| **Total** | 5857/6057 | **96.7 %** | 1691/1802 | **93.8 %** |
-
-: Cobertura de código por proyecto (scripts/cobertura.py sobre el reporte de coverlet). {#tbl:cobertura}
+<!-- incluir: generado/cobertura.md -->
 
 <!-- fuente: docs/reporte/fuentes/cobertura.txt -->
 
@@ -632,4 +624,4 @@ errores a propósito, se registró la salida y se revirtió el cambio. La @tbl:m
 
 Además, el código pasa la compilación con 0 advertencias (las advertencias se tratan como errores), el analizador de
 API prohibidas rechaza cualquier colección nativa y el script `scripts/metricas_codigo.py` no reporta métodos de más de
-40 líneas, clases de más de 400 ni archivos con más de un tipo público<!-- fuente: docs/reporte/fuentes/metricas.txt -->.
+40 líneas, tipos de más de 400 ni archivos con más de un tipo público<!-- fuente: docs/reporte/fuentes/metricas.txt -->.

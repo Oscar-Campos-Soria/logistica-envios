@@ -12,7 +12,8 @@ namespace Logistica.Consola.Diagramas;
 /// <summary>
 /// Genera, desde los objetos reales del sistema, los diagramas DOT del reporte tecnico (opcion oculta
 /// <c>--exportar-diagramas &lt;dir&gt;</c>): la red de ejemplo con la ruta minima, el AVL y la tabla hash de las trazas,
-/// y las maquinas de estados del pedido (leida de <see cref="TransicionesPedido"/>) y del vehiculo.
+/// las maquinas de estados del pedido (leida de <see cref="TransicionesPedido"/>) y del vehiculo, y los diagramas de
+/// clases por capa generados por reflexion (<see cref="CatalogoDiagramasClases"/>).
 /// </summary>
 public static class ExportadorDiagramas
 {
@@ -20,6 +21,8 @@ public static class ExportadorDiagramas
     public static readonly string[] Archivos =
     {
         "red_logistica.dot", "avl_10_20_30_40_50_25.dot", "hash_12_guias.dot", "estados_pedido.dot", "estados_vehiculo.dot",
+        "clases_estructuras_lineales.dot", "clases_estructuras_no_lineales.dot", "clases_excepciones.dot", "clases_dominio.dot",
+        "clases_servicios_despacho.dot", "clases_servicios_flota.dot", "clases_web.dot", "clases_web_dtos.dot",
     };
 
     private const string Origen = "ALM-01";
@@ -35,7 +38,15 @@ public static class ExportadorDiagramas
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(directorio);
         Directory.CreateDirectory(directorio);
-        string[] contenidos = { RedLogistica(), Avl(), Hash(), EstadosPedido(), EstadosVehiculo() };
+        (string Archivo, string Contenido)[] clases = CatalogoDiagramasClases.Generar();
+        string[] contenidos = new string[Archivos.Length];
+        string[] propios = { RedLogistica(), Avl(), Hash(), EstadosPedido(), EstadosVehiculo() };
+        propios.CopyTo(contenidos, 0);
+        for (int i = 0; i < clases.Length; i++)
+        {
+            contenidos[propios.Length + i] = clases[i].Contenido;
+        }
+
         var rutas = new string[Archivos.Length];
         for (int i = 0; i < Archivos.Length; i++)
         {

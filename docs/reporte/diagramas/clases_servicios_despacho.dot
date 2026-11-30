@@ -1,0 +1,31 @@
+digraph "Servicios: recepcion, despacho y auditoria" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Servicios: recepcion, despacho y auditoria"];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "IBufferRecepcion" [label="{«interface»\nIBufferRecepcion\<T\>|+ Contar : int\l+ EstaVacio : bool\l|+ Recibir(T) : void\l+ Extraer() : T\l+ Vista() : VistaBuffer\<T\>\l}"];
+  "BufferRecepcionEstatico" [label="{BufferRecepcionEstatico\<T\>|+ Capacidad : int\l+ EstaLleno : bool\l+ Contar : int\l+ EstaVacio : bool\l- _cola : ColaCircular\<T\>\l|+ Recibir(T) : void\l+ Extraer() : T\l+ Vista() : VistaBuffer\<T\>\l}"];
+  "BufferRecepcionDinamico" [label="{BufferRecepcionDinamico\<T\>|+ Contar : int\l+ EstaVacio : bool\l- _cola : ColaEnlazada\<T\>\l|+ Recibir(T) : void\l+ Extraer() : T\l+ Vista() : VistaBuffer\<T\>\l}"];
+  "ServicioDespacho" [label="{ServicioDespacho|+ PendientesEnBuffer : int\l+ PendientesEnCola : int\l+ CantidadPendientesDeCarga : int\l+ PedidosDescartados : int\l+ FechaUltimoDespacho : DateTime?\l- _buffer : IBufferRecepcion\<Pedido\>\l… (+4 más)\l|+ RecibirPedido(Pedido) : void\l+ ProcesarRecepcion() : int\l+ VerSiguiente() : Pedido\l+ DespacharSiguiente() : Pedido\l+ VistaBuffer() : VistaBuffer\<Pedido\>\l+ Monticulo() : EntradaMonticulo\<Pedido, ClavePrioridadDespacho\>[]\l+ GrabarMonticulo() : GrabacionMonticulo\<Pedido, ClavePrioridadDespacho\>\l… (+6 más)\l}"];
+  "ServicioRegistroPedidos" [label="{ServicioRegistroPedidos|+ PedidosRegistrados : int\l- _despacho : ServicioDespacho\l- _catalogo : ServicioCatalogo\l|+ Registrar(Pedido) : void\l}"];
+  "ServicioAuditoria" [label="{ServicioAuditoria|+ CapacidadHistorial : int\l+ PuedeDeshacer : bool\l+ PuedeRehacer : bool\l+ CantidadDeshacer : int\l+ CantidadRehacer : int\l- _reloj : IReloj\l… (+4 más)\l|+ Ejecutar(IOperacionRevertible) : void\l+ Deshacer() : IOperacionRevertible\l+ Rehacer() : IOperacionRevertible\l+ VaciarHistorial() : int\l+ OperacionesParaDeshacer() : string[]\l+ OperacionesParaRehacer() : string[]\l+ Bitacora() : RegistroAuditoria[]\l}"];
+  "IOperacionRevertible" [label="{«interface»\nIOperacionRevertible|+ Descripcion : string\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionDespachar" [label="{OperacionDespachar|+ PedidoDespachado : Pedido\l+ Descripcion : string\l- _despacho : ServicioDespacho\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionCancelarPedido" [label="{OperacionCancelarPedido|+ Descripcion : string\l- _despacho : ServicioDespacho\l- _folio : long\l- _pedido : Pedido\l- _estadoAnterior : EstadoPedido\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionCambiarEstado" [label="{OperacionCambiarEstado|+ Descripcion : string\l- _pedido : Pedido\l- _nuevoEstado : EstadoPedido\l- _estadoAnterior : EstadoPedido?\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "RegistroAuditoria" [label="{«record struct»\nRegistroAuditoria|+ Numero : int\l+ Fecha : DateTime\l+ Tipo : TipoRegistroAuditoria\l+ Descripcion : string\l|}"];
+  "IReloj" [label="{«interface»\nIReloj|+ Ahora : DateTime\l|}"];
+  "BufferRecepcionEstatico" -> "IBufferRecepcion" [style=dashed, arrowhead=empty];
+  "BufferRecepcionDinamico" -> "IBufferRecepcion" [style=dashed, arrowhead=empty];
+  "ServicioDespacho" -> "IBufferRecepcion" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_buffer"];
+  "ServicioDespacho" -> "IReloj" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reloj"];
+  "ServicioRegistroPedidos" -> "ServicioDespacho" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_despacho"];
+  "ServicioAuditoria" -> "IReloj" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reloj"];
+  "ServicioAuditoria" -> "RegistroAuditoria" [dir=both, arrowtail=diamond, arrowhead=vee, label="_bitacora", headlabel="*"];
+  "ServicioAuditoria" -> "IOperacionRevertible" [style=dashed, arrowhead=vee, label="«usa»"];
+  "OperacionDespachar" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionDespachar" -> "ServicioDespacho" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_despacho"];
+  "OperacionCancelarPedido" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionCancelarPedido" -> "ServicioDespacho" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_despacho"];
+  "OperacionCambiarEstado" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+}

@@ -1,10 +1,11 @@
-Reporte: tests/Logistica.Tests/TestResults/34d39cde-f924-4879-8c9e-bc83cf99357b/coverage.cobertura.xml
+Reporte: tests/Logistica.Tests/TestResults/4682e0ea-5dbf-40ce-a4ad-eff051d406d0/coverage.cobertura.xml
 
 | proyecto | lineas | % lineas | ramas | % ramas |
 |---|---:|---:|---:|---:|
 | Logistica.Benchmark | 710/727 | 97.7 % | 220/240 | 91.7 % |
-| Logistica.Consola | 1089/1151 | 94.6 % | 271/304 | 89.1 % |
+| Logistica.Consola | 1531/1620 | 94.5 % | 506/562 | 90.0 % |
 | Logistica.Dominio | 324/333 | 97.3 % | 93/96 | 96.9 % |
-| Logistica.Estructuras | 2414/2471 | 97.7 % | 713/732 | 97.4 % |
-| Logistica.Servicios | 1320/1375 | 96.0 % | 394/430 | 91.6 % |
-| **Total** | 5857/6057 | **96.7 %** | 1691/1802 | **93.8 %** |
+| Logistica.Estructuras | 2553/2610 | 97.8 % | 761/780 | 97.6 % |
+| Logistica.Servicios | 1376/1435 | 95.9 % | 414/452 | 91.6 % |
+| Logistica.Web | 465/477 | 97.5 % | 112/128 | 87.5 % |
+| **Total** | 6959/7202 | **96.6 %** | 2106/2258 | **93.3 %** |

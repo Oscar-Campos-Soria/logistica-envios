@@ -1,0 +1,58 @@
+{
+  "_descripcion": "ESCENARIO HIPOTETICO para el analisis de costo/beneficio (seccion 04). Ningun valor proviene de una empresa real; cada parametro trae su nota. Lo lee scripts/reporte/costo_beneficio.py.",
+  "moneda": "MXN",
+  "empresa": {
+    "descripcion": {"valor": "Empresa local de paqueteria de ultima milla en Monclova, Coahuila", "nota": "Empresa ficticia; corresponde a la red de demostracion de 18 nodos."},
+    "vehiculos": {"valor": 3, "nota": "Igual que la flota de la demostracion (VAN-150, CAM-200 y CAM-300)."},
+    "envios_por_dia": {"valor": 300, "nota": "Volumen supuesto de una empresa local pequena."},
+    "dias_habiles_por_mes": {"valor": 26, "nota": "Lunes a sabado."}
+  },
+  "desarrollo": {
+    "tarifa_practicante_por_hora": {"valor": 55, "nota": "Supuesto: apoyo economico de un practicante de licenciatura (unos 8,800 MXN al mes por 160 h)."},
+    "horas_por_fase": {
+      "nota": "Horas estimadas por fase y por rol (A = estructuras y algoritmos; B = ingenieria de software, servicios, interfaz, pruebas y documentacion). Ambos roles los asumio el mismo alumno. Son estimaciones de planeacion, no horas medidas.",
+      "fases": [
+        {"fase": "F1 Viabilidad y reglas tecnicas", "A": 2, "B": 4},
+        {"fase": "F2 Arquitectura y TDAs", "A": 14, "B": 4},
+        {"fase": "F3 Despacho priorizado y auditoria", "A": 4, "B": 8},
+        {"fase": "F4 Catalogo e indexacion", "A": 8, "B": 4},
+        {"fase": "F5 Red logistica y ruteo", "A": 8, "B": 8},
+        {"fase": "F6 Ordenamiento masivo y benchmark", "A": 10, "B": 4},
+        {"fase": "F7 Pruebas, refactorizacion y cierre", "A": 4, "B": 16},
+        {"fase": "Version web (W1, W2)", "A": 2, "B": 12}
+      ]
+    },
+    "equipo_de_computo": {"valor": 0, "nota": "Se usa el equipo existente (el de entorno.txt); no hay compra."},
+    "licencias": {"valor": 0, "nota": "Todas las dependencias son de codigo abierto (seccion 03, viabilidad legal)."},
+    "hospedaje_mensual": {"valor": 0, "nota": "La version web corre en la red local (localhost); no hay servidor publico."}
+  },
+  "capacitacion": {
+    "personas": {"valor": 4, "nota": "Recepcionista, despachador, un transportista y el supervisor."},
+    "horas_por_persona": {"valor": 3, "nota": "Una sesion practica con la demostracion guiada y la version web."},
+    "costo_hora_operativo": {"valor": 70, "nota": "Supuesto: salario por hora del personal operativo."}
+  },
+  "mantenimiento_mensual_horas": {"valor": 4, "nota": "Correcciones y ajustes menores, a la tarifa del practicante."},
+  "beneficios": {
+    "km_por_dia_por_vehiculo": {"valor": 120, "nota": "SUPUESTO: recorrido diario de una unidad de reparto urbano."},
+    "reduccion_km_por_rutas_minimas": {"valor": 0.08, "nota": "SUPUESTO: fraccion de km que se ahorran al seguir rutas minimas y recorridos planificados en lugar de rutas empiricas."},
+    "rendimiento_km_por_litro": {"valor": 8, "nota": "SUPUESTO: rendimiento de una camioneta de reparto."},
+    "precio_litro": {"valor": 24.5, "nota": "SUPUESTO: precio de referencia de la gasolina; no es un dato oficial."},
+    "minutos_ahorrados_despacho_por_dia": {"valor": 20, "nota": "SUPUESTO: tiempo que el despachador deja de dedicar a decidir a mano el orden de salida."},
+    "costo_hora_despachador": {"valor": 70, "nota": "SUPUESTO."},
+    "tasa_entregas_fallidas": {"valor": 0.05, "nota": "SUPUESTO: fraccion de envios con entrega fallida antes del sistema."},
+    "reduccion_relativa_fallidas": {"valor": 0.10, "nota": "SUPUESTO: fraccion de esas fallas que se evita con la ruta planificada y el seguimiento por estados."},
+    "costo_por_reentrega": {"valor": 45, "nota": "SUPUESTO: costo operativo de volver a salir con un pedido."}
+  },
+  "evaluacion": {
+    "horizonte_meses": {"valor": 12, "nota": "Un ano de operacion."},
+    "tasa_descuento_anual": {"valor": 0.12, "nota": "SUPUESTO: costo de oportunidad del dinero; se convierte a tasa mensual equivalente."}
+  },
+  "sensibilidad": {
+    "nota": "Se varian solo la reduccion de km y el costo de desarrollo (factor sobre las horas por fase); el resto queda como en el escenario base.",
+    "escenarios": [
+      {"nombre": "Pesimista", "reduccion_km": 0.03, "factor_costo_desarrollo": 2.0},
+      {"nombre": "Base", "reduccion_km": 0.08, "factor_costo_desarrollo": 1.0},
+      {"nombre": "Optimista", "reduccion_km": 0.12, "factor_costo_desarrollo": 0.8}
+    ]
+  }
+}

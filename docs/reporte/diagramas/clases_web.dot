@@ -1,0 +1,32 @@
+digraph "Capa web: endpoints, sesion compartida y disposicion del mapa" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Capa web: endpoints, sesion compartida y disposicion del mapa"];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "EndpointsDashboard" [label="«static»\nEndpointsDashboard||+ static MapearDashboard(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsDespacho" [label="«static»\nEndpointsDespacho|+ const MaximoGenerar : int\l|+ static MapearDespacho(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsAuditoria" [label="«static»\nEndpointsAuditoria||+ static MapearAuditoria(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsRed" [label="«static»\nEndpointsRed||+ static MapearRed(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsFlota" [label="«static»\nEndpointsFlota||+ static MapearFlota(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsReparto" [label="«static»\nEndpointsReparto||+ static MapearReparto(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "EndpointsSesion" [label="«static»\nEndpointsSesion||+ static MapearSesion(IEndpointRouteBuilder) : IEndpointRouteBuilder\l"];
+  "ManejadorExcepciones" [label="ManejadorExcepciones|- _problemas : IProblemDetailsService\l|+ static EstadoHttp(Exception) : int?\l+ static Estructura(Exception) : string\l+ static Detalle(Exception) : string\l+ TryHandleAsync(HttpContext, Exception, CancellationToken) : ValueTask\<bool\>\l"];
+  "SesionDemo" [label="SesionDemo|- _candado : SemaphoreSlim\l- _estado : EstadoSesion\l|+ EjecutarAsync\<T\>(Func\<EstadoSesion, T\>) : Task\<T\>\l+ ReiniciarAsync(int?, string) : Task\<EstadoSesion\>\l+ Dispose() : void\l"];
+  "EstadoSesion" [label="EstadoSesion|+ Sistema : SistemaLogistica\l+ Semilla : int\l+ TipoBuffer : string\l- _pedidos : ArregloDinamico\<Pedido\>\l- _porFolio : TablaHash\<long, Pedido\>\l+ const PedidosPrecargados : int\l… (+1 más)\l|+ static Crear(int, bool) : EstadoSesion\l+ GenerarPedidos(int) : int\l+ Pedidos() : Pedido[]\l+ Pedido(long) : Pedido\l"];
+  "DisposicionRed" [label="«static»\nDisposicionRed|- static Posiciones : PosicionNodo[]\l+ const Ancho : double\l+ const Alto : double\l|+ static Todas() : PosicionNodo[]\l+ static Posicion(string) : PosicionNodo\l"];
+  "PosicionNodo" [label="«record struct»\nPosicionNodo|+ Codigo : string\l+ X : double\l+ Y : double\l|"];
+  "EndpointsDashboard" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsDespacho" -> "EstadoSesion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsDespacho" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsAuditoria" -> "EstadoSesion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsAuditoria" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsRed" -> "EstadoSesion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsRed" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsFlota" -> "EstadoSesion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsFlota" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsReparto" -> "EstadoSesion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsReparto" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsSesion" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "SesionDemo" -> "EstadoSesion" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_estado"];
+  "DisposicionRed" -> "PosicionNodo" [style=dashed, arrowhead=vee, label="«usa»"];
+}

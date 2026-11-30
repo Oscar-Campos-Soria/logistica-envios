@@ -1,0 +1,1057 @@
+Logistica.Tests.Benchmark.BancoRapidoTests.ArgumentosInvalidos_Codigo2	Passed
+Logistica.Tests.Benchmark.BancoRapidoTests.Rapido_GeneraLosCuatroCsvConEncabezadosExactosYEntorno	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.GrafoDelBanco_EsConexoYTiene4VAristas	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.ListaOrdenada_SaleEnOrdenYEsEstable	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_Invalidas(args: ["--desconocido"])	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_Invalidas(args: ["--escenario", "otro"])	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_Invalidas(args: ["--repeticiones", "0"])	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_Invalidas(args: ["--repeticiones"])	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_Invalidas(args: ["--semilla", "x"])	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.Opciones_PorDefectoYPersonalizadas	Passed
+Logistica.Tests.Benchmark.BenchmarkPiezasTests.TablaCsv_FormatoInvarianteYCeldasVacias	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.ComparadorContador_SoloCuentaMientrasEstaActivo	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.DesviacionEstandar_Muestral_ConDatosConocidos	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.Mediana_NoModificaLaSerie_YEsRobustaAUnValorExtremo	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.Mediana_NumeroImparDeDatos_ElCentral	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.Mediana_NumeroParDeDatos_PromedioDeLosDosCentrales	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.Medidor_PreparaFueraDeLoMedido_YCalientaUnaVez	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.MinimoMaximoYMedicion	Passed
+Logistica.Tests.Benchmark.EstadisticaTests.SerieVacia_LanzaArgumentException	Passed
+Logistica.Tests.Consola.AplicacionTests.Demo_ConPausa_PausaUnaVezPorSeccion	Passed
+Logistica.Tests.Consola.AplicacionTests.Demo_MismaSemilla_MismaSalidaSalvoTiempos	Passed
+Logistica.Tests.Consola.AplicacionTests.Demo_SinPausa_CorreCompletaConTodasLasSecciones	Passed
+Logistica.Tests.Consola.AplicacionTests.Ejecutar_ArgumentosInvalidos_DevuelveCodigo2YMuestraElUso	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio(semilla: 1)	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio(semilla: 2)	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio(semilla: 20261129)	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio(semilla: 3)	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio(semilla: 4)	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_GuionCompleto_GenerarProcesarDespacharDeshacerYSalir	Passed
+Logistica.Tests.Consola.AplicacionTests.Interactivo_LaEntradaSeAcabaDentroDeUnSubmenu_TerminaLimpio	Passed
+Logistica.Tests.Consola.AplicacionTests.OpcionesArranque_ArgumentosInvalidos(args: ["--otro"])	Passed
+Logistica.Tests.Consola.AplicacionTests.OpcionesArranque_ArgumentosInvalidos(args: ["--semilla", "x"])	Passed
+Logistica.Tests.Consola.AplicacionTests.OpcionesArranque_ArgumentosInvalidos(args: ["--semilla"])	Passed
+Logistica.Tests.Consola.AplicacionTests.OpcionesArranque_ArgumentosInvalidos(args: ["--sin-pausa"])	Passed
+Logistica.Tests.Consola.AplicacionTests.OpcionesArranque_ArgumentosValidos	Passed
+Logistica.Tests.Consola.DemoPendientesDeCargaTests.Demo_Seccion6_AsignaLosFolios6Y8DespachadosEnLaSeccion3	Passed
+Logistica.Tests.Consola.DemoRepartoTests.Demo_Seccion9_Cam300IniciaRutaEntregaDosFallaUnaYDeshaceLaFallida	Passed
+Logistica.Tests.Consola.DemoTrazasTests.Demo_Seccion5_TrazaDelAvlConSusRotacionesYTrazaHashConColisionYRehash	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Catalogo_TodosLosDiagramasSeGeneranIncluidoElDeLaCapaWeb	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Escapar_CaracteresEspecialesDeLosRegistros	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_Enumeracion_MuestraSusValores	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_Excepciones_HerenciaConTrianguloHueco	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_MuchosMetodos_SeRecortanConUnaLineaDeResumen	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_PilaYListas_ImplementacionYComposicionConSusNodos	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_TiposInternos_NodosDelAvlYLaTablaHash	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(Logistica.Estructuras.Lineales.ArregloDinamico<string>), esperado: "ArregloDinamico<string>")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(Logistica.Estructuras.NoLineales.ColaPrioridad<,>), esperado: "ColaPrioridad<TElemento, TPrioridad>")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(System.ValueTuple<int, string>), esperado: "(int, string)")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(double?[][]), esperado: "double?[][]")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(int), esperado: "int")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(string), esperado: "string")	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Tipos_NombreInexistente_Lanza	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.Aplicacion_ExportarDiagramas_EscribeLosDiagramasDeEstructurasEstadosYClases	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.EstadosPedido_LasDiezTransicionesDeLaMatriz	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.EstadosVehiculo_DosEstadosYDosTransiciones	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.Opciones_ExportarSinDirectorioOConDemo_SonInvalidas(linea: "--demo --exportar-diagramas x")	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.Opciones_ExportarSinDirectorioOConDemo_SonInvalidas(linea: "--exportar-diagramas --demo")	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.Opciones_ExportarSinDirectorioOConDemo_SonInvalidas(linea: "--exportar-diagramas")	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.RedLogistica_RutaMinimaEnRojoDom12EnGrisYSentidosDeLasCalles	Passed
+Logistica.Tests.Consola.ExportadorDiagramasTests.Uso_NoMencionaLaOpcionOculta	Passed
+Logistica.Tests.Consola.LectorEntradaTests.Constructor_ConsolaNula_LanzaArgumentNull	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerDecimal_AceptaComaOPunto_YRechazaNoFinitosYFueraDeRango	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEntero_FinDeEntrada_LanzaEntradaTerminada	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEntero_LetrasFueraDeRangoYVacio_RepiteHastaUnValorValido	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEntero_Limites_SeAceptan(entrada: "  5  ", esperado: 5)	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEntero_Limites_SeAceptan(entrada: "1", esperado: 1)	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEntero_Limites_SeAceptan(entrada: "10", esperado: 10)	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerEnum_MuestraLosValoresYDevuelveElElegido	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerOpcion_ImprimeOpcionesYCero	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerSiNo_VariantesValidasEInvalidas	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerTexto_PermitirVacio_AceptaLineaVacia	Passed
+Logistica.Tests.Consola.LectorEntradaTests.LeerTexto_VacioYDemasiadoLargo_SeRechazan_YSeRecortan	Passed
+Logistica.Tests.Consola.MenusTests.Auditoria_DeshacerVacioBitacoraYPilas	Passed
+Logistica.Tests.Consola.MenusTests.Auditoria_DespuesDeDespachar_DeshacerYVerLaPila	Passed
+Logistica.Tests.Consola.MenusTests.CasosBorde_EjecutarTodos_MuestraCadaExcepcionYSuEstructura	Passed
+Logistica.Tests.Consola.MenusTests.Catalogo_BuscarListarRangoYMetricas	Passed
+Logistica.Tests.Consola.MenusTests.Catalogo_TrazaAvlPorDefectoYPropiaYCubetasHash	Passed
+Logistica.Tests.Consola.MenusTests.Flota_ConfirmarEntregaSinVehiculosEnRuta_AvisaSinPedirDatos	Passed
+Logistica.Tests.Consola.MenusTests.Flota_IniciarRutaEntregarFallarYFinalizar	Passed
+Logistica.Tests.Consola.MenusTests.Flota_VerAsignarYVerCarga	Passed
+Logistica.Tests.Consola.MenusTests.Lotes_OrdenarConCriterioAlgoritmoYTamano	Passed
+Logistica.Tests.Consola.MenusTests.MenuPrincipal_ErrorInesperadoEnUnSubmenu_SeMuestraYSeSigue	Passed
+Logistica.Tests.Consola.MenusTests.Recepcion_BufferEstaticoLleno_ReportaLaContrapresion	Passed
+Logistica.Tests.Consola.MenusTests.Recepcion_ErroresControlados_ColaVaciaYFolioInexistente_NoTumbanElMenu	Passed
+Logistica.Tests.Consola.MenusTests.Recepcion_GenerarProcesarDespacharYEstado	Passed
+Logistica.Tests.Consola.MenusTests.Recepcion_RegistroManualConValidaciones	Passed
+Logistica.Tests.Consola.MenusTests.Rutas_NodosMatrizRutaConTrazaInalcanzableYRecorridoSinCarga	Passed
+Logistica.Tests.Consola.MenusTests.Rutas_RecorridoDeUnVehiculoConCarga	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.CompareTo_ClavesIguales_Cero	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.CompareTo_ExpressAntesQueEstandar_AunqueSeaMasNuevo	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.CompareTo_IgualPrioridadYFecha_DesempataPorFolio	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.CompareTo_IgualPrioridad_ElMasAntiguoPrimero	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.De_Pedido_TomaPrioridadFechaYFolio	Passed
+Logistica.Tests.Dominio.ClavePrioridadDespachoTests.OrdenTotal_100ClavesAleatorias_IgualQueOrdenarPorTresCriterios	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: " 2570")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "2570")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "257000")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "25A00")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "٢٥٧٠٠")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: null)	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_DatosValidos_GuardaYRecortaEspacios	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_IdNoPositivo_LanzaArgumentOutOfRange(id: -3)	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_IdNoPositivo_LanzaArgumentOutOfRange(id: 0)	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_NodoDomicilioVacio_LanzaArgumentException	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_NombreDe100Caracteres_SeAceptaY101SeRechaza	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_NombreVacio_LanzaArgumentException(nombre: "   ")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_NombreVacio_LanzaArgumentException(nombre: "")	Passed
+Logistica.Tests.Dominio.ClienteTests.Constructor_NombreVacio_LanzaArgumentException(nombre: null)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_ClienteIdNoPositivo_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "2570")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_CodigoPostalInvalido_LanzaArgumentException(cp: "257000")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "GUIA- 00001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "GUIA-00000A")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "GUIA-00001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "GUIA-12345678901")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "GUIA000001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "XGUIA-000001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: "guia-000001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaMalFormada_LanzaArgumentException(guia: null)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaValida_SeAcepta(guia: "GUIA-000001")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_GuiaValida_SeAcepta(guia: "GUIA-1234567890")	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoEnRango_SeAcepta(peso: 0.001)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoEnRango_SeAcepta(peso: 1000)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoFueraDeRango_LanzaArgumentOutOfRange(peso: -1)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoFueraDeRango_LanzaArgumentOutOfRange(peso: 0)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoFueraDeRango_LanzaArgumentOutOfRange(peso: 1000.01)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoFueraDeRango_LanzaArgumentOutOfRange(peso: NaN)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PesoFueraDeRango_LanzaArgumentOutOfRange(peso: ∞)	Passed
+Logistica.Tests.Dominio.PaqueteTests.Constructor_PrioridadNoDefinida_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Dominio.PaqueteTests.Prioridad_ExpressTieneMenorValorQueEstandar	Passed
+Logistica.Tests.Dominio.PedidoTests.CambiarEstadoPorReversion_SeSaltaLaMatriz	Passed
+Logistica.Tests.Dominio.PedidoTests.CambiarEstado_TransicionInvalida_LanzaYNoCambiaElEstado	Passed
+Logistica.Tests.Dominio.PedidoTests.CambiarEstado_TransicionValida_DevuelveElAnterior	Passed
+Logistica.Tests.Dominio.PedidoTests.CicloDeVidaCompleto_RegistradoHastaEntregado	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_ArgumentosInvalidos_LanzanExcepcionesDeArgumento	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_ArregloDePaquetesModificadoDespues_NoAfectaAlPedido	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_GuiaRepetida_LanzaArgumentException	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_PaqueteDeOtroCliente_LanzaArgumentException	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_SinPaquetes_LanzaArgumentException	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_TodosEstandar_PrioridadEstandar	Passed
+Logistica.Tests.Dominio.PedidoTests.Constructor_VariosPaquetes_CalculaPrioridadMasUrgenteYPesoTotal	Passed
+Logistica.Tests.Dominio.PedidoTests.Paquetes_DevuelveCopiaQueNoAfectaAlPedido	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_DatosValidos_SeCrea	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_DistanciaInvalida_LanzaArgumentOutOfRange(km: -2)	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_DistanciaInvalida_LanzaArgumentOutOfRange(km: 0)	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_DistanciaInvalida_LanzaArgumentOutOfRange(km: NaN)	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_DistanciaInvalida_LanzaArgumentOutOfRange(km: ∞)	Passed
+Logistica.Tests.Dominio.RedVialTests.ConexionVial_OrigenIgualADestinoOCodigoVacio_LanzaArgumentException	Passed
+Logistica.Tests.Dominio.RedVialTests.NodoDistribucion_DatosInvalidos_LanzanExcepcionesDeArgumento	Passed
+Logistica.Tests.Dominio.RedVialTests.NodoDistribucion_DatosValidos_SeCrea	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.DestinosPermitidos_Despachado_AsignarODevolverACola	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.DestinosPermitidos_EnRuta_EntregarORegresarAlAlmacen	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsTerminal_SoloEntregadoYCancelado(estado: Cancelado, terminal: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsTerminal_SoloEntregadoYCancelado(estado: EnRuta, terminal: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsTerminal_SoloEntregadoYCancelado(estado: Entregado, terminal: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsTerminal_SoloEntregadoYCancelado(estado: Registrado, terminal: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: EnRuta, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: AsignadoAVehiculo, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Cancelado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: AsignadoAVehiculo, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: EnColaDespacho, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Despachado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: Cancelado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnColaDespacho, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: Entregado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: EnRuta, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Entregado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: Cancelado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: EnColaDespacho, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_CadaCombinacion_CoincideConLaEspecificacion(desde: Registrado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.EsValida_EstadoNoDefinido_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.Matriz_TieneExactamenteDiezTransiciones	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: EnRuta, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: AsignadoAVehiculo, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Cancelado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: AsignadoAVehiculo, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: EnColaDespacho, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Despachado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: Cancelado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnColaDespacho, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: Despachado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: Entregado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: EnRuta, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: Cancelado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: EnColaDespacho, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Entregado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: AsignadoAVehiculo, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: Cancelado, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: Despachado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: EnColaDespacho, esperado: True)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: EnRuta, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: Entregado, esperado: False)	Passed
+Logistica.Tests.Dominio.TransicionesPedidoTests.PedidoCambiarEstado_CadaCombinacion_AplicaORechazaSegunLaMatriz(desde: Registrado, hacia: Registrado, esperado: False)	Passed
+Logistica.Tests.Dominio.VehiculoTests.CargarPorReversion_VehiculoEnRuta_VuelveACargar	Passed
+Logistica.Tests.Dominio.VehiculoTests.Cargar_DecimalesQueSumanLaCapacidad_NoSeRechazanPorRedondeo	Passed
+Logistica.Tests.Dominio.VehiculoTests.Cargar_ExcedeLaCapacidad_LanzaReglaDeNegocioYNoCarga	Passed
+Logistica.Tests.Dominio.VehiculoTests.Cargar_HastaLaCapacidadExacta_SeAcepta	Passed
+Logistica.Tests.Dominio.VehiculoTests.Cargar_MismoPedidoDosVeces_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Dominio.VehiculoTests.Cargar_VehiculoEnRuta_LanzaReglaDeNegocioYNoCarga	Passed
+Logistica.Tests.Dominio.VehiculoTests.Constructor_DatosInvalidos_LanzanExcepcionesDeArgumento	Passed
+Logistica.Tests.Dominio.VehiculoTests.ContieneYCabe_ReflejanLaCargaActual	Passed
+Logistica.Tests.Dominio.VehiculoTests.Descargar_FolioCargado_LiberaCapacidad	Passed
+Logistica.Tests.Dominio.VehiculoTests.Descargar_FolioNoCargado_DevuelveFalse	Passed
+Logistica.Tests.Dominio.VehiculoTests.Estado_VehiculoNuevo_EstaEnBase	Passed
+Logistica.Tests.Dominio.VehiculoTests.IniciarRutaYRegresarABase_DesdeElEstadoCorrecto_CambianElEstado	Passed
+Logistica.Tests.Dominio.VehiculoTests.IniciarRuta_YaEnRuta_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Dominio.VehiculoTests.Pedidos_DevuelveCopia	Passed
+Logistica.Tests.Dominio.VehiculoTests.RegresarABase_YaEnBase_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Agregar_10000GuiasConsecutivas_TodasRecuperables	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Agregar_ClaveDuplicada_LanzaYConservaValorOriginal	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Agregar_UnElemento_ObtenerLoDevuelve	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Agregar_ValorNulo_SePermite	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.ClavesYValores_CorrespondenPorPosicion	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Contiene_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Eliminar_ClaveExistente_DevuelveTrueYYaNoEsta	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Eliminar_ClaveInexistente_DevuelveFalseYNoModifica	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Eliminar_DiccionarioVacio_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Eliminar_DosVecesLaMismaClave_SegundaDevuelveFalse	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Eliminar_TodasLasClaves_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Foreach_AgregarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Foreach_DevuelveTodosLosParesEnElOrdenDeClaves	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Foreach_EliminarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Indexador_AsignarClaveExistente_ReemplazaSinDuplicar	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Indexador_AsignarClaveNueva_Inserta	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.IntentarObtener_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Limpiar_ConElementos_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Nuevo_SinElementos_VacioYSinClaves	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Obtener_DiccionarioVacio_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Operaciones_ClaveNula_LanzanArgumentNull	Passed
+Logistica.Tests.Estructuras.ArbolAvlContratoTests.Propiedad_20000OperacionesAleatorias_IgualQueDictionaryNativo	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_100000ClavesConsecutivas_AlturaLogaritmica	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_ClavesConsecutivas_AlturaDentroDeLaCotaEnCadaPaso	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_ClavesDescendentes_AlturaLogaritmica	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_Duplicada_NoModificaLaForma	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_RotacionEnSubarbol_ReenlazaConElPadre	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_TresClavesQueDesbalancean_RotaYQuedaRaiz2(orden: [1, 2, 3])	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_TresClavesQueDesbalancean_RotaYQuedaRaiz2(orden: [1, 3, 2])	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_TresClavesQueDesbalancean_RotaYQuedaRaiz2(orden: [3, 1, 2])	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Agregar_TresClavesQueDesbalancean_RotaYQuedaRaiz2(orden: [3, 2, 1])	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Altura_VacioYUnNodo_CeroYUno	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_Aleatorio_IgualQueFiltrarConLinq	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_DesdeIgualAHasta_DevuelveEsaClave	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_DesdeMayorQueHasta_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_GuiasConsecutivas_RangoDeGuias	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_LimiteNulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_LimitesAusentes_DevuelveLasDeEnMedio	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_LimitesPresentes_IncluyeAmbos	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_RangoPequenoEnArbolGrande_ComparacionesOLogNMasK	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_RangoQueLoCubreTodo_DevuelveTodas	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.BuscarRango_SinCoincidencias_ArregloVacio	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.ClavesString_PorDefectoOrdenOrdinal	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.ComparadorInvertido_ClavesEnOrdenDescendente	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_DosHijosConSucesorProfundo_ConservaValores	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_DosHijosTrasRotacionDI_ConservaValores	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_HijoConBalanceCero_UsaRotacionSimple	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_Hoja_SeQuita	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_NodoConDosHijos_LoReemplazaElSucesorInorden	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_NodoConUnHijo_ElHijoSube	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_ProvocaDesbalanceDD_RotaALaIzquierda	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_ProvocaDesbalanceID_RotacionDoble	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Eliminar_UnicoElemento_QuedaVacio	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.MinimoYMaximo_ArbolVacio_LanzanEstructuraVacia	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.MinimoYMaximo_ConElementos_DevuelvenExtremos	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.MinimoYMaximo_UnElemento_SonElMismo	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Propiedad_InsercionesYEliminacionesAleatorias_InvariantesSiempreValidas	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Recorridos_ArbolCompletoDeSiete_OrdenesEsperados	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Recorridos_ArbolVacio_ArreglosVacios	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.ValidarInvariantes_ArbolVacio_NoLanza	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.ValidarInvariantes_OrdenCorrompido_LanzaInvarianteViolada	Passed
+Logistica.Tests.Estructuras.ArbolAvlTests.Valores_SalenEnOrdenDeClave	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Agregar_10000GuiasConsecutivas_TodasRecuperables	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Agregar_ClaveDuplicada_LanzaYConservaValorOriginal	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Agregar_UnElemento_ObtenerLoDevuelve	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Agregar_ValorNulo_SePermite	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.ClavesYValores_CorrespondenPorPosicion	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Contiene_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Eliminar_ClaveExistente_DevuelveTrueYYaNoEsta	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Eliminar_ClaveInexistente_DevuelveFalseYNoModifica	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Eliminar_DiccionarioVacio_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Eliminar_DosVecesLaMismaClave_SegundaDevuelveFalse	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Eliminar_TodasLasClaves_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Foreach_AgregarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Foreach_DevuelveTodosLosParesEnElOrdenDeClaves	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Foreach_EliminarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Indexador_AsignarClaveExistente_ReemplazaSinDuplicar	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Indexador_AsignarClaveNueva_Inserta	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.IntentarObtener_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Limpiar_ConElementos_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Nuevo_SinElementos_VacioYSinClaves	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Obtener_DiccionarioVacio_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Operaciones_ClaveNula_LanzanArgumentNull	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaContratoTests.Propiedad_20000OperacionesAleatorias_IgualQueDictionaryNativo	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Agregar_ClavesAleatorias_AlturaLogaritmicaEnPromedio	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Agregar_ClavesConsecutivas_DegeneraEnListaDeAlturaN	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Agregar_MismasClavesConsecutivas_AvlMuchoMasBajo	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Altura_VacioUnNodoYCompleto	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Eliminar_DosHijosSucesorEsHijoDerechoDirecto_Funciona	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Eliminar_DosHijosSucesorProfundo_Funciona	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Eliminar_Hoja_SeQuita	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Eliminar_NodoConUnHijo_ElHijoSube	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Eliminar_RaizConUnHijo_CambiaLaRaiz	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.MinimoYMaximo_ArbolVacio_LanzanEstructuraVacia	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.MinimoYMaximo_ConElementos_DevuelvenExtremos	Passed
+Logistica.Tests.Estructuras.ArbolBinarioBusquedaTests.Propiedad_OperacionesAleatorias_InvariantesSiempreValidas	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.ACopiaArreglo_DevuelveTamanoExactoYCopiaIndependiente	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Agregar_1000Elementos_CapacidadSuficienteYOrdenConservado	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Agregar_QuintoElemento_DuplicaCapacidadAOcho	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Agregar_UnElemento_IndexadorCeroLoDevuelve	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: -1)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: 0)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Constructor_SinArgumentos_VacioConCapacidadCuatro	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_ArregloVacio_Lanza	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_IndiceFueraDeRango_Lanza(indice: -1)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_IndiceFueraDeRango_Lanza(indice: 2)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_Medio_DevuelveElementoYDesplaza	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_PrimeroYUltimo_Funciona	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.EliminarEn_UnicoElemento_QuedaVacio	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_AgregarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_ArregloVacio_NoIteraNada	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_AsignarConIndexadorDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_EliminarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_ModificarEnUltimoElemento_TambienLanza	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Foreach_RecorreEnOrdenDeIndice	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_ArregloVacio_IndiceCeroLanza	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_Asignar_ReemplazaValor	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_CasillaReservadaPeroNoUsada_Lanza	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_IndiceFueraDeRango_LanzaArgumentOutOfRange(indice: -1)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_IndiceFueraDeRango_LanzaArgumentOutOfRange(indice: 2147483647)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Indexador_IndiceFueraDeRango_LanzaArgumentOutOfRange(indice: 3)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_ArregloLleno_CreceYConservaOrden	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_ArregloVacioEnCero_Inserta	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_IndiceFueraDeRango_LanzaYNoModifica(indice: -1)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_IndiceFueraDeRango_LanzaYNoModifica(indice: 3)	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_IndiceIgualAContar_AgregaAlFinal	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_Inicio_DesplazaElementos	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.InsertarEn_Medio_DesplazaElementos	Passed
+Logistica.Tests.Estructuras.ArregloDinamicoTests.Limpiar_ConElementos_ContarCeroYCapacidadConservada	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Binaria_ComparadorInvertido_RequiereArregloOrdenadoDescendente	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Binaria_GuiasOrdenadas_UsaOrdenOrdinalPorDefecto	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Binaria_NumeroDeComparaciones_EsLogaritmico	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_100000Ordenados_IgualQueArrayBinarySearch(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_100000Ordenados_IgualQueArrayBinarySearch(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ArregloVacio_DevuelveMenosUno(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ArregloVacio_DevuelveMenosUno(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarCeroEnArregloConDatos_NoEncuentraNada(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarCeroEnArregloConDatos_NoEncuentraNada(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarMayorQueLength_LanzaArgumentOutOfRange(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarMayorQueLength_LanzaArgumentOutOfRange(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarMenorQueLength_NoVeMasAllaDeContar(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarMenorQueLength_NoVeMasAllaDeContar(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarNegativo_LanzaArgumentOutOfRange(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ContarNegativo_LanzaArgumentOutOfRange(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_DatosNulos_LanzaArgumentNull(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_DatosNulos_LanzaArgumentNull(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoAlFinal_DevuelveUltimoIndice(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoAlFinal_DevuelveUltimoIndice(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoAlInicio_DevuelveCero(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoAlInicio_DevuelveCero(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoEnMedio_DevuelveSuIndice(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoEnMedio_DevuelveSuIndice(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoIntermedioAusente_DevuelveMenosUno(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoIntermedioAusente_DevuelveMenosUno(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoMayorQueTodos_DevuelveMenosUno(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoMayorQueTodos_DevuelveMenosUno(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoMenorQueTodos_DevuelveMenosUno(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ObjetivoMenorQueTodos_DevuelveMenosUno(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_UnSoloElemento_EncuentraONo(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_UnSoloElemento_EncuentraONo(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ValoresRepetidos_DevuelvePrimeraAparicion(algoritmo: "Binaria")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Buscar_ValoresRepetidos_DevuelvePrimeraAparicion(algoritmo: "Secuencial")	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Secuencial_BuscarNull_EncuentraLaPosicionNula	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Secuencial_ComparadorPropio_LoUsa	Passed
+Logistica.Tests.Estructuras.BusquedaTests.Secuencial_DatosDesordenados_EncuentraPrimeraAparicion	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Desencolar_10000Elementos_OrdenFifo	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Desencolar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.EncolarYDesencolarIntercalados_IgualQueColaNativa	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Encolar_ValorNulo_SePermite	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Foreach_ModificarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Foreach_RecorreDelFrenteAlFinalSinRetirar	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Limpiar_ConElementos_QuedaVaciaYReutilizable	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Limpiar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Nueva_SinElementos_VaciaYLanzaAlLeer	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.UnElemento_VerFrenteNoLoRetiraYDesencolarSi	Passed
+Logistica.Tests.Estructuras.ColaCircularContratoTests.Vaciar_YVolverAEncolar_FuncionaComoNueva	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.CapacidadUno_AlternarEncolarYDesencolar	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: -1)	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: 0)	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.Encolar_ColaLlena_LanzaDesbordamientoYNoModifica	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.Limpiar_DespuesDeDarLaVuelta_ReiniciaIndices	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.MuchasVueltas_1000CiclosDeLlenadoParcial_IgualQueColaNativa	Passed
+Logistica.Tests.Estructuras.ColaCircularTests.VueltaCompleta_LlenarVaciarParcialYRellenar_ConservaFifo	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Desencolar_10000Elementos_OrdenFifo	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Desencolar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.EncolarYDesencolarIntercalados_IgualQueColaNativa	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Encolar_ValorNulo_SePermite	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Foreach_ModificarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Foreach_RecorreDelFrenteAlFinalSinRetirar	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Limpiar_ConElementos_QuedaVaciaYReutilizable	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Limpiar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Nueva_SinElementos_VaciaYLanzaAlLeer	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.UnElemento_VerFrenteNoLoRetiraYDesencolarSi	Passed
+Logistica.Tests.Estructuras.ColaEnlazadaContratoTests.Vaciar_YVolverAEncolar_FuncionaComoNueva	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_ColaVacia_LanzaEstructuraVacia	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_ComparadorInvertidoConEmpates_SigueSiendoFifo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_ComparadorInvertido_FuncionaComoMonticuloMaximo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_PrioridadesAleatoriasRepetidas_IgualAOrdenamientoEstable	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_PrioridadesDistintas_SaleLaMenorPrimero	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_PrioridadesRepetidas_EsEstableFifo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Desencolar_TodasConLaMismaPrioridad_ComportamientoDeColaFifo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.EncolarYDesencolar_Intercalados_MantienenPropiedadDeMonticulo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Encolar_1000Elementos_CreceYConservaOrden	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Encolar_PrioridadPersonalizadaConComparador_OrdenaSegunComparador	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Encolar_UnElemento_VerFrenteLoDevuelveSinRetirarlo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Heapify_ArregloNulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Heapify_ArregloVacio_ColaVaciaYUsable	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Heapify_NoModificaElArregloOriginal	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Heapify_PrioridadesRepetidas_EsEstableSegunOrdenDelArreglo	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Heapify_SeguidoDeEncolar_EmpatesRespetanLlegada	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.IntentarDesencolar_ColaVacia_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.IntentarDesencolar_ConElementos_DevuelveElementoYPrioridad	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Limpiar_ConElementos_QuedaVaciaYReutilizable	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Nueva_SinElementos_EstaVacia	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Propiedad_10000AleatoriosConEncolar_SalenIgualQueArraySort	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.Propiedad_10000AleatoriosConHeapify_SalenIgualQueArraySort	Passed
+Logistica.Tests.Estructuras.ColaPrioridadTests.VerFrente_ColaVacia_LanzaEstructuraVacia	Passed
+Logistica.Tests.Estructuras.DiccionarioPropiedadTests.Propiedad_20000OperacionesSimultaneas_TresImplementacionesIgualQueDictionary	Passed
+Logistica.Tests.Estructuras.DispersionTests.DispersionGenerica_ClaveNula_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.DispersionTests.DispersionGenerica_UsaElComparadorDeIgualdad	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1aReferencia_VectoresOficiales_Coinciden(texto: "", esperado: 2166136261)	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1aReferencia_VectoresOficiales_Coinciden(texto: "a", esperado: 3826002220)	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1aReferencia_VectoresOficiales_Coinciden(texto: "foobar", esperado: 3214735720)	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CadenaVacia_DevuelveBaseDeDesplazamiento	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CaracteresQueSoloDifierenEnByteAlto_NoColisionan	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_ClaveNula_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_Constantes_SonLasOficiales	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "GUIA-000001")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "Monclova, Coahuila")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "a")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "emoji \ud83d\udce6")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_CualquierCadena_IgualAReferenciaSobreUtf16LE(texto: "nandu ñandú ÑANDÚ")	Passed
+Logistica.Tests.Estructuras.DispersionTests.Fnv1a_MismaCadena_MismaDispersion	Passed
+Logistica.Tests.Estructuras.DispersionTests.MezclaFinal_CambiarUnBit_CambiaCercaDeLaMitadDeLosBits	Passed
+Logistica.Tests.Estructuras.DispersionTests.MezclaFinal_Cero_DevuelveCero	Passed
+Logistica.Tests.Estructuras.DispersionTests.MezclaFinal_EsBiyectiva_NoAgregaColisiones	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_ConMensajeYCausa_ConservaAmbos	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_HeredaDeBaseEInvalidOperation_ConMensajeEnEspanol(excepcion: Logistica.Estructuras.Excepciones.ClaveDuplicadaException: La clave ya existe en la estructura.)	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_HeredaDeBaseEInvalidOperation_ConMensajeEnEspanol(excepcion: Logistica.Estructuras.Excepciones.ClaveNoEncontradaException: La clave no existe en la estructura.)	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_HeredaDeBaseEInvalidOperation_ConMensajeEnEspanol(excepcion: Logistica.Estructuras.Excepciones.DesbordamientoException: La estructura alcanzo su capacidad maxima; no se pueden agregar mas elementos.)	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_HeredaDeBaseEInvalidOperation_ConMensajeEnEspanol(excepcion: Logistica.Estructuras.Excepciones.ElementoNoEncontradoException: Ningun elemento de la estructura cumple el criterio de busqueda.)	Passed
+Logistica.Tests.Estructuras.ExcepcionesTests.ExcepcionPropia_HeredaDeBaseEInvalidOperation_ConMensajeEnEspanol(excepcion: Logistica.Estructuras.Excepciones.EstructuraVaciaException: La estructura esta vacia; no hay elementos que leer o retirar.)	Passed
+Logistica.Tests.Estructuras.ExportacionDotTests.Arbol_10_20_30_40_50_25_NodosConFactorYEnlacesIzquierdoDerecho	Passed
+Logistica.Tests.Estructuras.ExportacionDotTests.Arbol_Vacio_GrafoSinNodos	Passed
+Logistica.Tests.Estructuras.ExportacionDotTests.Argumentos_Nulos_Lanzan	Passed
+Logistica.Tests.Estructuras.ExportacionDotTests.Cubetas_DoceGuias_DieciseisCubetasYCadenasEnOrden	Passed
+Logistica.Tests.Estructuras.ExportacionDotTests.Texto_EscapaComillasYDiagonales	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_AristasDePesoCero_DistanciaCeroYCaminoCompleto	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_CalleDobleSentido_ParaLaRedUrbana	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_EmpateDeDistancias_CaminoDeCostoMinimoValido	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoDeCormen_DistanciasConocidas(destino: "s", esperada: 0)	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoDeCormen_DistanciasConocidas(destino: "t", esperada: 8)	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoDeCormen_DistanciasConocidas(destino: "x", esperada: 9)	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoDeCormen_DistanciasConocidas(destino: "y", esperada: 5)	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoDeCormen_DistanciasConocidas(destino: "z", esperada: 7)	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoNoConexo_DestinoInalcanzable	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_GrafoNulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_OrigenIgualADestino_CaminoDeUnVerticeYDistanciaCero	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_OrigenInexistente_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_UnSoloVerticeConBucle_ElBucleNoCambiaNada	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Calcular_UnSoloVertice_DistanciaCero	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.CaminoHacia_CaminoLinealDe5000Vertices_SeReconstruyeCompleto	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.CaminoHacia_GrafoDeCormen_SaX_EsSYTX	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Consultas_DestinoInexistente_LanzanClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Consultas_VerticeAgregadoDespuesDelCalculo_LanzanClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.HojaDeRuta_GrafoDeCormen_TramosConPesoYAcumulado	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX	Passed
+Logistica.Tests.Estructuras.Grafos.DijkstraTests.Traza_NoRegistrada_ArregloVacioYMensaje	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Calcular_SinTraza_NoAsignaMemoriaPorPaso	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente(vertices: 12, semilla: 1)	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente(vertices: 40, semilla: 2)	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente(vertices: 5, semilla: 0)	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente(vertices: 80, semilla: 3)	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_CopiasDefensivas_ModificarlasNoAlteraElResultado	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_EstadoInicial_SoloElOrigenEnLaColaYDistanciasInfinitas	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_GrafoDeCormen_PasosMasUnoEstadosYOrdenSYZTX	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_GrafoDeCormen_TresEntradasObsoletasAlFinal	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_SinTraza_ArreglosVacios	Passed
+Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Reproducir_UltimoEstado_CoincideConDistanciaAYPredecesores	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarAristaBidireccional_CreaDosAristasConElMismoPeso	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarAristaBidireccional_ExtremoInexistente_NoAgregaMediaCalle	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarAristaBidireccional_MismoVertice_UnSoloBucle	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarAristaBidireccional_SobreAristaExistente_ReemplazaAmbas	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_Bucle_SePermiteYCuentaUnaArista	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_Nueva_ExisteConSuPesoYEsDirigida	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_Paralela_ReemplazaElPesoSinDuplicar	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoCero_SePermite	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoInvalido_LanzaArgumentOutOfRangeYNoModifica(peso: -0.0001)	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoInvalido_LanzaArgumentOutOfRangeYNoModifica(peso: -1)	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoInvalido_LanzaArgumentOutOfRangeYNoModifica(peso: -∞)	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoInvalido_LanzaArgumentOutOfRangeYNoModifica(peso: NaN)	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_PesoInvalido_LanzaArgumentOutOfRangeYNoModifica(peso: ∞)	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarArista_VerticeInexistente_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarVertice_Duplicado_LanzaClaveDuplicadaYNoModifica	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarVertice_Nulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.AgregarVertice_Varios_ContieneYConservaOrdenDeInsercion	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.ComparadorDeIgualdad_SinDistinguirMayusculas_TrataComoMismoVertice	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.ConsultasDeArista_VerticeInexistente_LanzanClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.EliminarArista_Existente_DevuelveTrueYYaNoExiste	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.EliminarArista_Inexistente_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.EliminarArista_UnSentidoDeCalleDoble_ConservaElOtro	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.ExportarMatrizAdyacencia_GrafoDeCuatroNodos_MatrizExacta	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.Nuevo_SinVertices_ContadoresEnCero	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.ObtenerPeso_AristaInexistente_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.Grafos.GrafoPonderadoTests.Vecinos_VariasAristas_EnOrdenDeInsercion	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.ArregloDinamico_EliminarEn_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.ArregloDinamico_Limpiar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.ColaPrioridad_Desencolar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.Diccionario_Eliminar_NoRetieneReferencias(tipo: "ArbolAvl")	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.Diccionario_Eliminar_NoRetieneReferencias(tipo: "ArbolBinarioBusqueda")	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.Diccionario_Eliminar_NoRetieneReferencias(tipo: "TablaHash")	Passed
+Logistica.Tests.Estructuras.LiberacionMemoriaTests.Pila_Desapilar_NoRetieneReferencias	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.AgregarAlFinal_VariosElementos_ConservaOrden	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.AgregarAlInicioYAlFinal_Mezclado_EnlacesCoherentes	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.AgregarAlInicio_VariosElementos_OrdenInverso	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.AgregarYEliminar_1000Elementos_ContarCorrecto	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Buscar_ListaVacia_LanzaElementoNoEncontrado	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Buscar_PredicadoNulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Buscar_PredicadoQueSeCumple_DevuelvePrimeraCoincidencia	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Buscar_SinCoincidencias_LanzaElementoNoEncontrado	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Contiene_ValoresConNull_UsaComparadorPorDefecto	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarPrimeroYUltimo_ListaVacia_LanzanEstructuraVacia	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarPrimero_NodoDesenlazado_TieneReferenciasNulas	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarPrimero_UnicoElemento_QuedaVacia	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarPrimero_VariosElementos_DevuelveCabezaYActualizaEnlaces	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarUltimo_UnicoElemento_QuedaVacia	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarUltimo_VariosElementos_DevuelveColaYActualizaEnlaces	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.EliminarValor_NodoIntermedio_NodoDesenlazadoTieneReferenciasNulas	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ListaVacia_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ValorDuplicado_SoloQuitaLaPrimeraAparicion	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ValorExistente_LoQuitaYDevuelveTrue(valor: 1, esperado: [2, 3])	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ValorExistente_LoQuitaYDevuelveTrue(valor: 2, esperado: [1, 3])	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ValorExistente_LoQuitaYDevuelveTrue(valor: 3, esperado: [1, 2])	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Eliminar_ValorInexistente_DevuelveFalseYNoModifica	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Foreach_EliminarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Foreach_ModificarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Foreach_RecorreDeCabezaACola	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.IntentarBuscar_ConYSinCoincidencia_DevuelveBool	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Limpiar_ConElementos_QuedaVaciaYNodosDesenlazados	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.Nueva_SinElementos_VaciaConCabezaYColaNulas	Passed
+Logistica.Tests.Estructuras.ListaEnlazadaTests.UnElemento_CabezaYColaSonElMismoNodo	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.MergeSort_DatosYaOrdenados_LinealPorOmisionDeMezcla	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "inverso")	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "ordenado")	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "tresValores")	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_TresValoresDistintos_CasiLineal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.TablaDeComparaciones_ParaElReporte	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_ConQuickSortYPesoDescendente_OrdenCorrecto	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_CopiaElArreglo_CambiosExternosNoLoAfectan	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_CriterioNulo_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_SinCriterios_LanzaArgumentException	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_TodosLosCriteriosEmpatan_DevuelveCero	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorCompuesto_UrgenciaYLuegoPeso_DesempataCorrectamente	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorInverso_InvierteYNoDesbordaConIntMinValue	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.ComparadorInverso_StringSinBase_UsaOrdinalInvertido	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_ArgumentosNulos_LanzanArgumentNull	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_EsEstable	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_OrdenInverso_ComparacionesCuadraticas	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoInterno_SoloOrdenaEseRango	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoInvalido_LanzaArgumentOutOfRange(inicio: -1, fin: 0)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoInvalido_LanzaArgumentOutOfRange(inicio: 0, fin: 3)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoInvalido_LanzaArgumentOutOfRange(inicio: 2, fin: 0)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoInvalido_LanzaArgumentOutOfRange(inicio: 4, fin: 3)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.InsercionSort_RangoVacioYUnElemento_NoHaceNada	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.MergeSort_ClavesRepetidas_ConservaOrdenOriginalEntreIguales(n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.MergeSort_ClavesRepetidas_ConservaOrdenOriginalEntreIguales(n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.MergeSort_ClavesRepetidas_ConservaOrdenOriginalEntreIguales(n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.EstabilidadYComparadoresTests.MergeSort_PorCodigoPostalTrasUrgencia_ConservaUrgenciaDentroDeCadaCodigo	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 0)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 15)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 16)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 2)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 3)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ComparadorInverso_OrdenDescendente	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ContarCero_NoModificaNada	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: -1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: 4)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ContarMenorQueLength_NoTocaLoDeDespues	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_DatosNulos_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_EnterosSinComparador_UsaComparerDefault	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_MuchasGuiasOrdinal_IgualQueArraySortOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_StringsConNulos_LosNulosVanPrimero	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_StringsSinComparador_UsaOrdenOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.HeapSortContratoTests.Ordenar_ValoresExtremos_SinDesbordamientos	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 0)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 15)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 16)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 2)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 3)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ComparadorInverso_OrdenDescendente	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ContarCero_NoModificaNada	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: -1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: 4)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ContarMenorQueLength_NoTocaLoDeDespues	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_DatosNulos_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_EnterosSinComparador_UsaComparerDefault	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_MuchasGuiasOrdinal_IgualQueArraySortOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_StringsConNulos_LosNulosVanPrimero	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_StringsSinComparador_UsaOrdenOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.MergeSortContratoTests.Ordenar_ValoresExtremos_SinDesbordamientos	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 0)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 15)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 16)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 2)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_AleatoriosDeVariosTamanos_IgualQueArraySort(n: 3)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ComparadorInverso_OrdenDescendente	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ContarCero_NoModificaNada	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: -1)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ContarFueraDeRango_LanzaArgumentOutOfRange(contar: 4)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ContarMenorQueLength_NoTocaLoDeDespues	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_DatosNulos_LanzaArgumentNull	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_EnterosSinComparador_UsaComparerDefault	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_MuchasGuiasOrdinal_IgualQueArraySortOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "dosValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "iguales", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "inverso", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "ordenado", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "organo", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 1000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 100000)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_Patron_IgualQueArraySort(patron: "tresValores", n: 17)	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_StringsConNulos_LosNulosVanPrimero	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_StringsSinComparador_UsaOrdenOrdinal	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortContratoTests.Ordenar_ValoresExtremos_SinDesbordamientos	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_MillonEnOrdenInverso_ProfundidadLogaritmica	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_NoEsEstable_EvidenciaConClavesRepetidas	Passed
+Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.UmbralInsercion_Es16	Passed
+Logistica.Tests.Estructuras.PilaTests.ApilarYDesapilar_10000Elementos_OrdenLifoCompleto	Passed
+Logistica.Tests.Estructuras.PilaTests.Apilar_HastaCapacidadMaxima_Permitido	Passed
+Logistica.Tests.Estructuras.PilaTests.Apilar_SuperandoCapacidadMaxima_LanzaDesbordamientoYNoModifica	Passed
+Logistica.Tests.Estructuras.PilaTests.Apilar_TrasDesapilarEnPilaLlena_VuelveAPermitir	Passed
+Logistica.Tests.Estructuras.PilaTests.Apilar_UnElemento_VerCimaLoDevuelveSinRetirarlo	Passed
+Logistica.Tests.Estructuras.PilaTests.Apilar_ValorNulo_SePermiteYSeRecupera	Passed
+Logistica.Tests.Estructuras.PilaTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: -5)	Passed
+Logistica.Tests.Estructuras.PilaTests.Constructor_CapacidadNoPositiva_LanzaArgumentOutOfRange(capacidad: 0)	Passed
+Logistica.Tests.Estructuras.PilaTests.Desapilar_PilaVacia_LanzaEstructuraVacia	Passed
+Logistica.Tests.Estructuras.PilaTests.Desapilar_TrasVaciarla_LanzaEstructuraVacia	Passed
+Logistica.Tests.Estructuras.PilaTests.Desapilar_VariosElementos_OrdenLifo	Passed
+Logistica.Tests.Estructuras.PilaTests.Foreach_ApilarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.PilaTests.Foreach_DesapilarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.PilaTests.Foreach_RecorreDeCimaAFondo	Passed
+Logistica.Tests.Estructuras.PilaTests.Limpiar_ConElementos_QuedaVaciaYReutilizable	Passed
+Logistica.Tests.Estructuras.PilaTests.Nueva_SinElementos_EstaVacia	Passed
+Logistica.Tests.Estructuras.PilaTests.VerCima_PilaVacia_LanzaEstructuraVacia	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Agregar_10000GuiasConsecutivas_TodasRecuperables	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Agregar_ClaveDuplicada_LanzaYConservaValorOriginal	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Agregar_UnElemento_ObtenerLoDevuelve	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Agregar_ValorNulo_SePermite	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.ClavesYValores_CorrespondenPorPosicion	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Contiene_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Eliminar_ClaveExistente_DevuelveTrueYYaNoEsta	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Eliminar_ClaveInexistente_DevuelveFalseYNoModifica	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Eliminar_DiccionarioVacio_DevuelveFalse	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Eliminar_DosVecesLaMismaClave_SegundaDevuelveFalse	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Eliminar_TodasLasClaves_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Foreach_AgregarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Foreach_DevuelveTodosLosParesEnElOrdenDeClaves	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Foreach_EliminarDuranteRecorrido_LanzaInvalidOperation	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Indexador_AsignarClaveExistente_ReemplazaSinDuplicar	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Indexador_AsignarClaveNueva_Inserta	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.IntentarObtener_ConYSinClave_DevuelveBool	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Limpiar_ConElementos_QuedaVacioYReutilizable	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Nuevo_SinElementos_VacioYSinClaves	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Obtener_DiccionarioVacio_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Operaciones_ClaveNula_LanzanArgumentNull	Passed
+Logistica.Tests.Estructuras.TablaHashContratoTests.Propiedad_20000OperacionesAleatorias_IgualQueDictionaryNativo	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Agregar_100000Claves_FactorCargaSiempreAcotadoYRehashesLogaritmicos	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Agregar_HastaFactorCarga075_NoHaceRehash	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Agregar_SuperandoFactorCarga075_DuplicaCubetasYConservaTodo	Passed
+Logistica.Tests.Estructuras.TablaHashTests.ColisionTotal_EliminarCabezaMedioYFinDeLaCadena_Funciona	Passed
+Logistica.Tests.Estructuras.TablaHashTests.ColisionTotal_TodasEnUnaCubeta_SigueSiendoCorrecta	Passed
+Logistica.Tests.Estructuras.TablaHashTests.ComparadorSinDistinguirMayusculas_UsaDispersionCoherente	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 1, esperadas: 1)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 10, esperadas: 16)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 16, esperadas: 16)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 17, esperadas: 32)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 2, esperadas: 2)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasIniciales_SeRedondeanAPotenciaDeDos(pedidas: 3, esperadas: 4)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasInvalidas_LanzaArgumentOutOfRange(cubetas: -1)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasInvalidas_LanzaArgumentOutOfRange(cubetas: 0)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_CubetasInvalidas_LanzaArgumentOutOfRange(cubetas: 1073741825)	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Constructor_PorDefecto_16CubetasYMetricasEnCero	Passed
+Logistica.Tests.Estructuras.TablaHashTests.CubetasOcupadas_SeMantieneAlAgregarYEliminar	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Fnv1a_10000GuiasConsecutivas_CadenasCortas	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Indexador_ReemplazarValor_NoProvocaRehash	Passed
+Logistica.Tests.Estructuras.TablaHashTests.Limpiar_ConservaCubetasYRehashes	Passed
+Logistica.Tests.Estructuras.TablaHashTests.MezclaFmix32_ClavesMultiplosDePotenciaDeDos_SeRepartenMejorQueSinMezcla	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Agregar_SinTraza_LasRotacionesNoAsignanMemoria	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 0)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 1)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 15)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 3)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 31)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_HastaTreintaYUnNodos_MuestraCadaClaveUnaVez(nodos: 7)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Dibujar_TreintaYDosNodos_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.FormatearTrazaAvl_Secuencia_TablaConRotacionPivoteYAltura	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_10_20_30_40_50_25_RotacionesYDibujoEsperados	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_ArgumentosNulos_LanzanArgumentNull	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_CasoMinimoDeTresNodos_RegistraLaRotacionConSuPivote(claves: [10, 20, 30], tipo: DD, desbalanceado: 10, factor: -2, pivote: 20)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_CasoMinimoDeTresNodos_RegistraLaRotacionConSuPivote(claves: [10, 30, 20], tipo: DI, desbalanceado: 10, factor: -2, pivote: 20)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_CasoMinimoDeTresNodos_RegistraLaRotacionConSuPivote(claves: [30, 10, 20], tipo: ID, desbalanceado: 30, factor: 2, pivote: 20)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_CasoMinimoDeTresNodos_RegistraLaRotacionConSuPivote(claves: [30, 20, 10], tipo: II, desbalanceado: 30, factor: 2, pivote: 20)	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_ClaveDuplicada_LanzaYLaTrazaNoDejaRegistroActivo	Passed
+Logistica.Tests.Estructuras.TrazaAvlTests.Insertar_ConYSinTraza_ProducenElMismoArbol	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Argumentos_Nulos_Lanzan	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Desencolar_DosElementos_MueveElUltimoALaRaizYLoRetira	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Desencolar_UnElemento_QuedaVacia	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Encolar_SegundoMasUrgente_ComparaConElPadreEIntercambia	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Encolar_UnElemento_SinPasosYElNuevoQuedaEnLaRaiz	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.Grabar_AlTerminar_QuitaElRegistroYLaColaSigueFuncionando	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.QuinceElementos_CadaOperacionReproduceElMonticuloFinal	Passed
+Logistica.Tests.Estructuras.TrazaColaPrioridadTests.SinGrabacion_LosIntercambiosNoAsignanMemoria	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.Colisiones_CoincidenConVisualizarCubetas	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.FormatearTrazaHash_TablaConDispersionHexadecimalColisionYRehash	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.Insertar_ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.Insertar_DoceGuiasEnOchoCubetas_IndiceEsDispersionYMascaraEnCadaPaso	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.Insertar_GuiasPorDefecto_TienenColisionYRehash	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.Insertar_RehashExactamenteAlSuperarElFactorDeCargaMaximo	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.VisualizarCubetas_CadenasEnOrdenDeLaCubetaYResumen	Passed
+Logistica.Tests.Estructuras.TrazaTablaHashTests.VisualizarCubetas_MasCubetasQueElMaximo_LasResume	Passed
+Logistica.Tests.HumoTests.Solucion_CompilaYEjecutaPruebas_PruebaDeHumoPasa	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.AsignarPendientes_TodaLaFlotaEnRuta_SeDetieneSinAsignarNiPerderElPedido	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.Asignar_CambiaEstadosYCargaLosVehiculosEnOrdenDePrioridad	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.BestFit_EligeElVehiculoMasAjustadoDondeCabe	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.BestFit_EmpateDeCapacidadDisponible_GanaElPrimeroDeLaFlota	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.BestFit_VehiculoEnRuta_SeIgnoraAunqueSeaElMasAjustado	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.ColaVacia_SinAsignaciones	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.Constructor_ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.DeshacerAsignacion_PedidoVuelveAlFrenteYElVehiculoRecuperaCapacidad	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.FlotaVacia_SeDetieneSinTocarLaCola	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.Flota_DevuelveCopia	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.HistorialLleno_SeDetieneYElPedidoQuedaEnLaCola	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.NoAdelantar_ExpressQueNoCabeAhora_DetieneYNoDejaPasarAlEstandar	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.NoCabeAhoraPeroSiDespues_TrasDescargarSeAsignaEnOrden	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.OperacionAsignar_VehiculoEnRuta_LanzaSinTocarElDespacho	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.PedidoDelTamanoExactoDelVehiculoMasGrande_NoSeRechaza	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.PedidoMasPesadoQueTodaLaFlota_SeRechazaYSeContinua	Passed
+Logistica.Tests.Servicios.AsignacionCargaTests.Propiedad_200PedidosAleatorios_InvariantesDeLaAsignacion	Passed
+Logistica.Tests.Servicios.BufferRecepcionTests.Dinamico_10000Pedidos_SinTopeYEnOrdenFifo	Passed
+Logistica.Tests.Servicios.BufferRecepcionTests.Estatico_CapacidadInvalida_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Servicios.BufferRecepcionTests.Estatico_Lleno_RechazaConDesbordamientoYConservaLoRecibido	Passed
+Logistica.Tests.Servicios.BufferRecepcionTests.Extraer_BufferVacio_LanzaEstructuraVacia(tipo: "dinamico")	Passed
+Logistica.Tests.Servicios.BufferRecepcionTests.Extraer_BufferVacio_LanzaEstructuraVacia(tipo: "estatico")	Passed
+Logistica.Tests.Servicios.CancelacionTests.CancelarEnBuffer_ProcesarYDeshacer_VuelveAlBufferComoRegistrado	Passed
+Logistica.Tests.Servicios.CancelacionTests.Cancelar_FolioInexistenteOYaCancelado_Lanza	Passed
+Logistica.Tests.Servicios.CancelacionTests.DeshacerCancelacion_AntesDeQueSeDescarte_ConservaSuLugarSinDuplicarse	Passed
+Logistica.Tests.Servicios.CancelacionTests.DeshacerCancelacion_BufferEstaticoLleno_FallaSinCorromperNada	Passed
+Logistica.Tests.Servicios.CancelacionTests.DeshacerCancelacion_PedidoYaDescartadoDelMonticulo_VuelveALaColaDeVerdad	Passed
+Logistica.Tests.Servicios.CancelacionTests.RehacerCancelacion_VuelveACancelar	Passed
+Logistica.Tests.Servicios.CancelacionTests.RestaurarCancelacion_ArgumentosInvalidos_LanzanReglaDeNegocio	Passed
+Logistica.Tests.Servicios.CatalogoTests.ArgumentosNulos_LanzanArgumentNull	Passed
+Logistica.Tests.Servicios.CatalogoTests.BuscarRango_InclusivoConLimitesExistentesYAusentes	Passed
+Logistica.Tests.Servicios.CatalogoTests.CatalogoVacio_ConsultasNoEncuentranNada	Passed
+Logistica.Tests.Servicios.CatalogoTests.Eliminar_QuitaDeLosTresIndices	Passed
+Logistica.Tests.Servicios.CatalogoTests.ListarOrdenado_DevuelvePorGuiaAunqueSeRegistrenDesordenadas	Passed
+Logistica.Tests.Servicios.CatalogoTests.ObtenerPorGuia_Express_ConservaTodosLosDatos	Passed
+Logistica.Tests.Servicios.CatalogoTests.Propiedad_5000OperacionesAleatorias_LosTresIndicesCoinciden	Passed
+Logistica.Tests.Servicios.CatalogoTests.Registrar_FallaEnElIndiceOrdenado_DeshaceLaInsercionEnLaTablaHash	Passed
+Logistica.Tests.Servicios.CatalogoTests.Registrar_GuiaDuplicada_LanzaYNoModificaNingunIndice	Passed
+Logistica.Tests.Servicios.CatalogoTests.Registrar_LasTresBusquedasDevuelvenLaMismaInstancia	Passed
+Logistica.Tests.Servicios.EstabilidadMemoriaTests.CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno	Passed
+Logistica.Tests.Servicios.EstabilidadMemoriaTests.PedidosCancelados_TrasDescargarse_NoQuedanRetenidos	Passed
+Logistica.Tests.Servicios.EstabilidadMemoriaTests.PedidosEntregadosPorElReparto_ConLaAuditoriaVaciada_NoQuedanRetenidos	Passed
+Logistica.Tests.Servicios.EstabilidadMemoriaTests.PedidosEntregados_TrasDescargarse_NoQuedanRetenidos	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.CrearPedido_ManualContinuaLosConsecutivos	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.GenerarClientes_LigadosEnOrdenADom01HastaDom11ConSuCodigoPostal	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.GenerarLote_AproximadamenteTreintaPorCientoExpress	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.GenerarPedidos_RangosGuiasConsecutivasYFechasCrecientes	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.GenerarPedidos_SinClientes_LanzaArgumentException	Passed
+Logistica.Tests.Servicios.GeneradorDatosTests.MismaSemilla_MismosDatos_YOtraSemillaDatosDistintos	Passed
+Logistica.Tests.Servicios.IntegracionTests.PuntaAPunta_30Pedidos_TresVehiculos_RecorridosYDeshacerUltimaAsignacion	Passed
+Logistica.Tests.Servicios.LotesTests.ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Servicios.LotesTests.OrdenarEstable_UnCriterio_EquivaleAMergeSort	Passed
+Logistica.Tests.Servicios.LotesTests.OrdenarEstable_VariosCriterios_IgualQueOrderByThenBy	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: CodigoPostal, algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: CodigoPostal, algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: CodigoPostal, algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: NumeroGuia, algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: NumeroGuia, algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: NumeroGuia, algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Peso, algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Peso, algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Peso, algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Urgencia, algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Urgencia, algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: Urgencia, algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: UrgenciaLuegoPeso, algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: UrgenciaLuegoPeso, algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal(criterio: UrgenciaLuegoPeso, algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_Descendente_PesoDeMayorAMenor(algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_Descendente_PesoDeMayorAMenor(algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_Descendente_PesoDeMayorAMenor(algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_LoteVacioYDeUnElemento(algoritmo: HeapSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_LoteVacioYDeUnElemento(algoritmo: MergeSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_LoteVacioYDeUnElemento(algoritmo: QuickSort)	Passed
+Logistica.Tests.Servicios.LotesTests.Ordenar_MergeSort_EsEstableIgualQueOrderBy	Passed
+Logistica.Tests.Servicios.LotesTests.PorUrgenciaLuegoPeso_ExpressPrimeroYDentroDeCadaUrgenciaPorPeso	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.AsignarPendientes_DespachadosAMano_SeAsignanPrimero	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.Cancelar_UnDespachadoPendienteDeCarga_LoRetiraYDeshacerLoRestaura	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.DeshacerAsignacionDeUnDespachado_VuelveAlFrenteDePendientes_YLuegoSePuedeDeshacerElDespacho	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.DespachadoMasPesadoQueLaFlota_SeRechazaYDeshacerLoDevuelveAPendientes	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.Despachar_DejaElPedidoEnPendientesDeCarga_YDeshacerLoRetira	Passed
+Logistica.Tests.Servicios.PendientesDeCargaTests.NoAdelantar_UnDespachadoQueNoCabeAhora_DetieneAntesDeLaCola	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.AgregarConexion_NodoInexistente_NoModificaLaRed	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.AgregarNodo_Duplicado_LanzaClaveDuplicada	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.Constructor_ConexionANodoInexistente_LanzaClaveNoEncontradaConElCodigo	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.FormatearMatrizAdyacencia_DemasiadosNodos_LanzaArgumentOutOfRange	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.FormatearMatrizAdyacencia_SeisNodosNoDomicilio_GuionDondeNoHayArista	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.Grafo_EsDeSoloLectura	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.ObtenerNodo_InexistenteLanzaYExistenteDevuelveLosDatos	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.RedEjemplo_DistanciasRealistasEntre05Y25Km	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.RedEjemplo_TieneLosNodosYAristasEsperados	Passed
+Logistica.Tests.Servicios.RedLogisticaTests.Version_AumentaSoloConCambiosEfectivos	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.Bitacora_EsUnaCopiaYSoloCrece	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.Bitacora_RegistraEjecutarDeshacerYRehacerConFechaYConsecutivo	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.CambiarEstado_DeshacerUnaCancelacion_RestauraElEstadoAunqueNoSeaTransicionNormal	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.CambiarEstado_PedidoModificadoFueraDeLaAuditoria_NoSeRevierteYSigueApilado	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.CambiarEstado_TransicionInvalida_NoSeApila	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.Constructor_ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.DeshacerDespacho_ElPedidoVuelveAlFrenteYASuEstado	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.HistorialLleno_LanzaDesbordamientoAntesDeEjecutar	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.HistorialLleno_TrasDeshacerVuelveAAdmitir	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.Nuevo_SinHistorial_NoPuedeDeshacerNiRehacer	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.OperacionNueva_InvalidaElRehacer	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.OperacionQueFallaAlEjecutar_NoSeApilaNiBorraElRehacer	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.OperacionQueFallaAlRehacer_SigueEnLaCimaDeRehacer	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.OperacionQueFallaAlRevertir_SigueEnLaCimaDeDeshacer	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.Operaciones_RevertirSinEjecutar_LanzanReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.RehacerDespacho_SiLlegoUnPedidoMasUrgente_SeRechazaSinCambios	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.VaciarHistorial_ConDeshacerYRehacer_ConfirmaTodoYLoAnotaEnLaBitacora	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.VaciarHistorial_SinOperaciones_DevuelveCeroYNoRegistraNada	Passed
+Logistica.Tests.Servicios.ServicioAuditoriaTests.VariosDeshacerYRehacerEncadenados_RestauranElOrdenExacto	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Constructor_ArgumentosNulos_LanzanArgumentNull	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.DespacharSiguiente_CambiaEstadoYRegistraLaHora	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.DespacharYVerSiguiente_ColaVacia_LanzanEstructuraVacia	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Despachar_ExpressAntesQueEstandarYFifoDentroDeCadaPrioridad	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Despachar_MismaPrioridadYFecha_DesempataPorFolio	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.PedidoCanceladoEnElBuffer_NoEntraALaCola	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.PedidoCanceladoEnLaCola_SeDescartaAlLlegarAlFrente	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.ProcesarRecepcion_PasaTodoALaColaEnEstadoEnColaDespacho	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Propiedad_10000PedidosAleatorios_SeDespachanEnElOrdenDeLaClave(tipoBuffer: "dinamico")	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Propiedad_10000PedidosAleatorios_SeDespachanEnElOrdenDeLaClave(tipoBuffer: "estatico")	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.RecibirPedido_BufferEstaticoLleno_ContrapresionSinRegistrarElPedido	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.RecibirPedido_NoRegistradoODuplicado_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.RecibirPedido_QuedaEnBufferRegistrado	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.Reencolar_EstadoIncorrectoODuplicado_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioDespachoTests.VerSiguiente_NoSacaElPedido	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.CicloCompleto_DeRegistradoAEntregadoYDeshacerHastaDondeLlegaLaAuditoria	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.ConfirmarEntrega_FolioQueNoEstaEnNingunVehiculo_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.ConfirmarEntrega_PedidoEnRuta_EntregaDescargaYSePuedeDeshacerYRehacer	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.ConfirmarEntrega_PedidoQueNoEstaEnRuta_LanzaReglaDeNegocioYNoCambiaNada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.Constructor_ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.DeshacerEntregaFallida_PedidoCanceladoMientrasEsperaba_LanzaYNoCambiaNada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.DeshacerFinalizarRuta_VehiculoConCargaNueva_LanzaYSigueEnBase	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.DeshacerIniciarRuta_CargaModificadaFueraDeLaAuditoria_LanzaYNoCambiaNada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.DeshacerIniciarRuta_DejaVehiculoPedidosYRecorridoComoEstaban	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.EntregaFallida_SeReasignaAOtroVehiculoEnLaSiguienteAsignacion	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.FinalizarRuta_ConPedidosPendientes_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.FinalizarRuta_SinPedidos_RegresaABaseYDeshacerLoDevuelveARuta	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.IniciarRuta_SinCarga_LanzaReglaDeNegocioYNoCambiaNada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.IniciarRuta_VehiculoConCarga_PedidosEnRutaYRecorridoGuardado	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.IniciarRuta_YaEnRuta_LanzaReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.Operaciones_HistorialLleno_NoSeEjecutan	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.Operaciones_PlacaInexistente_LanzanClaveNoEncontrada	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.RegistrarEntregaFallida_PedidoEnRuta_RegresaAlFrenteDePendientesDeCargaYSeDeshace	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.RegistrarEntregaFallida_SinMotivo_LanzaArgumentException(motivo: "   ")	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.RegistrarEntregaFallida_SinMotivo_LanzaArgumentException(motivo: "")	Passed
+Logistica.Tests.Servicios.ServicioRepartoTests.Revertir_OperacionesNuncaEjecutadas_LanzanReglaDeNegocio	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Cache_MilesDeConsultas_NuncaGuardaMasDeUnResultadoPorNodo	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Cache_MismoOrigenReutilizaElResultado	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Cache_ResultadoSinTrazaSeRecalculaSiAhoraSePideTraza	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Cache_SeInvalidaAlAgregarUnaConexion	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Cache_SeInvalidaAlEliminarUnaConexion	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.CalcularRuta_Alm01ADom07_RutaMinimaConHojaDeRuta	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.CalcularRuta_ConTraza_IncluyeLaTablaDeDijkstra	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.CalcularRuta_Dom12Inaccesible_CaminoInexistenteNombrandoAmbosNodos	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.CalcularRuta_NodoInexistente_LanzaClaveNoEncontrada	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.CalcularRuta_OrigenIgualADestino_CaminoDeUnNodoYDistanciaCero	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.Dom12_NadieLlegaAEl_PeroElSiPuedeSalir	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_ArgumentosInvalidos_Lanzan	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_CallesDeUnSentido_InalcanzableDesdeLaPosicionActualYSinRegreso	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_ConDom12_LoReportaInalcanzableYSigueConElResto	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_DestinosRepetidosYLaBase_SeIgnoran	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_SinDestinos_SoloLaBaseYDistanciaCero	Passed
+Logistica.Tests.Servicios.ServicioRuteoTests.PlanificarRecorrido_TresParadas_OrdenDelVecinoMasCercanoYRegreso	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.Auditoria_OperacionesParaDeshacerYRehacer_DeLaCimaAlFondo	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.Catalogo_ObtenerMetricas_ReflejaLosIndices	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.RegistroPedidos_BufferLleno_RetiraLasGuiasDelCatalogo	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.RegistroPedidos_GuiaDuplicada_NoModificaNada	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.RegistroPedidos_RegistraGuiasYRecibeEnElBuffer	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.Ruteo_PlanificarRecorridoDeUnVehiculo_UsaLosDomiciliosDeSuCarga	Passed
+Logistica.Tests.Servicios.ServiciosDeAplicacionTests.ServicioClientes_RegistrarObtenerYTodos	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.Calcular_Alm01ADom07_24KmMismaRutaQueLaConsolaYTrazaCompleta	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.Calcular_ErroresComoProblemDetails	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.FinalizarRuta_ConPedidos400YSinPedidosVuelveABase	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.Flota_PlacaYFolioInexistentesYMotivoVacio	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.Flujo_AsignarIniciarEntregarFallidaYDeshacer_EstadosConsistentes	Passed
+Logistica.Tests.Web.ApiRedFlotaTests.Red_Completa_NodosConCoordenadasAristasYMatriz	Passed
+Logistica.Tests.Web.ApiWebTests.CancelarYDeshacer_ElPedidoVuelveALaCola	Passed
+Logistica.Tests.Web.ApiWebTests.Dashboard_DatosPrecargados_ConteosDeLaSesion	Passed
+Logistica.Tests.Web.ApiWebTests.Despachar_SacaLaRaizConSuTrazaYQuedaEnLaAuditoria	Passed
+Logistica.Tests.Web.ApiWebTests.Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado	Passed
+Logistica.Tests.Web.ApiWebTests.Despacho_GetGenerarYProcesar_BufferCircularYTrazasDeEncolar	Passed
+Logistica.Tests.Web.ApiWebTests.ProblemDetails_ColaVaciaFolioInexistenteYCantidadInvalida	Passed
+Logistica.Tests.Web.ApiWebTests.Reiniciar_BufferDinamicoSinCuerpoYTipoInvalido	Passed
+Logistica.Tests.Web.ApiWebTests.Reiniciar_MismaSemilla_MismosDatos	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/", tipo: "text/html")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/css/estilos.css", tipo: "text/css")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/index.html", tipo: "text/html")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/api.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/mapa.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/paginas/despacho.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/paginas/flota.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/paginas/red.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.ArchivosEstaticos_SeSirven(ruta: "/js/reproductor.js", tipo: "text/javascript")	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.Estructura_NombreDeLaClaseQueLanzo	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.Raiz_DevuelveElIndiceConLaBarraLateral	Passed
+Logistica.Tests.Web.ArchivosEstaticosTests.Wwwroot_SinReferenciasExternas	Passed
+Logistica.Tests.Web.DisposicionRedTests.Posicion_CodigoInexistenteONulo_Lanza	Passed
+Logistica.Tests.Web.DisposicionRedTests.Posicion_Dom12EnLaEsquinaInferiorIzquierdaYAlmacenesNorteSur	Passed
+Logistica.Tests.Web.DisposicionRedTests.Posicion_TodoNodoDeLaRedTieneCoordenadaDentroDeLaCaja	Passed
+Logistica.Tests.Web.DisposicionRedTests.Todas_NingunParDeNodosAMenosDe60Unidades	Passed
+Logistica.Tests.Web.DisposicionRedTests.Todas_NingunaCalleSeCruzaConOtra	Passed

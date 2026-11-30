@@ -28,8 +28,9 @@ La empresa necesita un sistema que:
 
 ## Objetivo general
 
-Diseñar, implementar y verificar una plataforma de consola de administración de envíos, almacén, despacho priorizado
-y ruteo óptimo, construida sobre estructuras de datos implementadas desde cero, cuya eficiencia se demuestre de forma
+Diseñar, implementar y verificar una plataforma de administración de envíos, almacén, despacho priorizado
+y ruteo óptimo, con interfaz de consola y versión web local, construida sobre estructuras de datos implementadas desde
+cero, cuya eficiencia se demuestre de forma
 teórica (análisis de complejidad) y empírica (banco de pruebas con 10,000 a 100,000 registros).
 
 ## Objetivos específicos
@@ -51,12 +52,17 @@ Cada objetivo corresponde a una fase del proyecto integrador:
 7. **Pruebas, refactorización y cierre:** verificar con pruebas automatizadas, refactorizar con criterios de código
    limpio sin cambiar el comportamiento y documentar el sistema.
 
+Se agregó una fase extra, no prevista al inicio: la **versión web (W1 y W2)**, que presenta las mismas funciones de
+forma visual (montículo, Dijkstra y pilas animados) sin duplicar la lógica de los servicios.
+
 ## Alcance y limitaciones
 
-- **Alcance:** la plataforma completa en consola, con menús por módulo, una demostración guiada reproducible
-  (`--demo`), el banco de pruebas empírico y la batería de pruebas automatizadas.
-- **Interfaz de consola:** no hay interfaz gráfica ni web, ni persistencia en base de datos; el estado vive en memoria
-  durante la sesión.
+- **Alcance:** la plataforma completa con dos capas de presentación sobre los mismos servicios: la consola, con menús
+  por módulo y una demostración guiada reproducible (`--demo`), y la versión web local (`src/Logistica.Web`, en
+  `http://localhost:5080`, sin internet). Incluye también el banco de pruebas empírico y 1057 pruebas automatizadas,
+  todas correctas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->.
+- **Interfaces y persistencia:** la versión web es local, sin autenticación ni servidor público, y no hay persistencia
+  en base de datos; el estado vive en memoria durante la sesión.
 - **Red de demostración ficticia:** la red logística es un ejemplo de 18 nodos (2 almacenes, 4 centros de acopio y 12
   domicilios) con nombres genéricos y distancias de 0.5 a 25 km<!-- fuente: src/Logistica.Servicios/Ruteo/RedEjemplo.cs -->;
   no corresponde a calles reales de la ciudad.

@@ -7,6 +7,7 @@ digraph "Arquitectura" {
   "Logistica.Dominio" [label="Logistica.Dominio\nentidades y maquina de estados"];
   "Logistica.Estructuras" [label="Logistica.Estructuras\nTDAs genericos desde cero"];
   "Logistica.Servicios" [label="Logistica.Servicios\ndespacho, catalogo, ruteo,\ncarga, reparto, auditoria"];
+  "Logistica.Web" [label="Logistica.Web\nAPI minima ASP.NET Core\n+ HTML/CSS/JS (localhost)"];
   "Logistica.Tests" [label="Logistica.Tests\npruebas xUnit", style="rounded,dashed"];
   "Logistica.Benchmark" -> "Logistica.Estructuras";
   "Logistica.Benchmark" -> "Logistica.Dominio";
@@ -15,9 +16,11 @@ digraph "Arquitectura" {
   "Logistica.Dominio" -> "Logistica.Estructuras";
   "Logistica.Servicios" -> "Logistica.Dominio";
   "Logistica.Servicios" -> "Logistica.Estructuras";
+  "Logistica.Web" -> "Logistica.Servicios";
   "Logistica.Tests" -> "Logistica.Estructuras" [style=dashed];
   "Logistica.Tests" -> "Logistica.Dominio" [style=dashed];
   "Logistica.Tests" -> "Logistica.Servicios" [style=dashed];
   "Logistica.Tests" -> "Logistica.Consola" [style=dashed];
   "Logistica.Tests" -> "Logistica.Benchmark" [style=dashed];
+  "Logistica.Tests" -> "Logistica.Web" [style=dashed];
 }

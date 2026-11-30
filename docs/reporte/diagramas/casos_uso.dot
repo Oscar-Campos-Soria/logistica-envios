@@ -1,0 +1,52 @@
+// Diagrama de casos de uso (seccion 08). Escrito a mano (no hay objeto del sistema del que generarlo); los casos y
+// actores corresponden a los menus de la consola y a las paginas de la version web.
+digraph "Casos de uso" {
+  rankdir=LR;
+  graph [fontname="Liberation Sans", fontsize=11, nodesep=0.25, ranksep=1.1];
+  node [fontname="Liberation Sans", fontsize=10];
+  edge [fontname="Liberation Sans", fontsize=8, arrowhead=none];
+
+  node [shape=plaintext];
+  recepcionista [label="«actor»\nRecepcionista\nde almacén"];
+  despachador [label="«actor»\nDespachador"];
+  supervisor [label="«actor»\nSupervisor / auditor"];
+  transportista [label="«actor»\nTransportista"];
+  expositor [label="«actor»\nExpositor / evaluador"];
+
+  subgraph cluster_sistema {
+    label="Plataforma de logística (consola y web local)";
+    style=rounded; color="#1f5fd6"; fontcolor="#1f5fd6";
+    node [shape=ellipse, style=filled, fillcolor="#eef3fd", color="#1f5fd6"];
+    uc1 [label="UC1 Registrar pedido"];
+    uc2 [label="UC2 Procesar recepción\ny despachar"];
+    uc3 [label="UC3 Asignar carga\na la flota"];
+    uc4 [label="UC4 Calcular ruta y\nplanificar recorrido"];
+    uc5 [label="UC5 Salir a ruta y\nconfirmar entrega"];
+    uc6 [label="UC6 Deshacer / rehacer\noperación"];
+    cancelar [label="Cancelar pedido"];
+    catalogo [label="Consultar catálogo\nde guías"];
+    lotes [label="Ordenar lote\nde paquetes"];
+    bitacora [label="Registrar operación\nen la auditoría"];
+    demo [label="Ejecutar la demostración\n(--demo y páginas animadas)"];
+  }
+
+  recepcionista -> uc1;
+  recepcionista -> catalogo;
+  despachador -> uc2;
+  despachador -> lotes;
+  supervisor -> uc3;
+  supervisor -> uc4;
+  supervisor -> uc6;
+  transportista -> uc5;
+  transportista -> uc4;
+  expositor -> demo;
+
+  edge [style=dashed, arrowhead=vee];
+  uc2 -> bitacora [label="«include»"];
+  uc3 -> bitacora [label="«include»"];
+  uc5 -> bitacora [label="«include»"];
+  cancelar -> uc2 [label="«extend»"];
+  uc5 -> uc4 [label="«include»\n(planifica el recorrido)"];
+  demo -> uc2 [label="«include»"];
+  demo -> uc4 [label="«include»"];
+}

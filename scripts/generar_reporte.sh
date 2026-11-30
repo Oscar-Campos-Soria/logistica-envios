@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # Genera el documento tecnico: docs/reporte/salida/Reporte_Tecnico_Logistica.docx y .pdf
 #
-# Pasos: compila (Release), exporta los diagramas DOT desde los objetos reales (--exportar-diagramas) y la arquitectura
-# desde los .csproj, los renderiza a PNG, copia las graficas del banco, genera las tablas de complejidad desde la
-# documentacion XML, captura la salida de la demo, arma la plantilla de estilos, une las secciones (portada desde
-# datos.json, figuras y tablas numeradas), convierte con pandoc a .docx y con LibreOffice a PDF actualizando el indice.
+# Pasos: compila (Release), exporta los diagramas DOT desde los objetos reales (--exportar-diagramas: red, AVL, hash,
+# estados y diagramas de clases por reflexion) y la arquitectura desde los .csproj, los renderiza a PNG, copia las
+# graficas del banco, genera las tablas de complejidad desde la documentacion XML, captura la salida de la demo,
+# verifica la trazabilidad (requerimientos, riesgos y casos de prueba contra archivos, pruebas, endpoints y commits
+# reales) y genera el bloque de Ingenieria de Software (costo/beneficio, riesgos, Gantt, secuencia, tablas), arma la
+# plantilla de estilos, une las secciones (portada desde datos.json, figuras y tablas numeradas), convierte con pandoc a
+# .docx y con LibreOffice a PDF actualizando el indice.
 #
 # Uso: bash scripts/generar_reporte.sh [--con-pruebas]
-#   --con-pruebas  ademas vuelve a capturar en docs/reporte/fuentes/ el conteo de pruebas, la cobertura, las metricas
-#                  de codigo y las salidas de las pruebas que se citan (tarda alrededor de un minuto mas).
+#   --con-pruebas  ademas vuelve a capturar en docs/reporte/fuentes/ el conteo de pruebas, el resultado de cada prueba
+#                  (resultados_pruebas.tsv, desde el TRX), la cobertura, las metricas de codigo y las salidas de las
+#                  pruebas que se citan (tarda unos minutos mas).
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -61,7 +65,10 @@ paso "Fuentes citadas"
 dotnet run -c Release --no-build --project src/Logistica.Consola -- --demo --sin-pausa > "$R/fuentes/demo.txt"
 echo "  demo: $(wc -l < "$R/fuentes/demo.txt") lineas"
 if [[ $CON_PRUEBAS -eq 1 ]]; then
-    dotnet test Logistica.slnx 2>&1 | tail -1 > "$R/fuentes/pruebas.txt"
+    TRX="$(mktemp -d)"
+    dotnet test Logistica.slnx --logger "trx;LogFileName=pruebas.trx" --results-directory "$TRX" 2>&1 | tail -1 > "$R/fuentes/pruebas.txt"
+    python3 scripts/reporte/tablas_trazabilidad.py --desde-trx "$(find "$TRX" -name pruebas.trx | head -1)"
+    rm -rf "$TRX"
     rm -rf tests/Logistica.Tests/TestResults
     dotnet test Logistica.slnx --collect:"XPlat Code Coverage" > /dev/null
     python3 scripts/cobertura.py > "$R/fuentes/cobertura.txt"
@@ -73,6 +80,39 @@ if [[ $CON_PRUEBAS -eq 1 ]]; then
             > "$R/fuentes/salidas_pruebas_${configuracion,,}.txt"
     done
     echo "  $(cat "$R/fuentes/pruebas.txt")"
+fi
+
+{ echo "<!-- Generado por scripts/generar_reporte.sh desde docs/reporte/fuentes/cobertura.txt (scripts/cobertura.py). -->"; echo
+  grep '^|' "$R/fuentes/cobertura.txt" | sed 's/^| proyecto | lineas | % lineas | ramas | % ramas |$/| Proyecto | Líneas | % líneas | Ramas | % ramas |/'
+  echo; echo ": Cobertura de código por proyecto (scripts/cobertura.py sobre el reporte de coverlet). {#tbl:cobertura}"
+} > "$R/generado/cobertura.md"
+
+paso "Bloque de Ingenieria de Software"
+python3 scripts/reporte/verificar_trazabilidad.py || falla "la trazabilidad cita archivos, pruebas, endpoints o commits que no existen"
+python3 scripts/reporte/costo_beneficio.py > "$R/fuentes/costo_beneficio.txt"
+echo "  costo/beneficio: $(grep -c . "$R/fuentes/costo_beneficio.txt") lineas en docs/reporte/fuentes/costo_beneficio.txt"
+python3 scripts/reporte/riesgos.py | tail -1
+python3 scripts/reporte/gantt.py | head -1
+python3 scripts/reporte/secuencia.py
+python3 scripts/reporte/tablas_trazabilidad.py | grep -v AVISO
+[[ -s "$R/fuentes/resultados_pruebas.tsv" ]] || aviso "sin docs/reporte/fuentes/resultados_pruebas.tsv: los casos de prueba quedan 'Sin ejecutar' (use --con-pruebas)"
+
+CAPTURAS=("$R"/img/capturas/*.png)
+if [[ -e "${CAPTURAS[0]}" ]]; then
+    { echo "<!-- Generado por scripts/generar_reporte.sh desde docs/reporte/img/capturas/. -->"; echo
+      for captura in "${CAPTURAS[@]}"; do
+          nombre="$(basename "${captura%.png}")"
+          echo "![Versión web: ${nombre//[-_]/ }.](img/capturas/$(basename "$captura")){#fig:captura-${nombre//[^A-Za-z0-9]/-} width=15cm}"; echo
+      done; } > "$R/generado/capturas.md"
+    echo "  capturas de la web: ${#CAPTURAS[@]}"
+else
+    aviso "no hay capturas en docs/reporte/img/capturas/*.png: la seccion 08 lleva el texto '[Captura pendiente]'"
+    printf 'digraph{node[shape=box,width=5,height=2.6,fixedsize=true,label="[Captura pendiente]",fontname="Liberation Sans",fontsize=22,color=gray50,fontcolor=gray40,style=dashed];c}' \
+        | dot -Tpng -Gdpi=150 -o "$R/img/generadas/captura-pendiente.png"
+    { echo "<!-- Generado por scripts/generar_reporte.sh: aun no hay capturas en docs/reporte/img/capturas/. -->"; echo
+      echo "[Captura pendiente]"; echo
+      echo "![Versión web local (página Red y rutas con Dijkstra animado). [Captura pendiente].](img/generadas/captura-pendiente.png){#fig:captura-web width=9cm}"
+    } > "$R/generado/capturas.md"
 fi
 
 LOGO="img/logo-tecnm.png"
