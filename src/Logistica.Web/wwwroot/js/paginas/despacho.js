@@ -3,16 +3,19 @@ import { api } from '../api.js';
 import { el, tarjeta, tabla, aviso, intentar, insigniaPrioridad, insigniaEstado, formatoKg } from '../ui.js';
 import { dibujarBuffer } from '../buffer.js';
 import { Reproductor } from '../reproductor.js';
+import { dibujarMonticulo, animarIntercambio } from '../monticulo.js';
 
 export const titulo = 'Recepción y despacho';
 
 let reproductor = null;
 let zonas = null;
+let lienzoMonticulo = null;
+let estadoReproductor = null;
 
 export async function mostrar(contenedor) {
-  const lienzoMonticulo = el('div');
-  const estadoReproductor = el('div', { clase: 'estado-reproductor' });
-  reproductor = new Reproductor(lienzoMonticulo, estadoReproductor);
+  lienzoMonticulo = el('div');
+  estadoReproductor = el('div', { clase: 'estado-reproductor' });
+  reproductor = new Reproductor();
   zonas = { buffer: el('div'), notaBuffer: el('span', { clase: 'nota' }), pedidos: el('div'), resumen: el('span', { clase: 'nota' }) };
 
   contenedor.append(
@@ -28,7 +31,7 @@ export async function mostrar(contenedor) {
 
   const estado = await api.despacho();
   pintar(estado);
-  reproductor.mostrarEstado(estado.monticulo, `Montículo actual: ${estado.monticulo.length} entradas. Procese o despache para ver la traza animada.`);
+  mostrarMonticulo(estado.monticulo, `Montículo actual: ${estado.monticulo.length} entradas. Procese o despache para ver la traza animada.`);
 }
 
 export function salir() {
@@ -53,7 +56,7 @@ async function generar(cantidad) {
   if (!r) return;
   aviso(`${r.generados} pedidos entraron al buffer de recepción.`);
   pintar(r.estado);
-  reproductor.mostrarEstado(r.estado.monticulo, 'Los pedidos nuevos esperan en el buffer: procese la recepción para encolarlos en el montículo.');
+  mostrarMonticulo(r.estado.monticulo, 'Los pedidos nuevos esperan en el buffer: procese la recepción para encolarlos en el montículo.');
 }
 
 async function procesar() {
@@ -61,8 +64,8 @@ async function procesar() {
   if (!r) return;
   aviso(`${r.procesados} pedidos pasaron del buffer al montículo.`);
   pintar(r.estado);
-  if (r.trazas.length > 0) reproductor.cargar(r.trazas);
-  else reproductor.mostrarEstado(r.estado.monticulo, 'El buffer estaba vacío: no hubo nada que encolar.');
+  if (r.trazas.length > 0) reproducirTrazas(r.trazas);
+  else mostrarMonticulo(r.estado.monticulo, 'El buffer estaba vacío: no hubo nada que encolar.');
 }
 
 async function despachar() {
@@ -71,7 +74,7 @@ async function despachar() {
   const descartes = r.trazas.length - 1;
   aviso(`Despachado el folio ${r.despachado.folio} (${r.despachado.prioridad})${descartes > 0 ? `; ${descartes} cancelado(s) descartado(s) del frente` : ''}.`);
   pintar(r.estado);
-  reproductor.cargar(r.trazas);
+  reproducirTrazas(r.trazas);
 }
 
 async function cancelar(folio) {
@@ -80,7 +83,41 @@ async function cancelar(folio) {
   if (!r) return;
   aviso(`Folio ${r.cancelado.folio} cancelado: sigue en el montículo hasta llegar al frente (eliminación perezosa).`);
   pintar(r.estado);
-  reproductor.mostrarEstado(r.estado.monticulo, `Folio ${r.cancelado.folio} cancelado (borde punteado): se descarta cuando llegue a la raíz.`);
+  mostrarMonticulo(r.estado.monticulo, `Folio ${r.cancelado.folio} cancelado (borde punteado): se descarta cuando llegue a la raíz.`);
+}
+
+// Montículo fijo (sin traza) con un mensaje.
+function mostrarMonticulo(estado, mensaje) {
+  reproductor.fijo(() => {
+    lienzoMonticulo.replaceChildren(dibujarMonticulo(estado));
+    estadoReproductor.replaceChildren(mensaje);
+  });
+}
+
+// Trazas [{ operacion, folio, pasos, estados }]: un cuadro por estado (estados[k] = antes del paso k) de cada operacion.
+function reproducirTrazas(trazas) {
+  const cuadros = [];
+  trazas.forEach((traza, t) => traza.estados.forEach((_, k) => cuadros.push({ t, k })));
+  const dibujar = (indice) => {
+    const { t, k } = cuadros[indice];
+    const traza = trazas[t];
+    const paso = traza.pasos[k] || null;
+    const estado = traza.estados[k];
+    const nuevo = traza.operacion === 'Encolar' && k === 0 ? estado.length - 1 : -1;
+    lienzoMonticulo.replaceChildren(dibujarMonticulo(estado, paso, nuevo));
+    const descripcion = paso
+      ? `paso ${k + 1} de ${traza.pasos.length}: ${paso.tipo === 'Comparar' ? 'comparar' : 'intercambiar'} posiciones ${paso.i} y ${paso.j}`
+      : 'terminado';
+    estadoReproductor.replaceChildren(
+      el('strong', {}, `Operación ${t + 1} de ${trazas.length}: ${traza.operacion} folio ${traza.folio}`), ` · ${descripcion}`);
+  };
+  const transicion = (indice) => {
+    const { t, k } = cuadros[indice];
+    const paso = trazas[t].pasos[k];
+    if (!paso || paso.tipo !== 'Intercambiar') return Promise.resolve();
+    return animarIntercambio(lienzoMonticulo.firstChild, trazas[t].estados[k].length, paso.i, paso.j, reproductor.duracion);
+  };
+  reproductor.cargar(cuadros.length, dibujar, transicion);
 }
 
 function pintar(estado) {

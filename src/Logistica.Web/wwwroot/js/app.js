@@ -4,8 +4,10 @@ import { aviso, intentar } from './ui.js';
 import * as dashboard from './paginas/dashboard.js';
 import * as despacho from './paginas/despacho.js';
 import * as auditoria from './paginas/auditoria.js';
+import * as red from './paginas/red.js';
+import * as flota from './paginas/flota.js';
 
-const paginas = { dashboard, despacho, auditoria };
+const paginas = { dashboard, despacho, red, flota, auditoria };
 const contenido = document.getElementById('contenido');
 let paginaActual = null;
 

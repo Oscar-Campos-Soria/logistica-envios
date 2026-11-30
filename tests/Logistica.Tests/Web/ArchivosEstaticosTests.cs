@@ -26,6 +26,10 @@ public sealed class ArchivosEstaticosTests
     [InlineData("/js/api.js", "text/javascript")]
     [InlineData("/js/paginas/despacho.js", "text/javascript")]
     [InlineData("/css/estilos.css", "text/css")]
+    [InlineData("/js/mapa.js", "text/javascript")]
+    [InlineData("/js/reproductor.js", "text/javascript")]
+    [InlineData("/js/paginas/red.js", "text/javascript")]
+    [InlineData("/js/paginas/flota.js", "text/javascript")]
     public async Task ArchivosEstaticos_SeSirven(string ruta, string tipo)
     {
         using var fabrica = new WebApplicationFactory<Program>();
@@ -48,6 +52,10 @@ public sealed class ArchivosEstaticosTests
         Assert.Contains("Logística de envíos", html);
         Assert.Contains("#/despacho", html);
         Assert.Contains("Próximamente", html);
+        Assert.Contains("href=\"#/red\"", html);
+        Assert.Contains("href=\"#/flota\"", html);
+        Assert.DoesNotContain("Red y rutas <em", html); // ya no aparece como proximamente
+        Assert.Contains("Catálogo <em class=\"etiqueta-pronto\">W3</em>", html);
     }
 
     [Fact]

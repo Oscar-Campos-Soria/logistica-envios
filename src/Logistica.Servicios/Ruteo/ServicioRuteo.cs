@@ -75,12 +75,7 @@ public sealed class ServicioRuteo
         var tramos = new ArregloDinamico<TramoEntrega>();
         double acumulado = 0;
         AgregarTramos(resultado, codigoDestino, tramos, ref acumulado);
-        return new RutaEntrega(
-            camino,
-            tramos.ACopiaArreglo(),
-            resultado.DistanciaA(codigoDestino),
-            conTraza ? resultado.Traza : Array.Empty<PasoDijkstra<string>>(),
-            conTraza ? resultado.FormatearTablaTraza() : string.Empty);
+        return new RutaEntrega(camino, tramos.ACopiaArreglo(), resultado.DistanciaA(codigoDestino), conTraza ? resultado : null);
     }
 
     /// <summary>

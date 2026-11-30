@@ -9,14 +9,18 @@ public sealed class RutaEntrega
     private readonly NodoDistribucion[] _camino;
     private readonly TramoEntrega[] _tramos;
     private readonly PasoDijkstra<string>[] _traza;
+    private readonly EstadoTrazaDijkstra<string>[] _estados;
+    private readonly string[] _vertices;
 
-    internal RutaEntrega(NodoDistribucion[] camino, TramoEntrega[] tramos, double distanciaTotalKm, PasoDijkstra<string>[] traza, string tablaTraza)
+    internal RutaEntrega(NodoDistribucion[] camino, TramoEntrega[] tramos, double distanciaTotalKm, ResultadoDijkstra<string>? conTraza)
     {
         _camino = camino;
         _tramos = tramos;
-        _traza = traza;
         DistanciaTotalKm = distanciaTotalKm;
-        TablaTraza = tablaTraza;
+        _traza = conTraza?.Traza ?? Array.Empty<PasoDijkstra<string>>();
+        _estados = conTraza?.Reproducir() ?? Array.Empty<EstadoTrazaDijkstra<string>>();
+        _vertices = conTraza?.Vertices() ?? Array.Empty<string>();
+        TablaTraza = conTraza?.FormatearTablaTraza() ?? string.Empty;
     }
 
     /// <summary>Nodo de origen.</summary>
@@ -39,6 +43,12 @@ public sealed class RutaEntrega
 
     /// <summary>Pasos de Dijkstra (vacio si no se pidio la traza). Copia.</summary>
     public PasoDijkstra<string>[] Traza => (PasoDijkstra<string>[])_traza.Clone();
+
+    /// <summary>Estados de Dijkstra para animar la traza: <c>Traza.Length + 1</c> (vacio si no se pidio la traza). Copia.</summary>
+    public EstadoTrazaDijkstra<string>[] EstadosTraza => (EstadoTrazaDijkstra<string>[])_estados.Clone();
+
+    /// <summary>Codigos de los nodos en el orden de los indices de <see cref="EstadosTraza"/> (vacio sin traza). Copia.</summary>
+    public string[] VerticesTraza => (string[])_vertices.Clone();
 
     /// <summary>Tabla de texto de la traza de Dijkstra (cadena vacia si no se pidio).</summary>
     public string TablaTraza { get; }

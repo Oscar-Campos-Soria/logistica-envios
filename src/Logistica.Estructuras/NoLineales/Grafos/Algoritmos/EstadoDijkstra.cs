@@ -1,4 +1,5 @@
 using Logistica.Estructuras.Lineales;
+using Logistica.Estructuras.Ordenamiento;
 
 namespace Logistica.Estructuras.NoLineales.Grafos.Algoritmos;
 
@@ -27,6 +28,7 @@ internal sealed class EstadoDijkstra<T>
         }
 
         Traza = registrarTraza ? new ArregloDinamico<PasoDijkstra<T>>() : null;
+        Estados = registrarTraza ? new ArregloDinamico<EstadoTrazaDijkstra<T>>() : null;
         Distancias[indiceOrigen] = 0;
         Cola.Encolar(indiceOrigen, 0);
     }
@@ -45,8 +47,37 @@ internal sealed class EstadoDijkstra<T>
 
     public ArregloDinamico<PasoDijkstra<T>>? Traza { get; }
 
+    /// <summary>Fotografias del estado: la inicial y una tras cada paso (solo con traza).</summary>
+    public ArregloDinamico<EstadoTrazaDijkstra<T>>? Estados { get; }
+
     public int EntradasDescartadas { get; set; }
+
+    /// <summary>
+    /// Agrega una fotografia del estado actual (copias de los arreglos y de la cola ordenada por distancia). Solo se llama
+    /// con traza. Tiempo O(V + q log q), espacio O(V + q), con q = entradas en la cola.
+    /// </summary>
+    public void Fotografiar(GrafoPonderado<T> grafo)
+    {
+        EntradaMonticulo<int, double>[] instantanea = Cola.Instantanea();
+        var cola = new EntradaColaDijkstra<T>[instantanea.Length];
+        for (int i = 0; i < cola.Length; i++)
+        {
+            (int v, double d) = (instantanea[i].Elemento, instantanea[i].Prioridad);
+            cola[i] = new EntradaColaDijkstra<T>(grafo.VerticeEn(v), d, EsObsoleta(v, d));
+        }
+
+        MergeSort.Ordenar(cola, cola.Length, PorDistancia.Instancia);
+        Estados!.Agregar(new EstadoTrazaDijkstra<T>(Traza!.Contar, this, cola));
+    }
 
     /// <summary>Eliminacion perezosa: la entrada desencolada pertenece a una distancia que ya se mejoro (o el vertice ya es definitivo).</summary>
     public bool EsObsoleta(int vertice, double distancia) => Visitados[vertice] || distancia > Distancias[vertice];
+
+    /// <summary>Orden de las entradas de la cola por distancia (la prioridad del monticulo).</summary>
+    private sealed class PorDistancia : IComparer<EntradaColaDijkstra<T>>
+    {
+        public static readonly PorDistancia Instancia = new();
+
+        public int Compare(EntradaColaDijkstra<T> x, EntradaColaDijkstra<T> y) => x.Distancia.CompareTo(y.Distancia);
+    }
 }

@@ -21,6 +21,7 @@ public sealed class ResultadoDijkstra<T>
     private readonly int[] _predecesores;
     private readonly double[] _pesoDesdePredecesor;
     private readonly PasoDijkstra<T>[]? _traza;
+    private readonly EstadoTrazaDijkstra<T>[]? _estados;
 
     internal ResultadoDijkstra(GrafoPonderado<T> grafo, EstadoDijkstra<T> estado)
     {
@@ -31,6 +32,7 @@ public sealed class ResultadoDijkstra<T>
         _predecesores = estado.Predecesores;
         _pesoDesdePredecesor = estado.PesoDesdePredecesor;
         _traza = estado.Traza?.ACopiaArreglo();
+        _estados = estado.Estados?.ACopiaArreglo();
         EntradasDescartadas = estado.EntradasDescartadas;
     }
 
@@ -66,6 +68,22 @@ public sealed class ResultadoDijkstra<T>
             return copia;
         }
     }
+
+    /// <summary>Vertices del grafo al momento del calculo, en el orden de sus indices (el de los arreglos de cada estado).</summary>
+    /// <remarks>Tiempo O(V) (copia), espacio O(V).</remarks>
+    /// <returns>Arreglo nuevo.</returns>
+    public T[] Vertices() => (T[])_vertices.Clone();
+
+    /// <summary>
+    /// Reproduccion de la traza para animarla: <c>Traza.Length + 1</c> estados. El estado 0 es el inicial (todo en
+    /// +infinito salvo el origen, que esta solo en la cola) y el estado k es el que queda tras el paso k (extraccion y
+    /// relajaciones). Cada estado trae distancias, predecesores, visitados y la cola con sus entradas obsoletas.
+    /// Las entradas obsoletas que quedan despues del ultimo paso se descartan al vaciar la cola (no forman un paso).
+    /// </summary>
+    /// <remarks>Tiempo O(V) (copia del arreglo de estados), espacio O(V).</remarks>
+    /// <returns>Arreglo nuevo; vacio si no se pidio <c>registrarTraza</c>.</returns>
+    public EstadoTrazaDijkstra<T>[] Reproducir() =>
+        _estados is null ? Array.Empty<EstadoTrazaDijkstra<T>>() : (EstadoTrazaDijkstra<T>[])_estados.Clone();
 
     /// <summary>Distancia minima desde el origen; <see cref="double.PositiveInfinity"/> si el destino es inalcanzable.</summary>
     /// <remarks>Tiempo O(1) promedio, espacio O(1).</remarks>

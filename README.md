@@ -79,7 +79,7 @@ logistica-envios/
 │   ├── Logistica.Servicios/    Comun, Despacho, Auditoria, Catalogo, Clientes, Ruteo, AsignacionCarga, Reparto, Lotes, Simulacion
 │   ├── Logistica.Consola/      Arranque, Menus, Demo, EntradaSalida
 │   ├── Logistica.Benchmark/    Infraestructura, Escenarios, LineasBase
-│   └── Logistica.Web/          Api, Dtos, Sesion, wwwroot
+│   └── Logistica.Web/          Api, Dtos, Red, Sesion, wwwroot
 ├── tests/
 │   └── Logistica.Tests/        Estructuras, Dominio, Servicios, Consola, Benchmark
 ├── AGENTS.md  BannedSymbols.txt  Directory.Build.props  Directory.Build.targets  Logistica.slnx
@@ -177,25 +177,35 @@ ultimo deshecho. El boton **Reiniciar datos** los regenera, con buffer estatico 
 
 | Pagina | Que muestra |
 |---|---|
-| Dashboard | indicadores (pedidos, buffer, cola, pendientes de carga, entregados, pilas), flujo de estados con su conteo y ocupacion de la flota |
+| Dashboard | indicadores (pedidos, buffer, cola, pendientes de carga, entregados, entregas fallidas, vehiculos en ruta, pilas), flujo de estados con su conteo y ocupacion de la flota |
 | Recepcion y despacho | el buffer como anillo de 50 casillas con frente y final (estatico) o cadena de nodos (dinamico); el monticulo como arbol binario y como arreglo alineados, con la traza animada de cada Encolar y Desencolar (comparaciones e intercambios, Reproducir / Pausa / Paso siguiente / Velocidad); botones para generar, procesar, despachar y cancelar; tabla de pedidos |
-| Auditoria | pilas de deshacer y rehacer como cartas (cima arriba) con la animacion de la carta que cambia de pila, y la bitacora |
+| Red y rutas | mapa SVG de los 18 nodos (almacenes cuadrados azules, acopios hexagonos verdes, domicilios circulos grises; calles con su km, flecha en las de un solo sentido; DOM-12 punteado). Origen y destino por listas o por clic; Dijkstra animado con el reproductor: nodo extraido relleno, relajaciones que parpadean en verde (mejora) o gris (no), distancia tentativa junto a cada nodo, arbol de predecesores en azul y la ruta minima final en rojo con su total. Panel sincronizado con el paso: tabla vertice / distancia / predecesor / visitado y la cola de prioridad con las entradas obsoletas tachadas (eliminacion perezosa). Debajo, hoja de ruta y matriz de adyacencia plegable; el boton "Probar ruta a DOM-12" muestra el aviso rojo de `CaminoInexistenteException` |
+| Flota y reparto | tarjeta por vehiculo (barra de capacidad, EN BASE / EN RUTA, pedidos con su estado, Iniciar ruta / Finalizar ruta); "Asignar pendientes" muestra que folio fue a que vehiculo y si venia de la cola o de pendientes de carga, los rechazados y el motivo de detencion, y resalta las tarjetas que cambiaron. Al elegir un vehiculo, el mapa dibuja su recorrido (paradas numeradas, tramos en su color, inalcanzables marcados). En ruta, cada pedido tiene Entregar y Entrega fallida (pide el motivo) |
+| Auditoria | pilas de deshacer y rehacer como cartas (cima arriba) con la animacion de la carta que cambia de pila, y la bitacora. Todo lo de despacho, flota y reparto se deshace desde aqui |
 
 Los errores de la API llegan como ProblemDetails (400 regla o argumento, 404 clave no encontrada, 409 estructura vacia o
-desbordada) y la interfaz los muestra como aviso rojo con la excepcion y la clase que la lanzo. Red y rutas, Flota y
-reparto (W2), Catalogo, Ordenamiento visual y Benchmark (W3) aparecen en la barra como "Proximamente".
+desbordada o camino inexistente) y la interfaz los muestra como aviso rojo con la excepcion y la clase que la lanzo.
+Catalogo, Ordenamiento visual y Benchmark (W3) aparecen en la barra como "Proximamente".
+
+La animacion de Dijkstra no recalcula nada en JavaScript: `ResultadoDijkstra.Reproducir()` (C#) entrega pasos + 1
+estados (distancias, predecesores, visitados y la cola con sus entradas obsoletas) y la pagina solo los dibuja. Las
+coordenadas del mapa son presentacion (`src/Logistica.Web/Red/DisposicionRed.cs`): ninguna calle se cruza con otra.
+
+API: `GET /api/red`, `POST /api/rutas/calcular`, `GET /api/flota`, `POST /api/flota/asignar`,
+`GET /api/flota/{placa}/recorrido`, `POST /api/flota/{placa}/iniciar-ruta`, `POST /api/flota/{placa}/finalizar-ruta`,
+`POST /api/reparto/entregar/{folio}`, `POST /api/reparto/fallida/{folio}`, ademas de las de despacho, auditoria y sesion.
 
 Captura de pantalla: pendiente.
 
 ## Pruebas
 
 ```bash
-dotnet test Logistica.slnx                                       # 1017 pruebas xUnit
+dotnet test Logistica.slnx                                       # 1043 pruebas xUnit
 dotnet test Logistica.slnx --collect:"XPlat Code Coverage"       # con cobertura (coverlet)
 python3 scripts/cobertura.py                                     # resumen por proyecto del ultimo reporte
 ```
 
-Estado actual: **1017 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
+Estado actual: **1043 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
 duplicados, limites de capacidad y redimensionamiento, entradas invalidas), pruebas de contrato compartidas por las tres
 implementaciones de `IDiccionario`, pruebas de propiedades contra colecciones de .NET (solo en `tests/`), pruebas de
 liberacion de memoria con `WeakReference`, una prueba de estabilidad de 2,000 ciclos de vida de pedidos y el ciclo

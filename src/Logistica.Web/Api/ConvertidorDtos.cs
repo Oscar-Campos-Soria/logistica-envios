@@ -94,7 +94,18 @@ public static class ConvertidorDtos
         VehiculoDto[] flota = Array.ConvertAll(s.Flota, v => new VehiculoDto(v.Placa, v.CapacidadKg, v.CargaActualKg, v.CantidadPedidos, v.Estado.ToString()));
         return new DashboardDto(
             porEstado, s.Despacho.PendientesEnBuffer, s.Despacho.PendientesEnCola, s.Despacho.CantidadPendientesDeCarga,
-            conteos[(int)EstadoPedido.Entregado], flota, s.Auditoria.CantidadDeshacer, s.Auditoria.CantidadRehacer, Sesion(estado));
+            conteos[(int)EstadoPedido.Entregado], s.Reparto.CantidadEntregasFallidas, VehiculosEnRuta(s.Flota), flota, s.Auditoria.CantidadDeshacer, s.Auditoria.CantidadRehacer, Sesion(estado));
+    }
+
+    private static int VehiculosEnRuta(Vehiculo[] flota)
+    {
+        int enRuta = 0;
+        foreach (Vehiculo v in flota)
+        {
+            enRuta += v.Estado == EstadoVehiculo.EnRuta ? 1 : 0;
+        }
+
+        return enRuta;
     }
 
     /// <summary>Pilas de la auditoria y las ultimas 50 entradas de la bitacora (la mas reciente primero).</summary>

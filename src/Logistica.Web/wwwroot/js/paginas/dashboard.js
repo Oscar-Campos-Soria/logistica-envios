@@ -16,6 +16,8 @@ export async function mostrar(contenedor) {
       kpi(d.enCola, 'En la cola de prioridad (montículo)'),
       kpi(d.pendientesDeCarga, 'Despachados pendientes de carga'),
       kpi(d.entregados, 'Entregados'),
+      kpi(d.entregasFallidas, 'Entregas fallidas'),
+      kpi(`${d.vehiculosEnRuta} / ${d.flota.length}`, 'Vehículos en ruta'),
       kpi(`${d.operacionesDeshacer} / ${d.operacionesRehacer}`, 'Pila deshacer / rehacer')),
     tarjeta('Flujo de estados del pedido', 'conteo actual por estado', flujo(d.pedidosPorEstado)),
     tarjeta('Ocupación de la flota', 'capacidad de carga usada por vehículo', ...d.flota.map(vehiculo)));

@@ -23,7 +23,9 @@ namespace Logistica.Estructuras.NoLineales.Grafos.Algoritmos;
 /// Complejidad: tiempo O((V + E) log V). Con eliminacion perezosa la cola llega a E elementos, asi que cada
 /// operacion cuesta O(log E) y el total es O((V + E) log E); es equivalente porque E &lt;= V^2 implica
 /// log E &lt;= 2 log V. Espacio O(V + E): arreglos de tamano V (distancias, predecesores, visitados) y hasta E
-/// entradas en la cola. Con traza, espacio adicional O(V + E) (un paso por vertice, una relajacion por arista).
+/// entradas en la cola. Con traza, espacio adicional O(V + E) (un paso por vertice, una relajacion por arista) mas
+/// O(V · (V + E)) de las fotografias del estado (una por paso, para reproducir la animacion); sin traza no se toma
+/// ninguna fotografia ni se asigna memoria por paso.
 /// </para>
 /// </remarks>
 public static class Dijkstra
@@ -43,6 +45,11 @@ public static class Dijkstra
         ArgumentNullException.ThrowIfNull(grafo);
         int indiceOrigen = grafo.IndiceDe(origen);
         var estado = new EstadoDijkstra<T>(grafo.CantidadVertices, indiceOrigen, registrarTraza);
+        if (registrarTraza)
+        {
+            estado.Fotografiar(grafo); // estado 0: solo el origen en la cola
+        }
+
         while (estado.Cola.IntentarDesencolar(out int u, out double distanciaU))
         {
             if (estado.EsObsoleta(u, distanciaU))
@@ -90,6 +97,10 @@ public static class Dijkstra
             relajaciones?.Agregar(new RelajacionDijkstra<T>(grafo.VerticeEn(vecino), anterior, candidata, mejoro));
         }
 
-        estado.Traza?.Agregar(new PasoDijkstra<T>(estado.Traza.Contar + 1, grafo.VerticeEn(u), distanciaU, relajaciones!.ACopiaArreglo()));
+        if (estado.Traza is not null)
+        {
+            estado.Traza.Agregar(new PasoDijkstra<T>(estado.Traza.Contar + 1, grafo.VerticeEn(u), distanciaU, relajaciones!.ACopiaArreglo()));
+            estado.Fotografiar(grafo); // estado tras el paso: arreglos y cola despues de relajar
+        }
     }
 }

@@ -140,3 +140,62 @@ svg text { font-family: inherit; }
   main { padding: 16px 18px 30px; }
   .rejilla.dos { grid-template-columns: 1fr; }
 }
+
+/* --- Mapa de la red (W2) --- */
+.rejilla.red { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); }
+.rejilla.vehiculos { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+.mapa .arista { stroke: #9aa6bb; stroke-width: 2.2; transition: stroke 0.2s, stroke-width 0.2s; }
+.mapa .arista.arbol { stroke: var(--primario); stroke-width: 4; }
+.mapa .arista.mejora { stroke: var(--exito); stroke-width: 7; }
+.mapa .arista.no-mejora { stroke: #c4ccd8; stroke-width: 7; stroke-dasharray: 6 4; }
+.mapa .arista.ruta { stroke: var(--error); stroke-width: 8; }
+.mapa .etiqueta-km rect { fill: #fff; stroke: #dde3ee; }
+.mapa .etiqueta-km text { fill: #3c4659; font-weight: 600; }
+.mapa .nodo { cursor: pointer; }
+.mapa .forma { stroke-width: 2.5; transition: fill 0.25s, stroke 0.25s; }
+.mapa .forma.almacen { fill: #d5e2fb; stroke: var(--primario); }
+.mapa .forma.acopio { fill: #d8f0df; stroke: var(--exito); }
+.mapa .forma.domicilio { fill: #eef1f6; stroke: #8a94a6; }
+.mapa .visitado .forma.almacen { fill: var(--primario); }
+.mapa .visitado .forma.acopio { fill: var(--exito); }
+.mapa .visitado .forma.domicilio { fill: #6b7689; }
+.mapa .inaccesible .forma { stroke-dasharray: 5 3; }
+.mapa .actual .forma { stroke: var(--comparar); stroke-width: 5; }
+.mapa .origen .forma { stroke: #111; stroke-width: 4; }
+.mapa .destino .forma { stroke: var(--error); stroke-width: 4; }
+.mapa .inalcanzable .forma { stroke: var(--error); stroke-width: 4; stroke-dasharray: 4 3; fill: var(--error-suave); }
+.mapa .codigo-nodo { font-weight: 700; fill: #1c2433; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.mapa .distancia { font-size: 14px; font-weight: 800; fill: #8a3f00; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.mapa-compacto { max-width: 820px; margin: 0 auto; }
+.info-nodo { margin-top: 10px; font-size: 14px; color: var(--texto-suave); }
+.total-ruta { color: var(--error); font-size: 15.5px; }
+.panel-dijkstra h3 { margin: 14px 0 4px; font-size: 15px; }
+.nota-cola { margin: 0 0 8px; font-size: 12.5px; color: var(--texto-suave); }
+.fila-actual td { background: #fff3c4; font-weight: 700; }
+.fila-visitada td { background: #f0f6ff; }
+.cola-dijkstra { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; max-height: 240px; overflow: auto; }
+.cola-dijkstra li { background: var(--primario-suave); border-radius: 6px; padding: 3px 8px; }
+.cola-dijkstra li:first-child { font-weight: 700; outline: 2px solid var(--primario); }
+.cola-dijkstra li.obsoleta { background: #f1f3f6; color: #8a94a6; text-decoration: line-through; outline: none; font-weight: 400; }
+.cola-vacia { color: var(--texto-suave); font-style: italic; }
+details summary { cursor: pointer; font-weight: 600; margin-bottom: 10px; }
+
+/* --- Flota (W2) --- */
+.vehiculo h2 .insignia { font-size: 12px; }
+.vehiculo.resaltada { animation: resaltar 1.6s ease-out; }
+.vehiculo.seleccionada { outline: 3px solid var(--primario); }
+@keyframes resaltar { 0%, 40% { box-shadow: 0 0 0 5px var(--comparar); } 100% { box-shadow: var(--sombra); } }
+.nota-barra { font-size: 13px; color: var(--texto-suave); margin: 6px 0 10px; }
+.pedidos-vehiculo { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow: auto; }
+.pedidos-vehiculo li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; padding: 5px 6px; border-bottom: 1px solid var(--borde); }
+.pedidos-vehiculo .folio { font-weight: 700; min-width: 34px; }
+.acciones-pedido { margin-left: auto; display: inline-flex; gap: 6px; }
+.boton.mini { padding: 3px 9px; font-size: 12.5px; }
+.boton.exito { background: var(--exito); border-color: var(--exito); color: #fff; }
+.vehiculo .vacia { color: var(--texto-suave); font-style: italic; }
+.resultado-asignacion { margin-top: 12px; }
+.rechazados { margin-top: 8px; color: var(--error); font-size: 14px; }
+.texto-error { color: var(--error); font-weight: 600; }
+@media (max-width: 1100px) {
+  .rejilla.red { grid-template-columns: 1fr; }
+}

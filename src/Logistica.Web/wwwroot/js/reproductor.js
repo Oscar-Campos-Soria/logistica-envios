@@ -1,19 +1,19 @@
-// Reproductor de trazas del monticulo: recorre los estados que calculo C# (Estados[k] antes del paso k) y anima
-// cada intercambio. Controles: Reproducir, Pausa, Paso siguiente y Velocidad.
+// Reproductor generico de trazas: recorre cuadros 0..total-1 que calculo C# y los dibuja con las funciones que recibe.
+// Controles: Reproducir, Pausa, Paso siguiente y Velocidad. Lo usan el montículo (despacho) y Dijkstra (red).
 import { el } from './ui.js';
-import { dibujarMonticulo, animarIntercambio } from './monticulo.js';
 
-const DURACION_BASE_MS = 750;
+export const DURACION_BASE_MS = 750;
 
 export class Reproductor {
-  constructor(lienzo, estadoTexto) {
-    this.lienzo = lienzo;
-    this.estadoTexto = estadoTexto;
-    this.cuadros = [];
+  constructor() {
+    this.total = 0;
     this.actual = 0;
     this.velocidad = 1;
     this.reproduciendo = false;
     this.ocupado = false;
+    this.generacion = 0;
+    this.dibujar = () => {};
+    this.transicion = null;
     this.botonReproducir = el('button', { clase: 'boton primario', type: 'button', onclick: () => this.reproducir() }, '▶ Reproducir');
     this.botonPausa = el('button', { clase: 'boton', type: 'button', onclick: () => this.pausar() }, '⏸ Pausa');
     this.botonPaso = el('button', { clase: 'boton', type: 'button', onclick: () => this.pasoManual() }, '⏭ Paso siguiente');
@@ -23,71 +23,55 @@ export class Reproductor {
     this.actualizarBotones();
   }
 
-  // Muestra un estado fijo (sin traza): el monticulo actual.
-  mostrarEstado(estado, mensaje) {
-    this.pausar();
-    this.cuadros = [];
-    this.lienzo.replaceChildren(dibujarMonticulo(estado));
-    this.estadoTexto.replaceChildren(mensaje);
-    this.actualizarBotones();
+  // Duracion de una animacion a la velocidad elegida.
+  get duracion() {
+    return DURACION_BASE_MS / this.velocidad;
   }
 
-  // Carga trazas [{ operacion, folio, pasos, estados }] y empieza a reproducir.
-  cargar(trazas) {
+  // total: cuadros; dibujar(k): pinta el cuadro k; transicion(k): promesa que anima el paso de k a k+1 (opcional).
+  cargar(total, dibujar, transicion = null, reproducirYa = true) {
     this.pausar();
-    this.trazas = trazas;
-    this.cuadros = [];
-    trazas.forEach((traza, t) => {
-      traza.pasos.forEach((_, k) => this.cuadros.push({ t, k }));
-      this.cuadros.push({ t, k: traza.pasos.length });
-    });
+    this.generacion++;
+    this.total = total;
     this.actual = 0;
-    this.dibujar();
-    if (this.cuadros.length > 1) this.reproducir();
+    this.dibujar = dibujar;
+    this.transicion = transicion;
+    this.ocupado = false;
+    this.dibujar(0);
+    this.actualizarBotones();
+    if (reproducirYa && total > 1) this.reproducir();
   }
 
-  dibujar() {
-    const { t, k } = this.cuadros[this.actual];
-    const traza = this.trazas[t];
-    const paso = traza.pasos[k] || null;
-    const estado = traza.estados[k];
-    const nuevo = traza.operacion === 'Encolar' && k === 0 ? estado.length - 1 : -1;
-    this.lienzo.replaceChildren(dibujarMonticulo(estado, paso, nuevo));
-    const verbo = traza.operacion === 'Encolar' ? 'Encolar' : 'Desencolar';
-    const descripcion = paso
-      ? `paso ${k + 1} de ${traza.pasos.length}: ${paso.tipo === 'Comparar' ? 'comparar' : 'intercambiar'} posiciones ${paso.i} y ${paso.j}`
-      : 'terminado';
-    this.estadoTexto.replaceChildren(
-      el('strong', {}, `Operación ${t + 1} de ${this.trazas.length}: ${verbo} folio ${traza.folio}`), ` · ${descripcion}`);
-    this.actualizarBotones();
+  // Muestra un dibujo fijo sin traza.
+  fijo(dibujar) {
+    this.cargar(1, dibujar, null, false);
   }
 
   async avanzar() {
-    if (this.ocupado || this.actual >= this.cuadros.length - 1) return false;
+    if (this.ocupado || this.actual >= this.total - 1) return false;
+    const generacion = this.generacion;
     this.ocupado = true;
-    const { t, k } = this.cuadros[this.actual];
-    const paso = this.trazas[t].pasos[k];
-    if (paso && paso.tipo === 'Intercambiar') {
-      const svgActual = this.lienzo.firstChild;
-      await animarIntercambio(svgActual, this.trazas[t].estados[k].length, paso.i, paso.j, DURACION_BASE_MS / this.velocidad);
-    }
+    if (this.transicion) await this.transicion(this.actual);
+    if (generacion !== this.generacion) return false; // se cargo otra traza mientras animaba
     this.actual++;
-    this.dibujar();
+    this.dibujar(this.actual);
     this.ocupado = false;
+    this.actualizarBotones();
     return true;
   }
 
   async reproducir() {
-    if (this.reproduciendo || this.cuadros.length === 0) return;
-    if (this.actual >= this.cuadros.length - 1) {
+    if (this.reproduciendo || this.total <= 1) return;
+    if (this.actual >= this.total - 1) {
       this.actual = 0;
-      this.dibujar();
+      this.dibujar(0);
     }
+    const generacion = this.generacion;
     this.reproduciendo = true;
     this.actualizarBotones();
-    while (this.reproduciendo) {
-      await new Promise((r) => setTimeout(r, DURACION_BASE_MS / this.velocidad));
-      if (!this.reproduciendo) break;
+    while (this.reproduciendo && generacion === this.generacion) {
+      await new Promise((r) => setTimeout(r, this.duracion));
+      if (!this.reproduciendo || generacion !== this.generacion) break;
       if (!(await this.avanzar())) this.reproduciendo = false;
     }
     this.actualizarBotones();
@@ -104,9 +88,9 @@ export class Reproductor {
   }
 
   actualizarBotones() {
-    const hayTraza = this.cuadros.length > 1;
+    const hayTraza = this.total > 1;
     this.botonReproducir.disabled = !hayTraza || this.reproduciendo;
     this.botonPausa.disabled = !this.reproduciendo;
-    this.botonPaso.disabled = !hayTraza || this.actual >= this.cuadros.length - 1;
+    this.botonPaso.disabled = !hayTraza || this.actual >= this.total - 1;
   }
 }

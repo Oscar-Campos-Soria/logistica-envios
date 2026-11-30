@@ -8,7 +8,7 @@ namespace Logistica.Web.Api;
 
 /// <summary>
 /// Traduce las excepciones de dominio y de estructuras a ProblemDetails: 400 regla de negocio o argumento invalido,
-/// 404 clave no encontrada, 409 estructura vacia, desbordada o clave duplicada. Agrega <c>tipo</c> (la excepcion) y
+/// 404 clave no encontrada, 409 estructura vacia, desbordada, clave duplicada o camino inexistente. Agrega <c>tipo</c> (la excepcion) y
 /// <c>estructura</c> (la clase del proyecto que la lanzo) para que la interfaz los muestre.
 /// </summary>
 public sealed class ManejadorExcepciones : IExceptionHandler
@@ -28,8 +28,8 @@ public sealed class ManejadorExcepciones : IExceptionHandler
     public static int? EstadoHttp(Exception excepcion) => excepcion switch
     {
         BadHttpRequestException solicitud => solicitud.StatusCode,
-        ClaveNoEncontradaException or ElementoNoEncontradoException or CaminoInexistenteException => StatusCodes.Status404NotFound,
-        EstructuraVaciaException or DesbordamientoException or ClaveDuplicadaException => StatusCodes.Status409Conflict,
+        ClaveNoEncontradaException or ElementoNoEncontradoException => StatusCodes.Status404NotFound,
+        EstructuraVaciaException or DesbordamientoException or ClaveDuplicadaException or CaminoInexistenteException => StatusCodes.Status409Conflict,
         DominioException or ArgumentException => StatusCodes.Status400BadRequest,
         _ => null,
     };

@@ -43,4 +43,13 @@ export const api = {
   auditoria: () => solicitar('GET', '/api/auditoria'),
   deshacer: () => solicitar('POST', '/api/auditoria/deshacer'),
   rehacer: () => solicitar('POST', '/api/auditoria/rehacer'),
+  red: () => solicitar('GET', '/api/red'),
+  calcularRuta: (origen, destino) => solicitar('POST', '/api/rutas/calcular', { origen, destino }),
+  flota: () => solicitar('GET', '/api/flota'),
+  asignar: () => solicitar('POST', '/api/flota/asignar'),
+  recorrido: (placa) => solicitar('GET', `/api/flota/${encodeURIComponent(placa)}/recorrido`),
+  iniciarRuta: (placa) => solicitar('POST', `/api/flota/${encodeURIComponent(placa)}/iniciar-ruta`),
+  finalizarRuta: (placa) => solicitar('POST', `/api/flota/${encodeURIComponent(placa)}/finalizar-ruta`),
+  entregar: (folio) => solicitar('POST', `/api/reparto/entregar/${encodeURIComponent(folio)}`),
+  entregaFallida: (folio, motivo) => solicitar('POST', `/api/reparto/fallida/${encodeURIComponent(folio)}`, { motivo }),
 };
