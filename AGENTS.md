@@ -40,6 +40,7 @@ Todo agente (humano o IA) que modifique este repositorio DEBE cumplir estas regl
 - Los ARGUMENTOS invalidos usan las excepciones estandar de .NET: `ArgumentOutOfRangeException`
   (indices, capacidades) y `ArgumentNullException`.
 - Los metodos `Intentar...(out ...)` son la unica alternativa sin excepcion y devuelven `bool`.
+- Las búsquedas por índice (Busqueda/) devuelven -1 si no encuentran; las estructuras nunca devuelven null/default como centinela.
 
 ## 5. Pruebas
 
