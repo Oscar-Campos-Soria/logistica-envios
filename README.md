@@ -81,7 +81,56 @@ dotnet build Logistica.slnx
 dotnet run --project src/Logistica.Consola
 ```
 
-Uso del menu: Pendiente.
+```bash
+dotnet run --project src/Logistica.Consola -- --demo               # demostracion guiada (pausa entre secciones)
+dotnet run --project src/Logistica.Consola -- --demo --sin-pausa   # demostracion sin pausas
+dotnet run --project src/Logistica.Consola -- --semilla 7          # otra semilla de datos (menu o demo)
+```
+
+Al iniciar el menu se elige el buffer de recepcion: 1 = estatico (ColaCircular de 50, con contrapresion) o
+2 = dinamico (ColaEnlazada sin limite). Arbol de menus (opcion -> funcion -> estructura):
+
+```
+Menu principal
+├── 1 Recepcion y despacho
+│   ├── 1 Registrar pedido manual ............ catalogo (TablaHash + AVL) + buffer FIFO
+│   ├── 2 Generar N pedidos aleatorios ....... GeneradorDatos (semilla) + buffer FIFO
+│   ├── 3 Procesar recepcion ................. buffer -> ColaPrioridad (monticulo binario)
+│   ├── 4 Ver siguiente a despachar .......... raiz del monticulo
+│   ├── 5 Despachar siguiente ................ ColaPrioridad + Pila de auditoria (deshacible)
+│   ├── 6 Cancelar pedido por folio .......... TablaHash de activos + Pila de auditoria
+│   └── 7 Ver estado del despacho
+├── 2 Catalogo de guias (almacen)
+│   ├── 1 Buscar guia ........................ TablaHash O(1) vs busqueda secuencial O(n), con tiempos
+│   ├── 2 Listar ordenado (de 20 en 20) ...... recorrido inorden del AVL
+│   ├── 3 Buscar rango de guias .............. AVL O(log n + k)
+│   └── 4 Metricas ........................... factor de carga, cubetas, cadena maxima, altura del AVL
+├── 3 Flota y carga
+│   ├── 1 Ver flota .......................... barras de ocupacion [#####-----]
+│   ├── 2 Asignar pedidos pendientes ......... best-fit en orden de prioridad (deshacible)
+│   └── 3 Ver la carga de un vehiculo
+├── 4 Red y rutas
+│   ├── 1 Mostrar los nodos .................. GrafoPonderado (lista de adyacencia)
+│   ├── 2 Matriz de adyacencia ............... nodos que no son domicilio
+│   ├── 3 Calcular ruta minima ............... Dijkstra (traza opcional) + reconstruccion recursiva
+│   └── 4 Recorrido de un vehiculo ........... vecino mas cercano sobre Dijkstra con cache
+├── 5 Ordenar lote de paquetes
+│   └── 1 Generar y ordenar un lote .......... QuickSort / MergeSort / HeapSort, criterio, asc/desc
+├── 6 Auditoria (deshacer / rehacer)
+│   ├── 1 Deshacer ........................... Pila de deshacer
+│   ├── 2 Rehacer ............................ Pila de rehacer
+│   ├── 3 Ver la bitacora (ultimos 30) ....... ArregloDinamico que solo crece
+│   └── 4 Ver la pila de deshacer ............ de la cima al fondo
+├── 7 Casos de borde
+│   ├── 1 Ruta hacia DOM-12 .................. CaminoInexistenteException (grafo no conexo)
+│   ├── 2 Deshacer con la pila vacia ......... EstructuraVaciaException (Pila)
+│   ├── 3 Despachar con la cola vacia ........ EstructuraVaciaException (monticulo)
+│   ├── 4 Desbordar el buffer estatico ....... DesbordamientoException (ColaCircular)
+│   ├── 5 Guia inexistente ................... ClaveNoEncontradaException (TablaHash)
+│   ├── 6 Pedido mas pesado que la flota ..... ReglaDeNegocioException + rechazo automatico
+│   └── 7 Ejecutar todos
+└── 0 Salir
+```
 
 ## Pruebas
 

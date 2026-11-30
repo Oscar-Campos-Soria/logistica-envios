@@ -181,6 +181,25 @@ public sealed class ServicioRuteo
         return new RecorridoVehiculo(nodoBase, paradas.ACopiaArreglo(), tramos.ACopiaArreglo(), inalcanzables.ACopiaArreglo(), regresa);
     }
 
+    /// <summary>Recorrido de un vehiculo desde su base hasta los domicilios de los pedidos que tiene cargados.</summary>
+    /// <remarks>Igual que <see cref="PlanificarRecorrido(string, string[])"/>, con k = pedidos cargados.</remarks>
+    /// <param name="vehiculo">Vehiculo con su carga.</param>
+    /// <returns>El recorrido planificado.</returns>
+    /// <exception cref="ArgumentNullException">Si el vehiculo es <c>null</c>.</exception>
+    /// <exception cref="ClaveNoEncontradaException">Si la base o algun domicilio no existe en la red.</exception>
+    public RecorridoVehiculo PlanificarRecorrido(Vehiculo vehiculo)
+    {
+        ArgumentNullException.ThrowIfNull(vehiculo);
+        Pedido[] pedidos = vehiculo.Pedidos();
+        var destinos = new string[pedidos.Length];
+        for (int i = 0; i < pedidos.Length; i++)
+        {
+            destinos[i] = pedidos[i].Cliente.NodoDomicilio;
+        }
+
+        return PlanificarRecorrido(vehiculo.CodigoNodoBase, destinos);
+    }
+
     private ResultadoDijkstra<string> Resultado(string origen, bool conTraza)
     {
         if (_red.Version != _versionCache)

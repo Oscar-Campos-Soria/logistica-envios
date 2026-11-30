@@ -128,10 +128,32 @@ public sealed class ServicioAuditoria
         return registro.Operacion;
     }
 
+    /// <summary>Descripciones de las operaciones que se pueden deshacer, de la CIMA (la mas reciente) al fondo.</summary>
+    /// <remarks>Tiempo O(h), espacio O(h).</remarks>
+    /// <returns>Arreglo nuevo.</returns>
+    public string[] OperacionesParaDeshacer() => Descripciones(_deshacer);
+
+    /// <summary>Descripciones de las operaciones que se pueden rehacer, de la cima al fondo.</summary>
+    /// <remarks>Tiempo O(r), espacio O(r).</remarks>
+    /// <returns>Arreglo nuevo.</returns>
+    public string[] OperacionesParaRehacer() => Descripciones(_rehacer);
+
     /// <summary>Copia de la bitacora completa, en orden cronologico.</summary>
     /// <remarks>Tiempo O(b), espacio O(b).</remarks>
     /// <returns>Arreglo nuevo con todos los registros.</returns>
     public RegistroAuditoria[] Bitacora() => _bitacora.ACopiaArreglo();
+
+    private static string[] Descripciones(Pila<RegistroOperacion> pila)
+    {
+        var descripciones = new string[pila.Contar];
+        int i = 0;
+        foreach (RegistroOperacion registro in pila)
+        {
+            descripciones[i++] = registro.Operacion.Descripcion; // la pila se recorre de la cima al fondo
+        }
+
+        return descripciones;
+    }
 
     private void Registrar(DateTime fecha, TipoRegistroAuditoria tipo, string descripcion) =>
         _bitacora.Agregar(new RegistroAuditoria(_bitacora.Contar + 1, fecha, tipo, descripcion));
