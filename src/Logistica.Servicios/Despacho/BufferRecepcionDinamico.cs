@@ -40,4 +40,17 @@ public sealed class BufferRecepcionDinamico<T> : IBufferRecepcion<T>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     /// <exception cref="EstructuraVaciaException">Si el buffer esta vacio.</exception>
     public T Extraer() => _cola.Desencolar();
+
+    /// <inheritdoc/>
+    public VistaBuffer<T> Vista()
+    {
+        var elementos = new T[_cola.Contar];
+        int i = 0;
+        foreach (T elemento in _cola)
+        {
+            elementos[i++] = elemento;
+        }
+
+        return new VistaBuffer<T>(elementos, null, null);
+    }
 }

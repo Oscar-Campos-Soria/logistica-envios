@@ -5,6 +5,7 @@
     <Project Path="src/Logistica.Dominio/Logistica.Dominio.csproj" />
     <Project Path="src/Logistica.Estructuras/Logistica.Estructuras.csproj" />
     <Project Path="src/Logistica.Servicios/Logistica.Servicios.csproj" />
+    <Project Path="src/Logistica.Web/Logistica.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Logistica.Tests/Logistica.Tests.csproj" />

@@ -55,6 +55,10 @@ public sealed class ColaCircular<T> : ICola<T>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public bool EstaLlena => _contar == _elementos.Length;
 
+    /// <summary>Casilla del arreglo donde esta el frente (la siguiente en salir); el final es (frente + Contar) mod Capacidad.</summary>
+    /// <remarks>Tiempo O(1), espacio O(1). Sirve para dibujar el anillo; no cambia el comportamiento FIFO.</remarks>
+    public int IndiceFrente => _frente;
+
     /// <summary>Escribe el elemento en <c>_final</c> y avanza <c>_final</c> de forma circular.</summary>
     /// <remarks>Tiempo O(1), espacio O(1) (no reserva memoria).</remarks>
     /// <param name="elemento">Elemento a encolar.</param>

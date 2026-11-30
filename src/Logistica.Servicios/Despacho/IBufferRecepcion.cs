@@ -20,4 +20,9 @@ public interface IBufferRecepcion<T>
     /// <summary>Extrae el elemento mas antiguo. Lanza <c>EstructuraVaciaException</c> si el buffer esta vacio.</summary>
     /// <returns>El elemento mas antiguo.</returns>
     T Extraer();
+
+    /// <summary>Foto del contenido en orden FIFO (y, si es circular, capacidad y frente).</summary>
+    /// <remarks>Tiempo O(n), espacio O(n).</remarks>
+    /// <returns>La vista.</returns>
+    VistaBuffer<T> Vista();
 }

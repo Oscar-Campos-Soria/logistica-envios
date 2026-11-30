@@ -143,6 +143,28 @@ public sealed class ServicioDespacho
         return pedido;
     }
 
+    /// <summary>Foto del buffer de recepcion (orden FIFO; capacidad y frente si es circular).</summary>
+    /// <remarks>Tiempo O(b), espacio O(b).</remarks>
+    /// <returns>La vista.</returns>
+    public VistaBuffer<Pedido> VistaBuffer() => _buffer.Vista();
+
+    /// <summary>
+    /// Arreglo del monticulo por posicion (raiz en 0). Incluye los pedidos cancelados que aun no se descartan
+    /// (eliminacion perezosa).
+    /// </summary>
+    /// <remarks>Tiempo O(n), espacio O(n).</remarks>
+    /// <returns>Arreglo nuevo.</returns>
+    public EntradaMonticulo<Pedido, ClavePrioridadDespacho>[] Monticulo() => TrazaColaPrioridad.Instantanea(_cola);
+
+    /// <summary>
+    /// Empieza a grabar la traza de la cola de prioridad (cada Encolar y Desencolar, incluidos los descartes perezosos)
+    /// hasta desechar la grabacion. La usa la version web para animar el monticulo.
+    /// </summary>
+    /// <remarks>Tiempo O(1); cada operacion grabada cuesta O(n) adicional por sus instantaneas.</remarks>
+    /// <returns>La grabacion (usela con <c>using</c>).</returns>
+    /// <exception cref="ArgumentException">Si ya hay una grabacion activa.</exception>
+    public GrabacionMonticulo<Pedido, ClavePrioridadDespacho> GrabarMonticulo() => TrazaColaPrioridad.Grabar(_cola);
+
     /// <summary>Copia de los despachados pendientes de carga, en el orden en que se atenderan.</summary>
     /// <remarks>Tiempo O(p), espacio O(p).</remarks>
     /// <returns>Arreglo nuevo.</returns>

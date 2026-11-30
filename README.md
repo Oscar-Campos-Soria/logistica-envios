@@ -43,11 +43,12 @@ SDK y la compilacion. El banco completo usa ~150 MB de RAM como maximo (pico med
 
 ## Arquitectura
 
-Seis proyectos en capas. Cada flecha es una referencia de proyecto; ninguna capa conoce a las de arriba.
+Siete proyectos en capas. Cada flecha es una referencia de proyecto; ninguna capa conoce a las de arriba.
 
 ```mermaid
 graph TD
     Consola["Logistica.Consola<br/>menus, demo guiada, E/S"] --> Servicios
+    Web["Logistica.Web<br/>API local + HTML/CSS/JS"] --> Servicios
     Benchmark["Logistica.Benchmark<br/>banco empirico -> CSV"] --> Servicios
     Benchmark --> Dominio
     Benchmark --> Estructuras
@@ -57,6 +58,7 @@ graph TD
     Estructuras["Logistica.Estructuras<br/>TDAs genericos desde cero"]
     Tests["Logistica.Tests<br/>xUnit"] -.-> Consola
     Tests -.-> Benchmark
+    Tests -.-> Web
     Tests -.-> Servicios
     Tests -.-> Dominio
     Tests -.-> Estructuras
@@ -76,7 +78,8 @@ logistica-envios/
 │   ├── Logistica.Dominio/      Entidades, Enumeraciones, Excepciones
 │   ├── Logistica.Servicios/    Comun, Despacho, Auditoria, Catalogo, Clientes, Ruteo, AsignacionCarga, Reparto, Lotes, Simulacion
 │   ├── Logistica.Consola/      Arranque, Menus, Demo, EntradaSalida
-│   └── Logistica.Benchmark/    Infraestructura, Escenarios, LineasBase
+│   ├── Logistica.Benchmark/    Infraestructura, Escenarios, LineasBase
+│   └── Logistica.Web/          Api, Dtos, Sesion, wwwroot
 ├── tests/
 │   └── Logistica.Tests/        Estructuras, Dominio, Servicios, Consola, Benchmark
 ├── AGENTS.md  BannedSymbols.txt  Directory.Build.props  Directory.Build.targets  Logistica.slnx
@@ -158,15 +161,41 @@ dotnet run --project src/Logistica.Consola -- --semilla 7            # otra semi
 
 La semilla por defecto es `20261129`: con ella la demostracion produce siempre la misma salida.
 
+## Version web
+
+Version local para la demostracion en video: una API minima de ASP.NET Core (`src/Logistica.Web/`) y una interfaz en
+HTML, CSS y JavaScript puros (`src/Logistica.Web/wwwroot/`), sin npm, frameworks, CDN ni recursos externos: funciona sin
+internet. Toda la logica sigue en C#; el JavaScript solo dibuja en SVG lo que devuelve la API.
+
+```bash
+dotnet run --project src/Logistica.Web        # luego abrir la direccion local del puerto 5080 que imprime al arrancar
+```
+
+Escucha solo en `localhost:5080` (interfaz de bucle local, sin HTTPS ni autenticacion): no se publica en internet. Al
+iniciar precarga los datos de la demostracion (semilla 20261129): 30 pedidos recibidos y procesados, 3 despachados y el
+ultimo deshecho. El boton **Reiniciar datos** los regenera, con buffer estatico o dinamico.
+
+| Pagina | Que muestra |
+|---|---|
+| Dashboard | indicadores (pedidos, buffer, cola, pendientes de carga, entregados, pilas), flujo de estados con su conteo y ocupacion de la flota |
+| Recepcion y despacho | el buffer como anillo de 50 casillas con frente y final (estatico) o cadena de nodos (dinamico); el monticulo como arbol binario y como arreglo alineados, con la traza animada de cada Encolar y Desencolar (comparaciones e intercambios, Reproducir / Pausa / Paso siguiente / Velocidad); botones para generar, procesar, despachar y cancelar; tabla de pedidos |
+| Auditoria | pilas de deshacer y rehacer como cartas (cima arriba) con la animacion de la carta que cambia de pila, y la bitacora |
+
+Los errores de la API llegan como ProblemDetails (400 regla o argumento, 404 clave no encontrada, 409 estructura vacia o
+desbordada) y la interfaz los muestra como aviso rojo con la excepcion y la clase que la lanzo. Red y rutas, Flota y
+reparto (W2), Catalogo, Ordenamiento visual y Benchmark (W3) aparecen en la barra como "Proximamente".
+
+Captura de pantalla: pendiente.
+
 ## Pruebas
 
 ```bash
-dotnet test Logistica.slnx                                       # 980 pruebas xUnit
+dotnet test Logistica.slnx                                       # 1017 pruebas xUnit
 dotnet test Logistica.slnx --collect:"XPlat Code Coverage"       # con cobertura (coverlet)
 python3 scripts/cobertura.py                                     # resumen por proyecto del ultimo reporte
 ```
 
-Estado actual: **980 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
+Estado actual: **1017 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
 duplicados, limites de capacidad y redimensionamiento, entradas invalidas), pruebas de contrato compartidas por las tres
 implementaciones de `IDiccionario`, pruebas de propiedades contra colecciones de .NET (solo en `tests/`), pruebas de
 liberacion de memoria con `WeakReference`, una prueba de estabilidad de 2,000 ciclos de vida de pedidos y el ciclo

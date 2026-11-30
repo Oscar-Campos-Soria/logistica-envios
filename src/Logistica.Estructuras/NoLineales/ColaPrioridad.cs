@@ -77,6 +77,9 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public int Contar => _contar;
 
+    /// <summary>Receptor opcional de la traza (<c>null</c> = sin traza, costo cero). Lo instala <see cref="TrazaColaPrioridad"/>.</summary>
+    internal IRegistroMonticulo? RegistroMonticulo { get; set; }
+
     /// <summary>Indica si la cola no contiene elementos.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public bool EstaVacia => _contar == 0;
@@ -98,7 +101,14 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
 
         var entrada = new Entrada(elemento, prioridad, _siguienteSecuencia++);
         _contar++;
+        if (RegistroMonticulo is not null)
+        {
+            _monticulo[_contar - 1] = entrada; // la traza empieza con el nuevo al final
+            RegistroMonticulo.Iniciar(OperacionMonticulo.Encolar);
+        }
+
         Flotar(_contar - 1, entrada);
+        RegistroMonticulo?.Terminar();
     }
 
     /// <summary>
@@ -165,8 +175,22 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
         _siguienteSecuencia = 0;
     }
 
+    /// <summary>Copia del arreglo del monticulo por posicion. O(n).</summary>
+    internal EntradaMonticulo<TElemento, TPrioridad>[] Instantanea()
+    {
+        var copia = new EntradaMonticulo<TElemento, TPrioridad>[_contar];
+        for (int i = 0; i < _contar; i++)
+        {
+            copia[i] = new EntradaMonticulo<TElemento, TPrioridad>(_monticulo[i].Elemento, _monticulo[i].Prioridad);
+        }
+
+        return copia;
+    }
+
     private Entrada RetirarRaiz()
     {
+        RegistroMonticulo?.Iniciar(OperacionMonticulo.Desencolar);
+        RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Desencolar, 0, _contar - 1, TipoPasoMonticulo.Intercambiar));
         Entrada raiz = _monticulo[0];
         _contar--;
         Entrada ultima = _monticulo[_contar];
@@ -176,6 +200,7 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
             Hundir(0, ultima);
         }
 
+        RegistroMonticulo?.Terminar();
         return raiz;
     }
 
@@ -185,11 +210,13 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
         while (indice > 0)
         {
             int padre = (indice - 1) / 2;
+            RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Encolar, indice, padre, TipoPasoMonticulo.Comparar));
             if (!EsMenor(entrada, _monticulo[padre]))
             {
                 break;
             }
 
+            RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Encolar, indice, padre, TipoPasoMonticulo.Intercambiar));
             _monticulo[indice] = _monticulo[padre];
             indice = padre;
         }
@@ -209,12 +236,19 @@ public sealed class ColaPrioridad<TElemento, TPrioridad> : IColaPrioridad<TEleme
             }
 
             int derecho = izquierdo + 1;
+            if (derecho < _contar)
+            {
+                RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Desencolar, derecho, izquierdo, TipoPasoMonticulo.Comparar));
+            }
+
             int menor = derecho < _contar && EsMenor(_monticulo[derecho], _monticulo[izquierdo]) ? derecho : izquierdo;
+            RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Desencolar, indice, menor, TipoPasoMonticulo.Comparar));
             if (!EsMenor(_monticulo[menor], entrada))
             {
                 break;
             }
 
+            RegistroMonticulo?.Registrar(new PasoMonticulo(OperacionMonticulo.Desencolar, indice, menor, TipoPasoMonticulo.Intercambiar));
             _monticulo[indice] = _monticulo[menor];
             indice = menor;
         }
