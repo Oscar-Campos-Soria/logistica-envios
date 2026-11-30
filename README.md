@@ -41,7 +41,7 @@ logistica-envios/
 │   │   │   └── Grafos/            # GrafoPonderado (lista de adyacencia)
 │   │   │       └── Algoritmos/    # Dijkstra, ResultadoDijkstra (camino recursivo, hoja de ruta, traza)
 │   │   ├── Busqueda/              # BusquedaSecuencial, BusquedaBinaria (iterativa)
-│   │   └── Ordenamiento/          # QuickSort
+│   │   └── Ordenamiento/          # QuickSort (3 vias), MergeSort (estable), HeapSort, InsercionSort, comparadores
 │   ├── Logistica.Dominio/         # Paquete, Cliente, Pedido, NodoDistribucion, ConexionVial, Vehiculo
 │   │   ├── Entidades/
 │   │   └── Enumeraciones/         # Prioridad, EstadoPedido, TipoNodo

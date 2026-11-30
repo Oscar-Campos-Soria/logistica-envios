@@ -4,4 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
+  <!-- Las pruebas leen metricas internas de diagnostico (p. ej. profundidad de recursion de QuickSort). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Logistica.Tests" />
+  </ItemGroup>
+
 </Project>
