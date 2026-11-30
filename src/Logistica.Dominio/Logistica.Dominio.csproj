@@ -8,4 +8,13 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
+  <!--
+    CambiarEstadoPorReversion es interno: solo la Auditoria (Servicios) puede restaurar un estado saltandose
+    la matriz de transiciones. Las pruebas tambien lo leen.
+  -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Logistica.Servicios" />
+    <InternalsVisibleTo Include="Logistica.Tests" />
+  </ItemGroup>
+
 </Project>

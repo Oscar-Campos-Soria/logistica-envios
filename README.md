@@ -32,9 +32,9 @@ logistica-envios/
 │   └── resultados/                # CSV exportados por el benchmark (se versionan)
 ├── src/
 │   ├── Logistica.Estructuras/     # TDAs genericos desde cero
-│   │   ├── Contratos/             # IColaPrioridad, IPila, IDiccionario, IGrafo
+│   │   ├── Contratos/             # IColaPrioridad, IPila, ICola, IDiccionario, IGrafo
 │   │   ├── Excepciones/           # EstructuraDatosException y derivadas
-│   │   ├── Lineales/              # ArregloDinamico, ListaEnlazada (+NodoLista), Pila
+│   │   ├── Lineales/              # ArregloDinamico, ListaEnlazada (+NodoLista), Pila, ColaCircular, ColaEnlazada
 │   │   ├── NoLineales/            # ColaPrioridad (monticulo binario minimo)
 │   │   │   ├── Hash/              # TablaHash (encadenamiento separado), FNV-1a, DispersionGenerica (fmix32)
 │   │   │   ├── Arboles/           # ArbolAvl (autobalanceado), ArbolBinarioBusqueda (simple, linea base)
@@ -43,11 +43,13 @@ logistica-envios/
 │   │   ├── Busqueda/              # BusquedaSecuencial, BusquedaBinaria (iterativa)
 │   │   └── Ordenamiento/          # QuickSort (3 vias), MergeSort (estable), HeapSort, InsercionSort, comparadores
 │   ├── Logistica.Dominio/         # Paquete, Cliente, Pedido, NodoDistribucion, ConexionVial, Vehiculo
-│   │   ├── Entidades/
-│   │   └── Enumeraciones/         # Prioridad, EstadoPedido, TipoNodo
+│   │   ├── Entidades/             # Cliente, Paquete, Pedido, TransicionesPedido, Vehiculo, ClavePrioridadDespacho...
+│   │   ├── Enumeraciones/         # Prioridad, EstadoPedido, TipoNodo
+│   │   └── Excepciones/           # DominioException, ReglaDeNegocio, TransicionEstadoInvalida
 │   ├── Logistica.Servicios/       # Logica de negocio
-│   │   ├── Despacho/              # Despacho priorizado (ColaPrioridad)
-│   │   ├── Auditoria/             # Deshacer (Pila)
+│   │   ├── Comun/                 # IReloj, RelojSistema
+│   │   ├── Despacho/              # Buffers de recepcion (estatico/dinamico) + despacho priorizado (ColaPrioridad)
+│   │   ├── Auditoria/             # Command + deshacer/rehacer (dos Pilas) + bitacora
 │   │   ├── Catalogo/              # Catalogo de guias (TablaHash / ABB)
 │   │   ├── Ruteo/                 # Rutas optimas (Grafo)
 │   │   └── AsignacionCarga/       # Asignacion de carga a vehiculos
