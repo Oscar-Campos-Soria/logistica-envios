@@ -2,6 +2,7 @@ using Logistica.Consola;
 using Logistica.Consola.EntradaSalida;
 using Logistica.Consola.Menus;
 using Logistica.Dominio.Entidades;
+using Logistica.Dominio.Enumeraciones;
 using Logistica.Tests.Dominio;
 using Logistica.Tests.Servicios;
 
@@ -134,6 +135,57 @@ public class MenusTests
     }
 
     [Fact]
+    public void Flota_IniciarRutaEntregarFallarYFinalizar()
+    {
+        ContextoAplicacion contexto = Contexto();
+        Registrar(contexto, 20);
+        contexto.Despacho.ProcesarRecepcion();
+        contexto.Asignacion.AsignarPendientes();
+        int indice = Array.FindIndex(contexto.Flota, v => v.CantidadPedidos >= 2);
+        Vehiculo vehiculo = contexto.Flota[indice];
+        Pedido[] carga = vehiculo.Pedidos();
+        string numero = (indice + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        ConsolaFalsa consola = Correr(
+            (c, k, l) => new MenuFlota(c, k, l),
+            contexto,
+            "4", numero,                            // iniciar ruta
+            "5", numero, "1",                       // confirmar la entrega del primer pedido
+            "6", numero, "1", "Domicilio cerrado",  // entrega fallida del siguiente (ahora es el primero)
+            "7", numero,                            // finalizar: falla, aun lleva pedidos (si le quedan)
+            "1",                                    // ver flota
+            "0");
+
+        Assert.Contains("Paradas:", consola.Salida);
+        Assert.Contains($"Entregado: Folio {carga[0].Folio,5}", consola.Salida);
+        Assert.Contains($"Entrega fallida: Folio {carga[1].Folio,5}", consola.Salida);
+        Assert.Contains("[EN RUTA]", consola.Salida);
+        Assert.Equal(EstadoPedido.Entregado, carga[0].Estado);
+        Assert.Equal(EstadoPedido.Despachado, carga[1].Estado);
+        if (carga.Length > 2)
+        {
+            Assert.Single(consola.Errores);
+            Assert.Contains("ReglaDeNegocioException", consola.Errores[0]);
+            Assert.Equal(EstadoVehiculo.EnRuta, vehiculo.Estado);
+        }
+        else
+        {
+            Assert.Empty(consola.Errores);
+            Assert.Equal(EstadoVehiculo.EnBase, vehiculo.Estado);
+        }
+    }
+
+    [Fact]
+    public void Flota_ConfirmarEntregaSinVehiculosEnRuta_AvisaSinPedirDatos()
+    {
+        ConsolaFalsa consola = Correr((c, k, l) => new MenuFlota(c, k, l), Contexto(), "5", "6", "0");
+
+        Assert.Equal(2, CantidadDe(consola.Salida, "Ningun vehiculo esta en ruta."));
+        Assert.Empty(consola.Errores);
+        Assert.Equal(0, consola.EntradasRestantes);
+    }
+
+    [Fact]
     public void Rutas_NodosMatrizRutaConTrazaInalcanzableYRecorridoSinCarga()
     {
         ConsolaFalsa consola = Correr(
@@ -207,12 +259,13 @@ public class MenusTests
     [Fact]
     public void CasosBorde_EjecutarTodos_MuestraCadaExcepcionYSuEstructura()
     {
-        ConsolaFalsa consola = Correr((c, k, l) => new MenuCasosBorde(c, k, l), Contexto(), "7", "0");
+        ConsolaFalsa consola = Correr((c, k, l) => new MenuCasosBorde(c, k, l), Contexto(), "9", "0");
 
         string[] esperadas =
         {
             "CaminoInexistenteException", "EstructuraVaciaException", "EstructuraVaciaException",
             "DesbordamientoException", "ClaveNoEncontradaException", "ReglaDeNegocioException",
+            "ReglaDeNegocioException", "ReglaDeNegocioException", // reparto: entregar sin estar EnRuta; cargar un vehiculo EnRuta
         };
         Assert.Equal(esperadas.Length, consola.Errores.Count);
         for (int i = 0; i < esperadas.Length; i++)
@@ -220,8 +273,10 @@ public class MenusTests
             Assert.Contains(esperadas[i], consola.Errores[i]);
         }
 
-        Assert.Equal(6, CantidadDe(consola.Salida, "  Estructura: "));
+        Assert.Equal(8, CantidadDe(consola.Salida, "  Estructura: "));
         Assert.Contains("Rechazado folio", consola.Salida);
+        Assert.Contains("solo se entregan pedidos EnRuta", consola.Errores[6]);
+        Assert.Contains("esta en ruta: no acepta carga", consola.Errores[7]);
     }
 
     [Fact]

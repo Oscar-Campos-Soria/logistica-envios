@@ -196,6 +196,72 @@ public class EstabilidadMemoriaTests
         Assert.Equal(1, contexto.Auditoria.CantidadDeshacer);
     }
 
+    /// <summary>
+    /// Reparto completo (asignar, iniciar ruta, confirmar cada entrega, finalizar ruta) y despues
+    /// <c>ServicioAuditoria.VaciarHistorial</c>: ni el vehiculo, ni el reparto (que solo CUENTA los entregados y guarda
+    /// recorridos de nodos), ni el despacho conservan los pedidos entregados.
+    /// </summary>
+    [Fact]
+    public void PedidosEntregadosPorElReparto_ConLaAuditoriaVaciada_NoQuedanRetenidos()
+    {
+        var contexto = new ContextoAplicacion(TipoBuffer.Dinamico, semilla: 7, reloj: new RelojFijo(new DateTime(2026, 11, 29, 8, 0, 0)));
+
+        WeakReference[] entregados = RepartirYEntregar(contexto, 6);
+        int confirmadas = contexto.Auditoria.VaciarHistorial();
+        WeakReference vivo = RecibirSinProcesar(contexto, contexto.Clientes.Todos()[0]);
+        RecolectarTodo();
+
+        Assert.True(confirmadas > 0);
+        for (int i = 0; i < entregados.Length; i++)
+        {
+            Assert.False(entregados[i].IsAlive, $"El pedido entregado {i + 1} sigue retenido.");
+        }
+
+        Assert.Equal(entregados.Length, contexto.Reparto.CantidadEntregados);
+        Assert.All(contexto.Flota, v => Assert.Equal(EstadoVehiculo.EnBase, v.Estado));
+        Assert.True(vivo.IsAlive, "Control: un pedido que sigue en el buffer debe seguir vivo.");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference[] RepartirYEntregar(ContextoAplicacion contexto, int pedidos)
+    {
+        Cliente cliente = contexto.Clientes.Todos()[0];
+        var referencias = new WeakReference[pedidos];
+        var folios = new long[pedidos];
+        for (int i = 0; i < pedidos; i++)
+        {
+            Pedido pedido = contexto.Generador.CrearPedido(cliente, new[] { PesoKg }, new[] { Prioridad.Estandar });
+            referencias[i] = new WeakReference(pedido);
+            folios[i] = pedido.Folio;
+            contexto.Registro.Registrar(pedido);
+        }
+
+        contexto.Despacho.ProcesarRecepcion();
+        Assert.Equal(pedidos, contexto.Asignacion.AsignarPendientes().Asignaciones.Length);
+        foreach (Vehiculo vehiculo in contexto.Flota)
+        {
+            if (vehiculo.CantidadPedidos > 0)
+            {
+                contexto.Reparto.IniciarRuta(vehiculo.Placa);
+            }
+        }
+
+        foreach (long folio in folios)
+        {
+            contexto.Reparto.ConfirmarEntrega(folio);
+        }
+
+        foreach (Vehiculo vehiculo in contexto.Flota)
+        {
+            if (vehiculo.Estado == EstadoVehiculo.EnRuta)
+            {
+                contexto.Reparto.FinalizarRuta(vehiculo.Placa);
+            }
+        }
+
+        return referencias;
+    }
+
     private static void EjecutarCiclo(ContextoAplicacion contexto, Cliente cliente)
     {
         Pedido pedido = contexto.Generador.CrearPedido(cliente, new[] { PesoKg }, new[] { Prioridad.Estandar });

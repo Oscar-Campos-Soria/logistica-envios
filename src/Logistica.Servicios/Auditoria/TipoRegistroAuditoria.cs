@@ -11,4 +11,7 @@ public enum TipoRegistroAuditoria
 
     /// <summary>Se rehizo una operacion deshecha.</summary>
     Rehacer = 2,
+
+    /// <summary>Se vacio el historial: las operaciones quedaron confirmadas (ya no se pueden deshacer ni rehacer).</summary>
+    VaciarHistorial = 3,
 }

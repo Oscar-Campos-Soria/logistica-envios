@@ -15,7 +15,7 @@ namespace Logistica.Dominio.Entidades;
 /// <item>EnColaDespacho -&gt; Despachado | Cancelado</item>
 /// <item>Despachado -&gt; AsignadoAVehiculo | EnColaDespacho (devolucion a la cola)</item>
 /// <item>AsignadoAVehiculo -&gt; EnRuta | Despachado (se descarga del vehiculo)</item>
-/// <item>EnRuta -&gt; Entregado</item>
+/// <item>EnRuta -&gt; Entregado | Despachado (entrega fallida: regresa al almacen para reasignarse)</item>
 /// <item>Entregado y Cancelado: terminales (sin salidas).</item>
 /// </list>
 /// <para>Ningun estado transita a si mismo. Espacio O(E^2) con E = 7 estados (49 casillas).</para>
@@ -85,6 +85,7 @@ public static class TransicionesPedido
         Permitir(m, EstadoPedido.AsignadoAVehiculo, EstadoPedido.EnRuta);
         Permitir(m, EstadoPedido.AsignadoAVehiculo, EstadoPedido.Despachado);
         Permitir(m, EstadoPedido.EnRuta, EstadoPedido.Entregado);
+        Permitir(m, EstadoPedido.EnRuta, EstadoPedido.Despachado);
         return m;
     }
 

@@ -57,7 +57,7 @@ public class AplicacionTests
 
         Assert.Contains("=== Fin de la demostracion ===", consola.Salida);
         Assert.Equal(0, consola.Pausas);
-        Assert.Equal(6, consola.Errores.Count); // solo los 6 casos de borde, que son a proposito
+        Assert.Equal(8, consola.Errores.Count); // solo los 8 casos de borde, que son a proposito
         Assert.All(consola.Errores, e => Assert.Contains("Excepcion controlada", e));
         Assert.Contains("Ruta ALM-01 -> DOM-07: 24.0 km", consola.Salida);
         Assert.Contains("Deshacer (cima de la pila): Despachar pedido", consola.Salida);
@@ -168,3 +168,26 @@ public class DemoPendientesDeCargaTests
         Assert.Contains("Folio     8 ->", seccion5);
     }
 }
+
+public class DemoRepartoTests
+{
+    [Fact]
+    public void Demo_Seccion8_Cam300IniciaRutaEntregaDosFallaUnaYDeshaceLaFallida()
+    {
+        var consola = new ConsolaFalsa();
+
+        Aplicacion.Ejecutar(new[] { "--demo", "--sin-pausa" }, consola, new RelojFijo(Fabrica.FechaBase));
+
+        string seccion8 = consola.Salida[consola.Salida.IndexOf("--- 8.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 9.", StringComparison.Ordinal)];
+        Assert.Contains("CAM-300 sale a ruta con 7 pedido(s)", seccion8);
+        Assert.Equal(2, seccion8.Split("Entregado: Folio").Length - 1);
+        Assert.Contains("Entrega fallida: Folio", seccion8);
+        Assert.Contains("Deshacer (cima de la pila): Entrega fallida del pedido", seccion8);
+        Assert.Contains("CAM-300  [##", seccion8);
+        Assert.Contains("[EN RUTA]", seccion8);
+        Assert.Contains("5 pedido(s)", seccion8); // 7 - 2 entregados; la fallida se deshizo y sigue a bordo
+        Assert.Contains("Entregados: 2 | entregas fallidas: 0", seccion8);
+        Assert.Equal(10, GuionDemostracion.TitulosSecciones.Length);
+    }
+}
+

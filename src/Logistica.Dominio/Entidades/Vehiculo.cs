@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Logistica.Dominio.Enumeraciones;
 using Logistica.Dominio.Excepciones;
 using Logistica.Estructuras.Lineales;
 
@@ -39,7 +41,44 @@ public sealed class Vehiculo
     /// <summary>Codigo del nodo base.</summary>
     public string CodigoNodoBase { get; }
 
-    /// <summary>Kg cargados actualmente.</summary>
+    /// <summary>En base (acepta carga) o en ruta (no acepta carga). Empieza en <see cref="EstadoVehiculo.EnBase"/>.</summary>
+    public EstadoVehiculo Estado { get; private set; }
+
+    /// <summary>Sale a ruta: a partir de aqui no acepta <see cref="Cargar"/> hasta <see cref="RegresarABase"/>.</summary>
+    /// <remarks>Tiempo O(1), espacio O(1). Las reglas de negocio de la salida (tener carga, planificar el recorrido) son del
+    /// servicio de reparto; aqui solo se valida el estado, para que la reversion de "finalizar ruta" sea posible.</remarks>
+    /// <exception cref="ReglaDeNegocioException">Si ya esta en ruta.</exception>
+    public void IniciarRuta()
+    {
+        if (Estado != EstadoVehiculo.EnBase)
+        {
+            throw new ReglaDeNegocioException($"El vehiculo {Placa} ya esta en ruta.");
+        }
+
+        Estado = EstadoVehiculo.EnRuta;
+    }
+
+    /// <summary>Regresa a su base y vuelve a aceptar carga.</summary>
+    /// <remarks>Tiempo O(1), espacio O(1).</remarks>
+    /// <exception cref="ReglaDeNegocioException">Si ya esta en la base.</exception>
+    public void RegresarABase()
+    {
+        if (Estado != EstadoVehiculo.EnRuta)
+        {
+            throw new ReglaDeNegocioException($"El vehiculo {Placa} ya esta en su base.");
+        }
+
+        Estado = EstadoVehiculo.EnBase;
+    }
+
+    /// <summary>
+    /// Vuelve a cargar un pedido que se descargo durante la ruta (revertir una entrega o una entrega fallida). Es la unica
+    /// forma de cargar un vehiculo en ruta y solo la usa la auditoria del reparto. Mismas validaciones de duplicado y peso.
+    /// </summary>
+    /// <remarks>Tiempo O(n), espacio O(1) amortizado.</remarks>
+    internal void CargarPorReversion(Pedido pedido) => CargarSinValidarEstado(pedido);
+
+    /// <summary>Kg cargados actualmente.</summary>    /// <summary>Kg cargados actualmente.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public double CargaActualKg { get; private set; }
 
@@ -55,8 +94,19 @@ public sealed class Vehiculo
     /// <remarks>Tiempo O(n) (verifica que el folio no este ya cargado), espacio O(1) amortizado.</remarks>
     /// <param name="pedido">Pedido a cargar.</param>
     /// <exception cref="ArgumentNullException">Si el pedido es <c>null</c>.</exception>
-    /// <exception cref="ReglaDeNegocioException">Si ya esta cargado o si excede la capacidad disponible (no se carga).</exception>
+    /// <exception cref="ReglaDeNegocioException">Si el vehiculo esta en ruta, si el pedido ya esta cargado o si excede la capacidad disponible (no se carga).</exception>
     public void Cargar(Pedido pedido)
+    {
+        ArgumentNullException.ThrowIfNull(pedido);
+        if (Estado == EstadoVehiculo.EnRuta)
+        {
+            throw new ReglaDeNegocioException($"El vehiculo {Placa} esta en ruta: no acepta carga hasta regresar a su base.");
+        }
+
+        CargarSinValidarEstado(pedido);
+    }
+
+    private void CargarSinValidarEstado(Pedido pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
         if (IndiceDe(pedido.Folio) >= 0)
@@ -100,6 +150,18 @@ public sealed class Vehiculo
         return true;
     }
 
+    /// <summary>Busca entre la carga el pedido con el folio indicado.</summary>
+    /// <remarks>Tiempo O(n), espacio O(1).</remarks>
+    /// <param name="folio">Folio del pedido.</param>
+    /// <param name="pedido">Pedido cargado; indefinido si devuelve <c>false</c>.</param>
+    /// <returns><c>true</c> si esta cargado.</returns>
+    public bool IntentarObtenerPedido(long folio, [MaybeNullWhen(false)] out Pedido pedido)
+    {
+        int indice = IndiceDe(folio);
+        pedido = indice >= 0 ? _carga[indice] : null;
+        return indice >= 0;
+    }
+
     /// <summary>Indica si el pedido con el folio indicado esta cargado.</summary>
     /// <remarks>Tiempo O(n), espacio O(1).</remarks>
     /// <param name="folio">Folio del pedido.</param>
@@ -118,7 +180,8 @@ public sealed class Vehiculo
     public Pedido[] Pedidos() => _carga.ACopiaArreglo();
 
     /// <inheritdoc/>
-    public override string ToString() => $"Vehiculo {Placa} ({Kg(CargaActualKg)}/{Kg(CapacidadKg)} kg, {CantidadPedidos} pedido(s))";
+    public override string ToString() =>
+        $"Vehiculo {Placa} ({Kg(CargaActualKg)}/{Kg(CapacidadKg)} kg, {CantidadPedidos} pedido(s){(Estado == EstadoVehiculo.EnRuta ? ", en ruta" : string.Empty)})";
 
     // Busqueda secuencial por folio: -1 es la convencion de "no encontrado" en busquedas por indice.
     private int IndiceDe(long folio)

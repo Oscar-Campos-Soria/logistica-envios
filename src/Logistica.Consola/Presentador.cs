@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Logistica.Consola.EntradaSalida;
 using Logistica.Dominio.Entidades;
+using Logistica.Dominio.Enumeraciones;
 using Logistica.Servicios.AsignacionCarga;
 using Logistica.Servicios.Catalogo;
 using Logistica.Servicios.Ruteo;
@@ -83,7 +84,7 @@ public static class Presentador
         {
             Vehiculo v = flota[i];
             consola.EscribirLinea(
-                $"  {i + 1}) {v.Placa,-8} {Formato.Barra(v.CargaActualKg, v.CapacidadKg)}  {Formato.Numero(v.CargaActualKg)}/{Formato.Numero(v.CapacidadKg)} kg, {v.CantidadPedidos} pedido(s), base {v.CodigoNodoBase}");
+                $"  {i + 1}) {v.Placa,-8} {Formato.Barra(v.CargaActualKg, v.CapacidadKg)}{(v.Estado == EstadoVehiculo.EnRuta ? " [EN RUTA]" : string.Empty)}  {Formato.Numero(v.CargaActualKg)}/{Formato.Numero(v.CapacidadKg)} kg, {v.CantidadPedidos} pedido(s), base {v.CodigoNodoBase}");
         }
     }
 

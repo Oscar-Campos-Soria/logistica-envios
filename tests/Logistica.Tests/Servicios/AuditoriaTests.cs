@@ -77,6 +77,35 @@ public class ServicioAuditoriaTests
     }
 
     [Fact]
+    public void VaciarHistorial_ConDeshacerYRehacer_ConfirmaTodoYLoAnotaEnLaBitacora()
+    {
+        var auditoria = new ServicioAuditoria(_reloj);
+        auditoria.Ejecutar(new OperacionFalsa("A"));
+        auditoria.Ejecutar(new OperacionFalsa("B"));
+        auditoria.Deshacer(); // B queda para rehacer
+
+        int confirmadas = auditoria.VaciarHistorial();
+
+        Assert.Equal(2, confirmadas);
+        Assert.False(auditoria.PuedeDeshacer);
+        Assert.False(auditoria.PuedeRehacer);
+        Assert.Throws<EstructuraVaciaException>(() => auditoria.Deshacer());
+        RegistroAuditoria ultimo = auditoria.Bitacora()[^1];
+        Assert.Equal(TipoRegistroAuditoria.VaciarHistorial, ultimo.Tipo);
+        Assert.Equal(4, auditoria.Bitacora().Length); // la bitacora nunca se borra
+        Assert.Contains("2 operacion(es)", ultimo.Descripcion);
+    }
+
+    [Fact]
+    public void VaciarHistorial_SinOperaciones_DevuelveCeroYNoRegistraNada()
+    {
+        var auditoria = new ServicioAuditoria(_reloj);
+
+        Assert.Equal(0, auditoria.VaciarHistorial());
+        Assert.Empty(auditoria.Bitacora());
+    }
+
+    [Fact]
     public void Constructor_ArgumentosInvalidos_Lanzan()
     {
         Assert.Throws<ArgumentNullException>(() => new ServicioAuditoria(null!));

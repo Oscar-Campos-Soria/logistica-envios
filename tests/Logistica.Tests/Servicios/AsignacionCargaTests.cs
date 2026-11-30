@@ -51,6 +51,52 @@ public class AsignacionCargaTests
     }
 
     [Fact]
+    public void BestFit_VehiculoEnRuta_SeIgnoraAunqueSeaElMasAjustado()
+    {
+        Vehiculo enRuta = V("EN-RUTA", 60); // el mas ajustado para 50 kg, pero esta repartiendo
+        Vehiculo enBase = V("EN-BASE", 200);
+        enRuta.IniciarRuta();
+        (ServicioDespacho despacho, ServicioAuditoria auditoria) = CrearCola(Fabrica.Pedido(1, pesoKg: 50));
+
+        ResultadoAsignacion resultado = new ServicioAsignacionCarga(despacho, new[] { enRuta, enBase }, auditoria).AsignarPendientes();
+
+        Assert.Equal(new[] { "EN-BASE" }, resultado.Asignaciones.Select(a => a.Placa).ToArray());
+        Assert.Equal(MotivoDetencion.ColaVacia, resultado.Motivo);
+        Assert.Equal(0, enRuta.CantidadPedidos);
+    }
+
+    [Fact]
+    public void AsignarPendientes_TodaLaFlotaEnRuta_SeDetieneSinAsignarNiPerderElPedido()
+    {
+        Vehiculo unico = V("UNICO", 100);
+        unico.IniciarRuta();
+        (ServicioDespacho despacho, ServicioAuditoria auditoria) = CrearCola(Fabrica.Pedido(1, pesoKg: 10));
+
+        ResultadoAsignacion resultado = new ServicioAsignacionCarga(despacho, new[] { unico }, auditoria).AsignarPendientes();
+
+        Assert.Empty(resultado.Asignaciones);
+        Assert.Equal(MotivoDetencion.NoCabeEnNingunVehiculo, resultado.Motivo);
+        Assert.Equal(1, resultado.FolioDetenido);
+        Assert.Equal(EstadoPedido.EnColaDespacho, despacho.VerSiguiente().Estado);
+        Assert.Equal(0, auditoria.CantidadDeshacer);
+    }
+
+    [Fact]
+    public void OperacionAsignar_VehiculoEnRuta_LanzaSinTocarElDespacho()
+    {
+        Vehiculo enRuta = V("EN-RUTA", 100);
+        enRuta.IniciarRuta();
+        Pedido pedido = Fabrica.Pedido(1, pesoKg: 10);
+        (ServicioDespacho despacho, _) = CrearCola(pedido);
+
+        Assert.Throws<Logistica.Dominio.Excepciones.ReglaDeNegocioException>(() => new OperacionAsignarAVehiculo(despacho, enRuta, pedido).Ejecutar());
+
+        Assert.Null(despacho.FechaUltimoDespacho); // ni siquiera se saco de la cola
+        Assert.Same(pedido, despacho.VerSiguiente());
+        Assert.Equal(EstadoPedido.EnColaDespacho, pedido.Estado);
+    }
+
+    [Fact]
     public void BestFit_EmpateDeCapacidadDisponible_GanaElPrimeroDeLaFlota()
     {
         Vehiculo a = V("A", 40);

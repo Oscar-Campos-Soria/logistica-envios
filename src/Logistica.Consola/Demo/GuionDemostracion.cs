@@ -5,6 +5,7 @@ using Logistica.Dominio.Entidades;
 using Logistica.Dominio.Enumeraciones;
 using Logistica.Servicios.Auditoria;
 using Logistica.Servicios.Lotes;
+using Logistica.Servicios.Ruteo;
 
 namespace Logistica.Consola.Demo;
 
@@ -24,8 +25,9 @@ public sealed class GuionDemostracion
         "5. Asignar la carga a la flota (best-fit en orden de prioridad)",
         "6. Ruta ALM-01 -> DOM-07 con traza de Dijkstra (grafo)",
         "7. Recorrido de un vehiculo (vecino mas cercano)",
-        "8. Ordenar un lote de 10,000 paquetes por peso (QuickSort)",
-        "9. Casos de borde (excepciones controladas)",
+        "8. Reparto del CAM-300: salir a ruta, 2 entregas, 1 entrega fallida y deshacer",
+        "9. Ordenar un lote de 10,000 paquetes por peso (QuickSort)",
+        "10. Casos de borde (excepciones controladas)",
     };
 
     private const int PedidosDemo = 30;
@@ -52,7 +54,7 @@ public sealed class GuionDemostracion
     public void Ejecutar()
     {
         _consola.EscribirColor($"=== DEMOSTRACION - Logistica de envios (semilla {_contexto.Semilla}, buffer {_contexto.DescripcionBuffer}) ===", ColorMensaje.Titulo);
-        Action[] secciones = { Recepcion, Procesar, DespacharYDeshacer, BuscarGuia, AsignarCarga, Ruta, Recorrido, OrdenarLote, _casosBorde.EjecutarTodos };
+        Action[] secciones = { Recepcion, Procesar, DespacharYDeshacer, BuscarGuia, AsignarCarga, Ruta, Recorrido, Reparto, OrdenarLote, _casosBorde.EjecutarTodos };
         for (int i = 0; i < secciones.Length; i++)
         {
             Seccion(TitulosSecciones[i], secciones[i]);
@@ -155,6 +157,37 @@ public sealed class GuionDemostracion
 
         _consola.EscribirLinea($"Vehiculo con mas pedidos: {masCargado}");
         _consola.EscribirColor(_contexto.Ruteo.PlanificarRecorrido(masCargado).FormatearRecorrido(), ColorMensaje.Exito);
+    }
+
+    private void Reparto()
+    {
+        const string Placa = "CAM-300";
+        RecorridoVehiculo recorrido = _contexto.Reparto.IniciarRuta(Placa);
+        Pedido[] enRuta = _contexto.Reparto.PedidosEnRuta(Placa);
+        _consola.EscribirColor($"{Placa} sale a ruta con {enRuta.Length} pedido(s): todos pasan de AsignadoAVehiculo a EnRuta.", ColorMensaje.Exito);
+        _consola.EscribirLinea($"Recorrido guardado: {recorrido.FormatearParadas()} ({Formato.Numero(recorrido.DistanciaTotalKm)} km)");
+        if (enRuta.Length < 3)
+        {
+            _consola.EscribirColor("El vehiculo lleva menos de 3 pedidos: no se completa el guion de entregas.", ColorMensaje.Aviso);
+            return;
+        }
+
+        _consola.EscribirLinea($"  Entregado: {Presentador.Pedido(_contexto.Reparto.ConfirmarEntrega(enRuta[0].Folio))}");
+        _consola.EscribirLinea($"  Entregado: {Presentador.Pedido(_contexto.Reparto.ConfirmarEntrega(enRuta[1].Folio))}");
+        _consola.EscribirLinea($"  Entrega fallida: {Presentador.Pedido(_contexto.Reparto.RegistrarEntregaFallida(enRuta[2].Folio, "Domicilio cerrado"))}");
+        _consola.EscribirLinea($"  Despachados pendientes de carga: {_contexto.Despacho.CantidadPendientesDeCarga} (la fallida entro al frente)");
+
+        IOperacionRevertible deshecha = _contexto.Auditoria.Deshacer();
+        _consola.EscribirColor($"Deshacer (cima de la pila): {deshecha.Descripcion}", ColorMensaje.Exito);
+        Presentador.Flota(_consola, _contexto.Flota);
+        _consola.EscribirLinea("Estado de los 3 pedidos:");
+        for (int i = 0; i < 3; i++)
+        {
+            _consola.EscribirLinea($"  {Presentador.Pedido(enRuta[i])}");
+        }
+
+        _consola.EscribirLinea(
+            $"Entregados: {_contexto.Reparto.CantidadEntregados} | entregas fallidas: {_contexto.Reparto.CantidadEntregasFallidas} | despachados pendientes de carga: {_contexto.Despacho.CantidadPendientesDeCarga}");
     }
 
     private void OrdenarLote()

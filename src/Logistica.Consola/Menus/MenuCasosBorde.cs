@@ -4,6 +4,7 @@ using Logistica.Dominio.Enumeraciones;
 using Logistica.Servicios.AsignacionCarga;
 using Logistica.Servicios.Auditoria;
 using Logistica.Servicios.Despacho;
+using Logistica.Servicios.Reparto;
 using Logistica.Servicios.Ruteo;
 
 namespace Logistica.Consola.Menus;
@@ -39,6 +40,8 @@ public sealed class MenuCasosBorde : MenuBase
         DesbordarBuffer();
         GuiaInexistente();
         PedidoDemasiadoPesado();
+        EntregarSinEstarEnRuta();
+        CargarVehiculoEnRuta();
     }
 
     /// <inheritdoc/>
@@ -50,6 +53,8 @@ public sealed class MenuCasosBorde : MenuBase
         ("Llenar el buffer estatico hasta desbordarlo", DesbordarBuffer),
         ("Buscar una guia inexistente", GuiaInexistente),
         ("Pedido mas pesado que todos los vehiculos", PedidoDemasiadoPesado),
+        ("Confirmar la entrega de un pedido que no esta EnRuta", EntregarSinEstarEnRuta),
+        ("Cargar un vehiculo que esta EnRuta", CargarVehiculoEnRuta),
         ("Ejecutar todos", EjecutarTodos),
     };
 
@@ -107,6 +112,34 @@ public sealed class MenuCasosBorde : MenuBase
         var asignacion = new ServicioAsignacionCarga(despacho, new[] { vehiculo }, new ServicioAuditoria(Contexto.Reloj));
         Consola.EscribirLinea("  Con la asignacion automatica (regla 2: nunca cabra -> se rechaza y se continua):");
         Presentador.ResultadoAsignacion(Consola, asignacion.AsignarPendientes());
+    }
+
+    private void EntregarSinEstarEnRuta()
+    {
+        // Escenario propio: un vehiculo EN BASE con un pedido AsignadoAVehiculo (la ruta todavia no inicia).
+        var despacho = new ServicioDespacho(new BufferRecepcionDinamico<Pedido>(), Contexto.Reloj);
+        var auditoria = new ServicioAuditoria(Contexto.Reloj);
+        var vehiculo = new Vehiculo("VAN-DEMO", 150, "ALM-01");
+        Pedido pedido = Contexto.Generador.CrearPedido(Contexto.Clientes.Todos()[0], new[] { 10.0 }, new[] { Prioridad.Estandar });
+        despacho.RecibirPedido(pedido);
+        despacho.ProcesarRecepcion();
+        new ServicioAsignacionCarga(despacho, new[] { vehiculo }, auditoria).AsignarPendientes();
+        var reparto = new ServicioReparto(despacho, Contexto.Ruteo, auditoria, new[] { vehiculo });
+        Caso(
+            $"Confirmar la entrega del pedido {pedido.Folio} ({pedido.Estado}, vehiculo en base)",
+            "Maquina de estados (matriz de adyacencia): AsignadoAVehiculo -> Entregado no es una transicion; primero hay que iniciar la ruta.",
+            () => reparto.ConfirmarEntrega(pedido.Folio));
+    }
+
+    private void CargarVehiculoEnRuta()
+    {
+        var vehiculo = new Vehiculo("VAN-DEMO", 150, "ALM-01");
+        vehiculo.IniciarRuta();
+        Pedido pedido = Contexto.Generador.CrearPedido(Contexto.Clientes.Todos()[0], new[] { 10.0 }, new[] { Prioridad.Estandar });
+        Caso(
+            "Cargar un pedido en un vehiculo que ya salio a ruta",
+            "Vehiculo (EstadoVehiculo.EnRuta): no acepta carga hasta regresar a su base; la asignacion best-fit lo ignora.",
+            () => vehiculo.Cargar(pedido));
     }
 
     private void Caso(string titulo, string estructura, Action accion)

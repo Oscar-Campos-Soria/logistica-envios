@@ -5,6 +5,7 @@ using Logistica.Servicios.Catalogo;
 using Logistica.Servicios.Clientes;
 using Logistica.Servicios.Comun;
 using Logistica.Servicios.Despacho;
+using Logistica.Servicios.Reparto;
 using Logistica.Servicios.Ruteo;
 using Logistica.Servicios.Simulacion;
 
@@ -53,6 +54,7 @@ public sealed class ContextoAplicacion
             new Vehiculo("CAM-300", 300, "ALM-01"),
         };
         Asignacion = new ServicioAsignacionCarga(Despacho, Flota, Auditoria);
+        Reparto = new ServicioReparto(Despacho, Ruteo, Auditoria, Flota);
         Generador = new GeneradorDatos(semilla, Reloj);
         Clientes = new ServicioClientes();
         foreach (Cliente cliente in Generador.GenerarClientes(ClientesIniciales))
@@ -93,6 +95,9 @@ public sealed class ContextoAplicacion
 
     /// <summary>Asignacion de carga best-fit.</summary>
     public ServicioAsignacionCarga Asignacion { get; }
+
+    /// <summary>Reparto: salida a ruta, entregas (confirmadas o fallidas) y regreso a la base.</summary>
+    public ServicioReparto Reparto { get; }
 
     /// <summary>Generador de datos ficticios.</summary>
     public GeneradorDatos Generador { get; }

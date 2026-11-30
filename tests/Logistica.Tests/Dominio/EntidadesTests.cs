@@ -278,6 +278,7 @@ public class TransicionesPedidoTests
         (EstadoPedido.AsignadoAVehiculo, EstadoPedido.EnRuta),
         (EstadoPedido.AsignadoAVehiculo, EstadoPedido.Despachado),
         (EstadoPedido.EnRuta, EstadoPedido.Entregado),
+        (EstadoPedido.EnRuta, EstadoPedido.Despachado), // entrega fallida: regresa al almacen para reasignarse
     };
 
     /// <summary>Las 49 combinaciones (7 x 7) con el resultado esperado.</summary>
@@ -325,7 +326,7 @@ public class TransicionesPedidoTests
     }
 
     [Fact]
-    public void Matriz_TieneExactamenteNueveTransiciones()
+    public void Matriz_TieneExactamenteDiezTransiciones()
     {
         int total = 0;
         foreach (EstadoPedido desde in Enum.GetValues<EstadoPedido>())
@@ -333,7 +334,7 @@ public class TransicionesPedidoTests
             total += TransicionesPedido.DestinosPermitidos(desde).Length;
         }
 
-        Assert.Equal(9, total);
+        Assert.Equal(10, total);
         Assert.Equal(7, TransicionesPedido.CantidadEstados);
     }
 
@@ -352,6 +353,12 @@ public class TransicionesPedidoTests
     public void DestinosPermitidos_Despachado_AsignarODevolverACola()
     {
         Assert.Equal(new[] { EstadoPedido.EnColaDespacho, EstadoPedido.AsignadoAVehiculo }, TransicionesPedido.DestinosPermitidos(EstadoPedido.Despachado));
+    }
+
+    [Fact]
+    public void DestinosPermitidos_EnRuta_EntregarORegresarAlAlmacen()
+    {
+        Assert.Equal(new[] { EstadoPedido.Despachado, EstadoPedido.Entregado }, TransicionesPedido.DestinosPermitidos(EstadoPedido.EnRuta));
     }
 
     [Fact]
@@ -513,6 +520,66 @@ public class VehiculoTests
         Assert.Throws<ArgumentOutOfRangeException>(() => new Vehiculo("A", 0, "ALM-01"));
         Assert.Throws<ArgumentOutOfRangeException>(() => new Vehiculo("A", -1, "ALM-01"));
         Assert.Throws<ArgumentException>(() => new Vehiculo("A", 100, ""));
+    }
+
+    [Fact]
+    public void Estado_VehiculoNuevo_EstaEnBase()
+    {
+        Assert.Equal(EstadoVehiculo.EnBase, new Vehiculo("ABC-123", 100, "ALM-01").Estado);
+    }
+
+    [Fact]
+    public void IniciarRutaYRegresarABase_DesdeElEstadoCorrecto_CambianElEstado()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+
+        vehiculo.IniciarRuta();
+        Assert.Equal(EstadoVehiculo.EnRuta, vehiculo.Estado);
+
+        vehiculo.RegresarABase();
+        Assert.Equal(EstadoVehiculo.EnBase, vehiculo.Estado);
+    }
+
+    [Fact]
+    public void IniciarRuta_YaEnRuta_LanzaReglaDeNegocio()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+        vehiculo.IniciarRuta();
+
+        Assert.Throws<ReglaDeNegocioException>(vehiculo.IniciarRuta);
+        Assert.Equal(EstadoVehiculo.EnRuta, vehiculo.Estado);
+    }
+
+    [Fact]
+    public void RegresarABase_YaEnBase_LanzaReglaDeNegocio()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+
+        Assert.Throws<ReglaDeNegocioException>(vehiculo.RegresarABase);
+        Assert.Equal(EstadoVehiculo.EnBase, vehiculo.Estado);
+    }
+
+    [Fact]
+    public void Cargar_VehiculoEnRuta_LanzaReglaDeNegocioYNoCarga()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+        vehiculo.IniciarRuta();
+
+        Assert.Throws<ReglaDeNegocioException>(() => vehiculo.Cargar(Fabrica.Pedido(1, pesoKg: 10)));
+        Assert.Equal(0, vehiculo.CantidadPedidos);
+        Assert.Equal(0, vehiculo.CargaActualKg);
+    }
+
+    [Fact]
+    public void CargarPorReversion_VehiculoEnRuta_VuelveACargar()
+    {
+        var vehiculo = new Vehiculo("ABC-123", 100, "ALM-01");
+        vehiculo.IniciarRuta();
+
+        vehiculo.CargarPorReversion(Fabrica.Pedido(1, pesoKg: 10));
+
+        Assert.Equal(1, vehiculo.CantidadPedidos);
+        Assert.Equal(10, vehiculo.CargaActualKg, 9);
     }
 }
 

@@ -16,8 +16,10 @@ Necesita:
    adelante a uno mas urgente.
 4. **Calcular rutas minimas** sobre una red de almacenes, centros de acopio y domicilios con calles de doble y de un
    solo sentido, y planificar el recorrido de cada vehiculo.
-5. **Buscar guias** al instante, listarlas en orden y consultar rangos.
-6. **Auditar** cada operacion con deshacer y rehacer y una bitacora inmutable.
+5. **Repartir**: sacar un vehiculo a ruta, confirmar cada entrega o registrarla como fallida (el pedido regresa al
+   almacen y se reasigna a otro vehiculo) y regresar el vehiculo a su base.
+6. **Buscar guias** al instante, listarlas en orden y consultar rangos.
+7. **Auditar** cada operacion con deshacer y rehacer y una bitacora inmutable.
 
 La restriccion academica es que **ninguna** de esas funciones puede usar colecciones de .NET (`List<T>`,
 `Dictionary<,>`, `PriorityQueue<,>`, `Array.Sort`, LINQ...): cada estructura esta escrita desde cero con nodos enlazados
@@ -49,7 +51,7 @@ graph TD
     Benchmark["Logistica.Benchmark<br/>banco empirico -> CSV"] --> Servicios
     Benchmark --> Dominio
     Benchmark --> Estructuras
-    Servicios["Logistica.Servicios<br/>despacho, catalogo, ruteo, carga, auditoria"] --> Dominio
+    Servicios["Logistica.Servicios<br/>despacho, catalogo, ruteo, carga, reparto, auditoria"] --> Dominio
     Servicios --> Estructuras
     Dominio["Logistica.Dominio<br/>Pedido, Paquete, Vehiculo, maquina de estados"] --> Estructuras
     Estructuras["Logistica.Estructuras<br/>TDAs genericos desde cero"]
@@ -72,7 +74,7 @@ logistica-envios/
 ├── src/
 │   ├── Logistica.Estructuras/  Contratos, Excepciones, Lineales, NoLineales (Hash, Arboles, Grafos), Busqueda, Ordenamiento
 │   ├── Logistica.Dominio/      Entidades, Enumeraciones, Excepciones
-│   ├── Logistica.Servicios/    Comun, Despacho, Auditoria, Catalogo, Clientes, Ruteo, AsignacionCarga, Lotes, Simulacion
+│   ├── Logistica.Servicios/    Comun, Despacho, Auditoria, Catalogo, Clientes, Ruteo, AsignacionCarga, Reparto, Lotes, Simulacion
 │   ├── Logistica.Consola/      Arranque, Menus, Demo, EntradaSalida
 │   └── Logistica.Benchmark/    Infraestructura, Escenarios, LineasBase
 ├── tests/
@@ -80,6 +82,46 @@ logistica-envios/
 ├── AGENTS.md  BannedSymbols.txt  Directory.Build.props  Directory.Build.targets  Logistica.slnx
 └── .editorconfig  .gitattributes  .gitignore
 ```
+
+## Ciclo de vida del pedido
+
+La maquina de estados es una matriz de adyacencia `bool[7, 7]`
+(`src/Logistica.Dominio/Entidades/TransicionesPedido.cs`) con exactamente 10 transiciones; cualquier otra lanza
+`TransicionEstadoInvalidaException`. La matriz completa (49 casillas) se prueba en
+`tests/Logistica.Tests/Dominio/EntidadesTests.cs` (`TransicionesPedidoTests`).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Registrado: recibir (buffer FIFO)
+    Registrado --> EnColaDespacho: procesar recepcion
+    Registrado --> Cancelado: cancelar
+    EnColaDespacho --> Despachado: despachar (monticulo)
+    EnColaDespacho --> Cancelado: cancelar
+    Despachado --> AsignadoAVehiculo: asignar (best-fit)
+    Despachado --> EnColaDespacho: devolver a la cola
+    AsignadoAVehiculo --> EnRuta: iniciar ruta
+    AsignadoAVehiculo --> Despachado: descargar del vehiculo
+    EnRuta --> Entregado: confirmar entrega
+    EnRuta --> Despachado: entrega fallida (regresa al almacen)
+    Entregado --> [*]
+    Cancelado --> [*]
+```
+
+El vehiculo tiene su propio estado (`src/Logistica.Dominio/Enumeraciones/EstadoVehiculo.cs`): en ruta no acepta carga y
+la asignacion best-fit lo ignora.
+
+```mermaid
+stateDiagram-v2
+    [*] --> EnBase
+    EnBase --> EnRuta: iniciar ruta (con al menos un pedido)
+    EnRuta --> EnBase: finalizar ruta (sin pedidos a bordo)
+```
+
+Iniciar ruta, confirmar entrega, registrar entrega fallida y finalizar ruta son operaciones del patron Command
+(`src/Logistica.Servicios/Reparto/`): se pueden deshacer y rehacer desde la auditoria. Un ciclo completo
+Registrado -&gt; ... -&gt; Entregado se puede deshacer hasta EnColaDespacho; recibir y procesar la recepcion son la
+entrada del sistema y no se auditan (`CicloCompleto_DeRegistradoAEntregadoYDeshacerHastaDondeLlegaLaAuditoria` en
+`tests/Logistica.Tests/Servicios/RepartoTests.cs`).
 
 ## Estructuras de datos implementadas
 
@@ -119,26 +161,27 @@ La semilla por defecto es `20261129`: con ella la demostracion produce siempre l
 ## Pruebas
 
 ```bash
-dotnet test Logistica.slnx                                       # 916 pruebas xUnit
+dotnet test Logistica.slnx                                       # 953 pruebas xUnit
 dotnet test Logistica.slnx --collect:"XPlat Code Coverage"       # con cobertura (coverlet)
 python3 scripts/cobertura.py                                     # resumen por proyecto del ultimo reporte
 ```
 
-Estado actual: **916 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
+Estado actual: **953 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
 duplicados, limites de capacidad y redimensionamiento, entradas invalidas), pruebas de contrato compartidas por las tres
 implementaciones de `IDiccionario`, pruebas de propiedades contra colecciones de .NET (solo en `tests/`), pruebas de
-liberacion de memoria con `WeakReference` y una prueba de estabilidad de 2,000 ciclos de vida de pedidos.
+liberacion de memoria con `WeakReference`, una prueba de estabilidad de 2,000 ciclos de vida de pedidos y el ciclo
+completo de reparto de punta a punta (`tests/Logistica.Tests/Servicios/RepartoTests.cs`).
 
 Cobertura (Debug, `scripts/cobertura.py`):
 
 | proyecto | % lineas | % ramas |
 |---|---:|---:|
 | Logistica.Benchmark | 97.7 % | 91.7 % |
-| Logistica.Consola | 93.9 % | 89.0 % |
-| Logistica.Dominio | 97.1 % | 97.7 % |
+| Logistica.Consola | 93.8 % | 88.8 % |
+| Logistica.Dominio | 97.3 % | 96.9 % |
 | Logistica.Estructuras | 97.3 % | 97.5 % |
-| Logistica.Servicios | 95.6 % | 90.8 % |
-| **Total** | **96.4 %** | **94.0 %** |
+| Logistica.Servicios | 96.0 % | 91.6 % |
+| **Total** | **96.4 %** | **93.9 %** |
 
 Lo no cubierto es, sobre todo, `ConsolaSistema` (el adaptador a `System.Console`; las pruebas usan una consola falsa)
 y los constructores de excepciones que no se usan con mensaje interno.
@@ -212,10 +255,14 @@ Menu principal
 │   ├── 2 Listar ordenado (de 20 en 20) ...... recorrido inorden del AVL
 │   ├── 3 Buscar rango de guias .............. AVL O(log n + k)
 │   └── 4 Metricas ........................... factor de carga, cubetas, cadena maxima, altura del AVL
-├── 3 Flota y carga
-│   ├── 1 Ver flota .......................... barras de ocupacion [#####-----]
-│   ├── 2 Asignar pedidos pendientes ......... best-fit en orden de prioridad (deshacible)
-│   └── 3 Ver la carga de un vehiculo
+├── 3 Flota, carga y reparto
+│   ├── 1 Ver flota .......................... barras de ocupacion [#####-----] y marca [EN RUTA]
+│   ├── 2 Asignar pedidos pendientes ......... best-fit en orden de prioridad, ignora vehiculos en ruta (deshacible)
+│   ├── 3 Ver la carga de un vehiculo
+│   ├── 4 Iniciar ruta ....................... pedidos -> EnRuta + recorrido (vecino mas cercano sobre Dijkstra) (deshacible)
+│   ├── 5 Confirmar entrega .................. EnRuta -> Entregado, se descarga (deshacible)
+│   ├── 6 Registrar entrega fallida .......... EnRuta -> Despachado, al FRENTE de la ListaEnlazada de pendientes (deshacible)
+│   └── 7 Finalizar ruta ..................... vehiculo vacio -> EnBase (deshacible)
 ├── 4 Red y rutas
 │   ├── 1 Mostrar los nodos .................. GrafoPonderado (lista de adyacencia)
 │   ├── 2 Matriz de adyacencia ............... nodos que no son domicilio
@@ -235,25 +282,35 @@ Menu principal
 │   ├── 4 Desbordar el buffer estatico ....... DesbordamientoException (ColaCircular)
 │   ├── 5 Guia inexistente ................... ClaveNoEncontradaException (TablaHash)
 │   ├── 6 Pedido mas pesado que la flota ..... ReglaDeNegocioException + rechazo automatico
-│   └── 7 Ejecutar todos
+│   ├── 7 Entregar un pedido que no esta EnRuta  ReglaDeNegocioException (matriz de estados)
+│   ├── 8 Cargar un vehiculo EnRuta .......... ReglaDeNegocioException (EstadoVehiculo)
+│   └── 9 Ejecutar todos
 └── 0 Salir
 ```
 
 ## Correspondencia con la rubrica
 
-| Criterio | Donde se cumple |
-|---|---|
-| Estructuras implementadas desde cero, sin colecciones nativas | `src/Logistica.Estructuras/`; `BannedSymbols.txt` + `Directory.Build.props` (error RS0030); paso de `grep` en `.github/workflows/ci.yml` |
-| Seleccion justificada de cada estructura para el problema | tabla "Estructuras de datos implementadas" y seccion "Decisiones tecnicas" de este README; `/// <remarks>` de cada servicio |
-| Complejidad temporal y espacial documentada | comentario XML `/// <summary>`/`<remarks>` en cada estructura y operacion publica (`GenerateDocumentationFile` activo) |
-| Manejo de errores y casos de borde | `src/Logistica.Estructuras/Excepciones/`, `src/Logistica.Dominio/Excepciones/`; menu 7 "Casos de borde" (`src/Logistica.Consola/Menus/MenuCasosBorde.cs`) |
-| Pruebas unitarias con casos de borde | `tests/Logistica.Tests/` (916 pruebas, 96.4 % de lineas); nomenclatura `Metodo_Escenario_ResultadoEsperado` |
-| Analisis empirico contra la teoria | `src/Logistica.Benchmark/`, `benchmark/resultados/resumen.md` (ajustes c·f(n) con R^2), `benchmark/graficas/` |
-| Gestion de memoria | `tests/Logistica.Tests/Estructuras/LiberacionMemoriaTests.cs`, `tests/Logistica.Tests/Servicios/EstabilidadMemoriaTests.cs` |
-| Clean Code y SOLID | `scripts/metricas_codigo.py` (0 metodos &gt; 40 lineas, 0 clases &gt; 400 lineas, 1 tipo publico por archivo); interfaces `IReloj`, `IConsola`, `IBufferRecepcion`, `IFuncionDispersion`, `IGrafoLectura` |
-| Interfaz de usuario | menu por modulos (`src/Logistica.Consola/Menus/`), lector de entrada robusto, demostracion guiada (`src/Logistica.Consola/Demo/GuionDemostracion.cs`) |
-| Control de versiones e integracion continua | historial de commits convencionales; `.github/workflows/ci.yml`; `.gitattributes` |
-| Documentacion | este README, `AGENTS.md`, comentarios XML en espanol |
+Rubrica de Estructura de Datos (100 pts).
+
+| Criterio | Pts | Donde se cumple |
+|---|---:|---|
+| 1. Estructuras lineales y no lineales desde cero; memoria dinamica sin fugas ni desbordamientos | 30 | Colas de prioridad: `src/Logistica.Estructuras/NoLineales/ColaPrioridad.cs` (`tests/Logistica.Tests/Estructuras/ColaPrioridadTests.cs`). Pilas: `src/Logistica.Estructuras/Lineales/Pila.cs` (`tests/Logistica.Tests/Estructuras/PilaTests.cs`). Arboles y hash: `src/Logistica.Estructuras/NoLineales/Arboles/ArbolAvl.cs`, `src/Logistica.Estructuras/NoLineales/Hash/TablaHash.cs` (`tests/Logistica.Tests/Estructuras/ArbolAvlTests.cs`, `tests/Logistica.Tests/Estructuras/TablaHashTests.cs`, `tests/Logistica.Tests/Estructuras/DiccionarioContratoTests.cs`). Grafo ponderado: `src/Logistica.Estructuras/NoLineales/Grafos/GrafoPonderado.cs` (`tests/Logistica.Tests/Estructuras/Grafos/GrafoPonderadoTests.cs`). Sin colecciones nativas: `BannedSymbols.txt` (error RS0030) y el `grep` del CI. Sin fugas: `tests/Logistica.Tests/Estructuras/LiberacionMemoriaTests.cs` (WeakReference por estructura) y `tests/Logistica.Tests/Servicios/EstabilidadMemoriaTests.cs` (2,000 ciclos: residual de unos pocos bytes por ciclo; pedidos cancelados y entregados no retenidos). Sin desbordamientos: `DesbordamientoException` en `ColaCircular` y `Pila` con capacidad (`Encolar_ColaLlena_LanzaDesbordamientoYNoModifica`, `Apilar_SuperandoCapacidadMaxima_LanzaDesbordamientoYNoModifica`) y QuickSort con pila O(log n) garantizada (`Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica`) |
+| 2. Ruteo, busqueda y ordenamiento: Dijkstra preciso; busqueda O(log n) u O(1); ordenamiento O(n log n) funcional y eficiente | 25 | Dijkstra: `src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs`, verificado contra el grafo del Cormen (`Calcular_GrafoDeCormen_DistanciasConocidas`, `Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX`) y en la red de ejemplo (`tests/Logistica.Tests/Servicios/RuteoTests.cs`). Busqueda O(1): `TablaHash`; O(log n): `ArbolAvl` y `src/Logistica.Estructuras/Busqueda/BusquedaBinaria.cs` (`Binaria_NumeroDeComparaciones_EsLogaritmico` en `tests/Logistica.Tests/Estructuras/BusquedaTests.cs`). Ordenamiento O(n log n): `src/Logistica.Estructuras/Ordenamiento/QuickSort.cs`, `src/Logistica.Estructuras/Ordenamiento/MergeSort.cs`, `src/Logistica.Estructuras/Ordenamiento/HeapSort.cs` (`tests/Logistica.Tests/Estructuras/Ordenamiento/OrdenamientoContratoTests.cs`, `tests/Logistica.Tests/Estructuras/Ordenamiento/EficienciaOrdenamientoTests.cs`); QuickSort a la par de `Array.Sort` (27.7 contra 28.1 ms con 100,000 paquetes) |
+| 3. Eficiencia y banco de pruebas empirico: 10,000 a 100,000 registros; complejidad teorica con rigor; graficas comparativas de CPU | 20 | Banco: `src/Logistica.Benchmark/` con n = 10,000, 50,000 y 100,000 (Dijkstra hasta V = 50,000); tiempo de CPU del proceso, comparaciones contadas y ajuste c·f(n) por minimos cuadrados con R^2 en `benchmark/resultados/resumen.md`. Complejidad temporal y espacial en el comentario XML de cada estructura y operacion, y en la tabla "Estructuras de datos implementadas". Graficas en `benchmark/graficas/` (`scripts/graficar.py`), incluidas las de este README. Pruebas del banco: `tests/Logistica.Tests/Benchmark/BenchmarkTests.cs` |
+| 4. Calidad del codigo y arquitectura POO: Clean Code, modular, encapsulado, documentado, TDAs; excepciones robustas | 15 | 6 proyectos en capas (diagrama de "Arquitectura"); TDAs como contratos en `src/Logistica.Estructuras/Contratos/`; estado privado y copias defensivas. `scripts/metricas_codigo.py`: 0 metodos de mas de 40 lineas, 0 clases de mas de 400, 1 tipo publico por archivo. SOLID: `IBufferRecepcion`, `IFuncionDispersion`, `IGrafoLectura`, `IReloj`, `IConsola`. Excepciones propias en `src/Logistica.Estructuras/Excepciones/` y `src/Logistica.Dominio/Excepciones/`, probadas en `tests/Logistica.Tests/Estructuras/ExcepcionesTests.cs` y en el menu de casos de borde (`src/Logistica.Consola/Menus/MenuCasosBorde.cs`). Build con 0 advertencias (`TreatWarningsAsErrors`) y CI en `.github/workflows/ci.yml` |
+| 5. Explicacion tecnica en video: memoria dinamica, referencias (punteros en C#) y estructuras | 10 | Ver guion de la demo: `--demo` (`src/Logistica.Consola/Demo/GuionDemostracion.cs`, 10 secciones con semilla fija) |
+
+Fases del proyecto integrador:
+
+| Fase | Modulo | Commit |
+|---|---|---|
+| 1. Viabilidad | solucion, contratos de estructuras, analizador anti-colecciones, `AGENTS.md` | `75d5ed1` |
+| 2. Arquitectura y TDAs | `src/Logistica.Estructuras/` (lineales, monticulo, hash, AVL/ABB, busquedas, grafo) | `f3e2aae`, `d38e44f`, `1cd33aa`, `5fbfccf` |
+| 3. Despacho priorizado y auditoria | `src/Logistica.Dominio/`, `src/Logistica.Servicios/Despacho/`, `src/Logistica.Servicios/Auditoria/` | `dce1797` |
+| 4. Catalogo e indexacion | `src/Logistica.Servicios/Catalogo/` (tabla hash + AVL) | `ff15476` |
+| 5. Red logistica y ruteo | `src/Logistica.Servicios/Ruteo/`, `src/Logistica.Servicios/AsignacionCarga/`, `src/Logistica.Servicios/Reparto/` | `5fbfccf` (Dijkstra), `ff15476`; reparto en el checkpoint 9b (sin commit todavia) |
+| 6. Ordenamiento masivo y benchmark | `src/Logistica.Estructuras/Ordenamiento/`, `src/Logistica.Servicios/Lotes/`, `src/Logistica.Benchmark/` | `eff94a7`, `02ab79d` |
+| 7. Pruebas, refactorizacion y cierre | `tests/Logistica.Tests/`, `src/Logistica.Consola/` (menus y demo), `scripts/`, CI | `bc842b0`, `10870a0` |
 
 ## Decisiones tecnicas destacadas
 

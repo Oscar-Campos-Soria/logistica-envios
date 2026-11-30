@@ -41,19 +41,27 @@ public sealed class RecorridoVehiculo
     /// <summary>Distancia total del recorrido en km.</summary>
     public double DistanciaTotalKm { get; }
 
+    /// <summary>Orden de visita en una linea: <c>BASE -&gt; P1 -&gt; ... -&gt; BASE</c> (sin el regreso si no hay camino).</summary>
+    /// <remarks>Tiempo O(k), espacio O(k) del texto.</remarks>
+    /// <returns>Las paradas.</returns>
+    public string FormatearParadas()
+    {
+        var texto = new StringBuilder(Base.Codigo);
+        foreach (NodoDistribucion parada in _paradas)
+        {
+            texto.Append(" -> ").Append(parada.Codigo);
+        }
+
+        return texto.Append(RegresaABase && _paradas.Length > 0 ? $" -> {Base.Codigo}" : string.Empty).ToString();
+    }
+
     /// <summary>Recorrido en texto: orden de paradas, tramos e inalcanzables.</summary>
     /// <remarks>Tiempo O(T), espacio O(T) del texto, con T = tramos.</remarks>
     /// <returns>El recorrido.</returns>
     public string FormatearRecorrido()
     {
         var texto = new StringBuilder();
-        texto.Append("Paradas: ").Append(Base.Codigo);
-        foreach (NodoDistribucion parada in _paradas)
-        {
-            texto.Append(" -> ").Append(parada.Codigo);
-        }
-
-        texto.AppendLine(RegresaABase && _paradas.Length > 0 ? $" -> {Base.Codigo}" : string.Empty);
+        texto.Append("Paradas: ").AppendLine(FormatearParadas());
         texto.Append(FormatoRuta.HojaDeRuta($"Recorrido desde {Base.Codigo}", _tramos, DistanciaTotalKm));
         if (_inalcanzables.Length > 0)
         {

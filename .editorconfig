@@ -43,6 +43,9 @@ csharp_style_var_for_built_in_types = false:suggestion
 csharp_style_var_when_type_is_apparent = true:suggestion
 csharp_style_var_elsewhere = false:suggestion
 
+# --- Usings innecesarios (sugerencia; dotnet format --diagnostics IDE0005 los elimina) ---
+dotnet_diagnostic.IDE0005.severity = suggestion
+
 # --- Preferencias de lenguaje ---
 csharp_style_namespace_declarations = file_scoped:suggestion
 csharp_prefer_braces = true:suggestion

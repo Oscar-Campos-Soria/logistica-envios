@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Logistica.Dominio.Entidades;
+using Logistica.Dominio.Enumeraciones;
 using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.Lineales;
 using Logistica.Estructuras.NoLineales.Hash;
@@ -19,6 +20,7 @@ namespace Logistica.Servicios.AsignacionCarga;
 /// <para><b>Best-fit.</b> Llenar primero el vehiculo mas ajustado deja libres los huecos grandes para pedidos grandes
 /// que lleguen despues (first-fit tomaria el primero de la lista y fragmentaria la capacidad). A igual capacidad
 /// disponible gana el que aparece primero en la flota.</para>
+/// <para>Solo participan los vehiculos <see cref="EstadoVehiculo.EnBase"/>: uno en ruta no acepta carga hasta regresar.</para>
 /// <para><b>Regla 1, no adelantar:</b> si el pedido del FRENTE no cabe ahora en ningun vehiculo (pero si cabria en uno
 /// vacio), la corrida se DETIENE y el pedido se queda al frente de la cola. Seguir con los siguientes permitiria que
 /// un Estandar ligero ocupara el lugar de un Express pesado.</para>
@@ -153,14 +155,18 @@ public sealed class ServicioAsignacionCarga
         return true;
     }
 
-    /// <summary>Best-fit: vehiculo con menor capacidad disponible donde el peso todavia cabe; <c>null</c> si en ninguno.</summary>
+    /// <summary>
+    /// Best-fit: vehiculo EN BASE con menor capacidad disponible donde el peso todavia cabe; <c>null</c> si en ninguno.
+    /// Los vehiculos en ruta no aceptan carga y se ignoran.
+    /// </summary>
     /// <remarks>Tiempo O(f), espacio O(1).</remarks>
     private Vehiculo? MejorAjuste(double pesoKg)
     {
         Vehiculo? mejor = null;
         foreach (Vehiculo vehiculo in _flota)
         {
-            if (vehiculo.Cabe(pesoKg) && (mejor is null || vehiculo.CapacidadDisponibleKg < mejor.CapacidadDisponibleKg))
+            if (vehiculo.Estado == EstadoVehiculo.EnBase && vehiculo.Cabe(pesoKg)
+                && (mejor is null || vehiculo.CapacidadDisponibleKg < mejor.CapacidadDisponibleKg))
             {
                 mejor = vehiculo;
             }

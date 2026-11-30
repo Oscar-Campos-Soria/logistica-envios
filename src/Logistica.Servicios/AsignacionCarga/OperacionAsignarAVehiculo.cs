@@ -55,23 +55,10 @@ public sealed class OperacionAsignarAVehiculo : IOperacionRevertible
         $"Asignar pedido {_pedido.Folio} ({_pedido.Prioridad}, {_pedido.PesoTotalKg.ToString("0.##", CultureInfo.InvariantCulture)} kg) al vehiculo {_vehiculo.Placa}";
 
     /// <summary>Toma el pedido del frente de su origen, lo carga y lo marca AsignadoAVehiculo.</summary>
-    /// <exception cref="ReglaDeNegocioException">Si el pedido ya no es el siguiente de la cola o ya no cabe (nada cambia).</exception>
+    /// <exception cref="ReglaDeNegocioException">Si el pedido ya no es el siguiente, el vehiculo esta en ruta o el pedido ya no cabe (nada cambia).</exception>
     public void Ejecutar()
     {
-        Pedido? siguiente;
-        bool esElSiguiente = _origen == OrigenAsignacion.ColaDespacho
-            ? _despacho.IntentarVerSiguiente(out siguiente)
-            : _despacho.IntentarVerSiguienteDeCarga(out siguiente);
-        if (!esElSiguiente || !ReferenceEquals(siguiente, _pedido))
-        {
-            throw new ReglaDeNegocioException($"El pedido {_pedido.Folio} ya no es el siguiente de {(_origen == OrigenAsignacion.ColaDespacho ? "la cola de despacho" : "los pendientes de carga")}.");
-        }
-
-        if (!_vehiculo.Cabe(_pedido.PesoTotalKg))
-        {
-            throw new ReglaDeNegocioException($"El pedido {_pedido.Folio} ya no cabe en el vehiculo {_vehiculo.Placa}.");
-        }
-
+        ValidarAntesDeEjecutar();
         if (_origen == OrigenAsignacion.ColaDespacho)
         {
             _despacho.DespacharParaCarga(); // EnColaDespacho -> Despachado
@@ -120,6 +107,29 @@ public sealed class OperacionAsignarAVehiculo : IOperacionRevertible
             _pedido.CambiarEstado(EstadoPedido.AsignadoAVehiculo);
             _vehiculo.Cargar(_pedido);
             throw;
+        }
+    }
+
+    /// <summary>Precondiciones de <see cref="Ejecutar"/>; se revisan ANTES de tocar el despacho o el vehiculo.</summary>
+    private void ValidarAntesDeEjecutar()
+    {
+        Pedido? siguiente;
+        bool esElSiguiente = _origen == OrigenAsignacion.ColaDespacho
+            ? _despacho.IntentarVerSiguiente(out siguiente)
+            : _despacho.IntentarVerSiguienteDeCarga(out siguiente);
+        if (!esElSiguiente || !ReferenceEquals(siguiente, _pedido))
+        {
+            throw new ReglaDeNegocioException($"El pedido {_pedido.Folio} ya no es el siguiente de {(_origen == OrigenAsignacion.ColaDespacho ? "la cola de despacho" : "los pendientes de carga")}.");
+        }
+
+        if (_vehiculo.Estado != EstadoVehiculo.EnBase)
+        {
+            throw new ReglaDeNegocioException($"El vehiculo {_vehiculo.Placa} esta en ruta: no acepta carga hasta regresar a su base.");
+        }
+
+        if (!_vehiculo.Cabe(_pedido.PesoTotalKg))
+        {
+            throw new ReglaDeNegocioException($"El pedido {_pedido.Folio} ya no cabe en el vehiculo {_vehiculo.Placa}.");
         }
     }
 

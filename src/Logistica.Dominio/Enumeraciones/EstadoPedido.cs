@@ -12,13 +12,13 @@ public enum EstadoPedido
     /// <summary>Procesado desde el buffer; espera en la cola de prioridad del despacho.</summary>
     EnColaDespacho = 1,
 
-    /// <summary>Salio de la cola de despacho; espera asignacion a un vehiculo.</summary>
+    /// <summary>Salio de la cola de despacho (o regreso de una entrega fallida); espera asignacion a un vehiculo.</summary>
     Despachado = 2,
 
     /// <summary>Cargado en un vehiculo.</summary>
     AsignadoAVehiculo = 3,
 
-    /// <summary>El vehiculo salio a ruta con el pedido.</summary>
+    /// <summary>El vehiculo salio a ruta con el pedido; termina Entregado o, si la entrega falla, vuelve a Despachado.</summary>
     EnRuta = 4,
 
     /// <summary>Entregado al cliente (terminal).</summary>

@@ -128,6 +128,27 @@ public sealed class ServicioAuditoria
         return registro.Operacion;
     }
 
+    /// <summary>
+    /// Confirma todas las operaciones del historial: vacia las pilas de deshacer y rehacer (ya no se pueden revertir) y
+    /// suelta las referencias que guardaban (pedidos, vehiculos). La bitacora NO se borra: se le agrega un registro.
+    /// Sirve como "cierre de turno" y para acotar la memoria del historial en sesiones largas.
+    /// </summary>
+    /// <remarks>Tiempo O(1) (las pilas sueltan su primer nodo), espacio O(1).</remarks>
+    /// <returns>Cuantas operaciones se confirmaron (0 si el historial ya estaba vacio; entonces no se registra nada).</returns>
+    public int VaciarHistorial()
+    {
+        int confirmadas = _deshacer.Contar + _rehacer.Contar;
+        if (confirmadas == 0)
+        {
+            return 0;
+        }
+
+        _deshacer.Limpiar();
+        _rehacer.Limpiar();
+        Registrar(_reloj.Ahora, TipoRegistroAuditoria.VaciarHistorial, $"Historial vaciado: {confirmadas} operacion(es) confirmada(s)");
+        return confirmadas;
+    }
+
     /// <summary>Descripciones de las operaciones que se pueden deshacer, de la CIMA (la mas reciente) al fondo.</summary>
     /// <remarks>Tiempo O(h), espacio O(h).</remarks>
     /// <returns>Arreglo nuevo.</returns>
