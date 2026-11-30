@@ -19,6 +19,8 @@ T:System.Collections.Generic.SortedList`2;Prohibido: usa estructuras propias
 T:System.Collections.Generic.LinkedList`1;Prohibido: usa ListaEnlazada propia
 T:System.Collections.Generic.LinkedListNode`1;Prohibido: usa ListaEnlazada propia
 T:System.Collections.Generic.CollectionExtensions;Prohibido: extensiones de colecciones nativas
+T:System.Collections.Generic.KeyValuePair`2;Prohibido: usa ParClaveValor propio
+T:System.Collections.Generic.KeyValuePair;Prohibido: usa ParClaveValor propio
 
 // --- System.Collections (no genericas) ---
 T:System.Collections.ArrayList;Prohibido: usa ArregloDinamico propio

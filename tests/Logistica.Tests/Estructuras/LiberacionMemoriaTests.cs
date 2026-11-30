@@ -1,5 +1,8 @@
 using System.Runtime.CompilerServices;
+using Logistica.Estructuras.Contratos;
 using Logistica.Estructuras.Lineales;
+using Logistica.Estructuras.NoLineales.Arboles;
+using Logistica.Estructuras.NoLineales.Hash;
 using Logistica.Estructuras.NoLineales;
 
 namespace Logistica.Tests.Estructuras;
@@ -175,5 +178,64 @@ public class LiberacionMemoriaTests
 
         AssertTodasMuertas(retirados);
         GC.KeepAlive(arreglo);
+    }
+
+    // ---------- Diccionarios (TablaHash, ArbolAvl, ArbolBinarioBusqueda) ----------
+
+    private const int ClavesDiccionario = 64;
+
+    /// <summary>Agrega 64 claves con valores objeto; devuelve las WeakReference de las claves PARES (las que se eliminaran).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference[] LlenarDiccionario(IDiccionario<int, object> diccionario)
+    {
+        var referencias = new WeakReference[ClavesDiccionario / 2];
+        for (int i = 0; i < ClavesDiccionario; i++)
+        {
+            var valor = new object();
+            diccionario.Agregar(i, valor);
+            if (i % 2 == 0)
+            {
+                referencias[i / 2] = new WeakReference(valor);
+            }
+        }
+
+        return referencias;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference ReferenciaA(IDiccionario<int, object> diccionario, int clave) => new(diccionario.Obtener(clave));
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void EliminarPares(IDiccionario<int, object> diccionario)
+    {
+        // Elimina claves con 0, 1 y 2 hijos en los arboles y en cabeza/medio/fin de cadena en la tabla.
+        for (int i = 0; i < ClavesDiccionario; i += 2)
+        {
+            Assert.True(diccionario.Eliminar(i));
+        }
+    }
+
+    public static TheoryData<string> Diccionarios => new() { "TablaHash", "ArbolAvl", "ArbolBinarioBusqueda" };
+
+    [Theory]
+    [MemberData(nameof(Diccionarios))]
+    public void Diccionario_Eliminar_NoRetieneReferencias(string tipo)
+    {
+        IDiccionario<int, object> diccionario = tipo switch
+        {
+            "TablaHash" => new TablaHash<int, object>(cubetasIniciales: 4), // cubetas chicas: cadenas largas y rehash
+            "ArbolAvl" => new ArbolAvl<int, object>(),
+            _ => new ArbolBinarioBusqueda<int, object>(),
+        };
+        WeakReference[] eliminados = LlenarDiccionario(diccionario);
+        WeakReference controlVivo = ReferenciaA(diccionario, 1); // clave impar: se queda
+
+        EliminarPares(diccionario);
+        RecolectarTodo();
+
+        AssertTodasMuertas(eliminados);
+        Assert.True(controlVivo.IsAlive);
+        Assert.Equal(ClavesDiccionario / 2, diccionario.Contar);
+        GC.KeepAlive(diccionario);
     }
 }
