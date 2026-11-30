@@ -1,5 +1,5 @@
 escenario,algoritmo,patron,n,repeticiones,mediana_ms,min_ms,max_ms,desv_ms,cpu_mediana_ms,comparaciones,teorico,razon_empirica_teorica,vertices,aristas,construccion_ms
-dijkstra,Dijkstra+Monticulo,aleatorio_conexo,1000,7,0.2794,0.2767,0.2923,0.006417,0.309,,49828.921423,5.607185,1000,4000,8.6928
-dijkstra,Dijkstra+Monticulo,aleatorio_conexo,5000,7,1.7668,1.7568,1.9186,0.058321,1.78,,307192.809489,5.751437,5000,20000,3.6078
-dijkstra,Dijkstra+Monticulo,aleatorio_conexo,10000,7,5.0675,4.6141,7.3542,0.916142,5.115,,664385.618977,7.627348,10000,40000,7.7735
-dijkstra,Dijkstra+Monticulo,aleatorio_conexo,50000,7,47.6175,47.1966,48.5671,0.438386,47.461,,3902410.118609,12.202075,50000,200000,119.6503
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,1000,7,0.2741,0.2663,0.2825,0.006365,0.291,,49828.921423,5.500821,1000,4000,9.2435
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,5000,7,1.8484,1.7206,2.3607,0.21401,1.854,,307192.809489,6.017068,5000,20000,3.6542
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,10000,7,4.7166,4.5819,7.6105,1.265301,4.716,,664385.618977,7.09919,10000,40000,8.9996
+dijkstra,Dijkstra+Monticulo,aleatorio_conexo,50000,7,48.0477,47.261,56.5039,3.957785,47.805,,3902410.118609,12.312314,50000,200000,128.3041

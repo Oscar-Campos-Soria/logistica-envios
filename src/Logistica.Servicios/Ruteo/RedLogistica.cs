@@ -189,21 +189,8 @@ public sealed class RedLogistica
             ExigirNodo(codigo, "de la matriz");
         }
 
+        string[,] celdas = CeldasMatriz(elegidos, out int ancho);
         int k = elegidos.Length;
-        var celdas = new string[k, k];
-        int ancho = 1;
-        for (int i = 0; i < k; i++)
-        {
-            ancho = Math.Max(ancho, elegidos[i].Length);
-            for (int j = 0; j < k; j++)
-            {
-                celdas[i, j] = i == j ? "0"
-                    : _grafo.ExisteArista(elegidos[i], elegidos[j]) ? _grafo.ObtenerPeso(elegidos[i], elegidos[j]).ToString("0.##", CultureInfo.InvariantCulture)
-                    : "-";
-                ancho = Math.Max(ancho, celdas[i, j].Length);
-            }
-        }
-
         var texto = new StringBuilder();
         texto.Append(string.Empty.PadRight(ancho));
         for (int j = 0; j < k; j++)
@@ -229,6 +216,27 @@ public sealed class RedLogistica
         }
 
         return texto.ToString();
+    }
+
+    /// <summary>Celda [i, j]: "0" en la diagonal, el peso de la arista directa o "-". <paramref name="ancho"/> = celda o codigo mas largo. O(k^2 · g).</summary>
+    private string[,] CeldasMatriz(string[] elegidos, out int ancho)
+    {
+        int k = elegidos.Length;
+        var celdas = new string[k, k];
+        ancho = 1;
+        for (int i = 0; i < k; i++)
+        {
+            ancho = Math.Max(ancho, elegidos[i].Length);
+            for (int j = 0; j < k; j++)
+            {
+                celdas[i, j] = i == j ? "0"
+                    : _grafo.ExisteArista(elegidos[i], elegidos[j]) ? _grafo.ObtenerPeso(elegidos[i], elegidos[j]).ToString("0.##", CultureInfo.InvariantCulture)
+                    : "-";
+                ancho = Math.Max(ancho, celdas[i, j].Length);
+            }
+        }
+
+        return celdas;
     }
 
     private void ExigirNodo(string codigo, string papel)

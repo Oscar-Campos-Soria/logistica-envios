@@ -33,15 +33,12 @@ public sealed record OpcionesArranque(bool Demo, bool SinPausa, int Semilla)
                 case "--sin-pausa":
                     sinPausa = true;
                     break;
-                case "--semilla":
-                    if (i + 1 >= args.Length || !int.TryParse(args[i + 1], NumberStyles.Integer, CultureInfo.InvariantCulture, out semilla))
-                    {
-                        error = "--semilla necesita un numero entero.";
-                        return false;
-                    }
-
+                case "--semilla" when IntentarLeerEntero(args, i + 1, out semilla):
                     i++;
                     break;
+                case "--semilla":
+                    error = "--semilla necesita un numero entero.";
+                    return false;
                 default:
                     error = $"Argumento desconocido: {args[i]}";
                     return false;
@@ -57,5 +54,11 @@ public sealed record OpcionesArranque(bool Demo, bool SinPausa, int Semilla)
         opciones = new OpcionesArranque(demo, sinPausa, semilla);
         error = string.Empty;
         return true;
+    }
+
+    private static bool IntentarLeerEntero(string[] args, int indice, out int valor)
+    {
+        valor = 0;
+        return indice < args.Length && int.TryParse(args[indice], NumberStyles.Integer, CultureInfo.InvariantCulture, out valor);
     }
 }

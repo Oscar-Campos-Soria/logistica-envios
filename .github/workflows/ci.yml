@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compilar-y-probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+    steps:
+      - name: Obtener el codigo
+        uses: actions/checkout@v7
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar dependencias
+        run: dotnet restore Logistica.slnx
+
+      - name: Compilar (Release, advertencias como error)
+        run: dotnet build Logistica.slnx -c Release --no-restore -warnaserror
+
+      - name: Pruebas con cobertura
+        run: dotnet test Logistica.slnx -c Release --no-build --collect:"XPlat Code Coverage" --results-directory TestResults
+
+      - name: Resumen de cobertura
+        run: python3 scripts/cobertura.py TestResults/*/coverage.cobertura.xml | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Sin colecciones nativas, LINQ, supresiones ni DateTime.Now
+        run: |
+          hallazgos=$(grep -rnE --include=*.cs --exclude-dir=bin --exclude-dir=obj \
+            "List<|Dictionary<|Queue<|Stack<|\.Sort\(|using System.Linq|#pragma warning disable|SuppressMessage|DateTime\.Now" src/ \
+            | grep -v "^src/Logistica.Benchmark/" | grep -v "RelojSistema.cs" || true)
+          if [ -n "$hallazgos" ]; then
+            echo "::error::Uso prohibido fuera de Benchmark y RelojSistema:"
+            echo "$hallazgos"
+            exit 1
+          fi
+          echo "LIMPIO"
+
+      - name: Rutas citadas en el README
+        run: python3 scripts/verificar_readme.py
+
+      - name: Banco de pruebas rapido
+        run: dotnet run -c Release --no-build --project src/Logistica.Benchmark -- --rapido --repeticiones 2 --salida "$RUNNER_TEMP/benchmark"
+
+      - name: Publicar resultados del banco
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-rapido
+          path: ${{ runner.temp }}/benchmark

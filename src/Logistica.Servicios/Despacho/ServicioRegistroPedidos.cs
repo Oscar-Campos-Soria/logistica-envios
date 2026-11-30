@@ -36,10 +36,10 @@ public sealed class ServicioRegistroPedidos
     public void Registrar(Pedido pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
-        Paquete[] paquetes = pedido.ObtenerPaquetes();
+        Paquete[] paquetes = pedido.Paquetes();
         foreach (Paquete paquete in paquetes)
         {
-            if (_catalogo.IntentarBuscar(paquete.NumeroGuia, out _))
+            if (_catalogo.IntentarObtenerPorGuia(paquete.NumeroGuia, out _))
             {
                 throw new ClaveDuplicadaException($"La guia {paquete.NumeroGuia} ya esta registrada en el catalogo.");
             }

@@ -42,70 +42,54 @@ public static class Dijkstra
     {
         ArgumentNullException.ThrowIfNull(grafo);
         int indiceOrigen = grafo.IndiceDe(origen);
-        int v = grafo.CantidadVertices;
-
-        var distancias = new double[v];
-        var predecesores = new int[v];
-        var pesoDesdePredecesor = new double[v];
-        var visitados = new bool[v];
-        for (int i = 0; i < v; i++)
+        var estado = new EstadoDijkstra<T>(grafo.CantidadVertices, indiceOrigen, registrarTraza);
+        while (estado.Cola.IntentarDesencolar(out int u, out double distanciaU))
         {
-            distancias[i] = double.PositiveInfinity;
-            predecesores[i] = -1;
-        }
-
-        ArregloDinamico<PasoDijkstra<T>>? traza = registrarTraza ? new ArregloDinamico<PasoDijkstra<T>>() : null;
-        int descartadas = 0;
-        var cola = new ColaPrioridad<int, double>();
-        distancias[indiceOrigen] = 0;
-        cola.Encolar(indiceOrigen, 0);
-
-        while (cola.IntentarDesencolar(out int u, out double distanciaU))
-        {
-            // Eliminacion perezosa: la entrada es de una distancia que ya se mejoro.
-            if (visitados[u] || distanciaU > distancias[u])
+            if (estado.EsObsoleta(u, distanciaU))
             {
-                descartadas++;
+                estado.EntradasDescartadas++;
                 continue;
             }
 
-            visitados[u] = true;
-            ArregloDinamico<RelajacionDijkstra<T>>? relajaciones = traza is null ? null : new ArregloDinamico<RelajacionDijkstra<T>>();
-
-            for (NodoLista<AristaPonderada>? nodo = grafo.PrimeraAristaDe(u); nodo is not null; nodo = nodo.Siguiente)
-            {
-                AristaPonderada arista = nodo.Valor;
-                int vecino = arista.Destino;
-                if (visitados[vecino])
-                {
-                    continue; // su distancia ya es definitiva
-                }
-
-                double candidata = distanciaU + arista.Peso;
-                double anterior = distancias[vecino];
-                bool mejoro = candidata < anterior;
-                if (mejoro)
-                {
-                    distancias[vecino] = candidata;
-                    predecesores[vecino] = u;
-                    pesoDesdePredecesor[vecino] = arista.Peso;
-                    cola.Encolar(vecino, candidata);
-                }
-
-                relajaciones?.Agregar(new RelajacionDijkstra<T>(grafo.VerticeEn(vecino), anterior, candidata, mejoro));
-            }
-
-            traza?.Agregar(new PasoDijkstra<T>(traza.Contar + 1, grafo.VerticeEn(u), distanciaU, relajaciones!.ACopiaArreglo()));
+            estado.Visitados[u] = true; // su distancia queda definitiva
+            RelajarAristasSalientes(grafo, estado, u, distanciaU);
         }
 
-        return new ResultadoDijkstra<T>(
-            grafo,
-            indiceOrigen,
-            grafo.Vertices(),
-            distancias,
-            predecesores,
-            pesoDesdePredecesor,
-            traza?.ACopiaArreglo(),
-            descartadas);
+        return new ResultadoDijkstra<T>(grafo, estado);
+    }
+
+    /// <summary>
+    /// Relaja cada arista u -&gt; v hacia un vecino no visitado: si dist(u) + w &lt; dist(v), actualiza dist(v), su
+    /// predecesor y encola v con la nueva distancia (la entrada vieja queda y se descartara de forma perezosa).
+    /// </summary>
+    /// <remarks>Tiempo O(g(u) log E), con g(u) = grado de salida de u.</remarks>
+    private static void RelajarAristasSalientes<T>(GrafoPonderado<T> grafo, EstadoDijkstra<T> estado, int u, double distanciaU)
+        where T : notnull
+    {
+        ArregloDinamico<RelajacionDijkstra<T>>? relajaciones = estado.Traza is null ? null : new ArregloDinamico<RelajacionDijkstra<T>>();
+        for (NodoLista<AristaPonderada>? nodo = grafo.PrimeraAristaDe(u); nodo is not null; nodo = nodo.Siguiente)
+        {
+            AristaPonderada arista = nodo.Valor;
+            int vecino = arista.Destino;
+            if (estado.Visitados[vecino])
+            {
+                continue;
+            }
+
+            double candidata = distanciaU + arista.Peso;
+            double anterior = estado.Distancias[vecino];
+            bool mejoro = candidata < anterior;
+            if (mejoro)
+            {
+                estado.Distancias[vecino] = candidata;
+                estado.Predecesores[vecino] = u;
+                estado.PesoDesdePredecesor[vecino] = arista.Peso;
+                estado.Cola.Encolar(vecino, candidata);
+            }
+
+            relajaciones?.Agregar(new RelajacionDijkstra<T>(grafo.VerticeEn(vecino), anterior, candidata, mejoro));
+        }
+
+        estado.Traza?.Agregar(new PasoDijkstra<T>(estado.Traza.Contar + 1, grafo.VerticeEn(u), distanciaU, relajaciones!.ACopiaArreglo()));
     }
 }

@@ -83,8 +83,8 @@ public sealed class ServicioCatalogo
     /// <returns>El paquete.</returns>
     /// <exception cref="ClaveNoEncontradaException">Si la guia no esta registrada.</exception>
     /// <exception cref="ArgumentNullException">Si la guia es <c>null</c>.</exception>
-    public Paquete BuscarPorGuia(string guia) =>
-        IntentarBuscar(guia, out Paquete? paquete)
+    public Paquete ObtenerPorGuia(string guia) =>
+        IntentarObtenerPorGuia(guia, out Paquete? paquete)
             ? paquete
             : throw new ClaveNoEncontradaException($"La guia '{guia}' no esta registrada en el catalogo.");
 
@@ -94,11 +94,11 @@ public sealed class ServicioCatalogo
     /// <param name="paquete">Paquete encontrado; indefinido si devuelve <c>false</c>.</param>
     /// <returns><c>true</c> si la guia esta registrada.</returns>
     /// <exception cref="ArgumentNullException">Si la guia es <c>null</c>.</exception>
-    public bool IntentarBuscar(string guia, [MaybeNullWhen(false)] out Paquete paquete) => _porGuia.IntentarObtener(guia, out paquete);
+    public bool IntentarObtenerPorGuia(string guia, [MaybeNullWhen(false)] out Paquete paquete) => _porGuia.IntentarObtener(guia, out paquete);
 
     /// <summary>
     /// Busqueda SECUENCIAL por guia en el arreglo de registro. Existe solo para COMPARAR contra la tabla hash en el
-    /// benchmark; en el sistema se usa <see cref="BuscarPorGuia"/>.
+    /// benchmark; en el sistema se usa <see cref="ObtenerPorGuia"/>.
     /// </summary>
     /// <remarks>Tiempo O(n), espacio O(1).</remarks>
     /// <param name="guia">Numero de guia.</param>
@@ -170,7 +170,7 @@ public sealed class ServicioCatalogo
     /// <summary>Metricas de los indices para mostrar en la consola y en el reporte.</summary>
     /// <remarks>Tiempo O(n + m) (la cadena maxima recorre las m cubetas), espacio O(1).</remarks>
     /// <returns>Las metricas actuales.</returns>
-    public MetricasCatalogo ObtenerMetricas() => new(
+    public MetricasCatalogo Metricas() => new(
         _porGuia.Contar,
         _porGuia.CantidadCubetas,
         _porGuia.CubetasOcupadas,
@@ -199,14 +199,3 @@ public sealed class ServicioCatalogo
         return -1;
     }
 }
-
-/// <summary>Metricas de los indices del catalogo.</summary>
-/// <param name="Paquetes">Paquetes registrados (n).</param>
-/// <param name="Cubetas">Cubetas de la tabla hash (m).</param>
-/// <param name="CubetasOcupadas">Cubetas con al menos un paquete.</param>
-/// <param name="FactorCarga">n / m.</param>
-/// <param name="LongitudMaximaCadena">Cadena mas larga de la tabla hash (peor busqueda actual).</param>
-/// <param name="TotalRehashes">Veces que la tabla duplico sus cubetas.</param>
-/// <param name="AlturaAvl">Altura del arbol AVL (niveles).</param>
-public readonly record struct MetricasCatalogo(
-    int Paquetes, int Cubetas, int CubetasOcupadas, double FactorCarga, int LongitudMaximaCadena, int TotalRehashes, int AlturaAvl);

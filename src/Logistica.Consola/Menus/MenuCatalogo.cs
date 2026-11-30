@@ -27,7 +27,7 @@ public sealed class MenuCatalogo : MenuBase
         ("Buscar guia (tabla hash vs secuencial)", Buscar),
         ("Listar ordenado por guia (AVL, de 20 en 20)", Listar),
         ("Buscar rango de guias (AVL)", Rango),
-        ("Metricas de los indices (tabla hash y altura del AVL)", () => Presentador.Metricas(Consola, Contexto.Catalogo.ObtenerMetricas())),
+        ("Metricas de los indices (tabla hash y altura del AVL)", () => Presentador.Metricas(Consola, Contexto.Catalogo.Metricas())),
     };
 
     private void Buscar() => Presentador.CompararBusquedas(Consola, Contexto.Catalogo, Lector.LeerTexto("Numero de guia (p. ej. GUIA-000001)", 15));

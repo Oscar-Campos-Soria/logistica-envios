@@ -64,78 +64,110 @@ public sealed class EscenarioBusqueda
     {
         int semilla = _contexto.Opciones.Semilla + n;
         Paquete[] consecutivos = new GeneradorDatos(semilla, RelojSistema.Instancia).GenerarLote(n); // GUIA-000001.. en orden
-        Paquete[] aleatorios = Barajar(consecutivos, semilla);
-        string[] consultas = Consultas(consecutivos, n, semilla, ConsultasExistentes, ConsultasInexistentes);
-        string[] consultasCortas = Consultas(consecutivos, n, semilla, ConsultasExistentes / 10, ConsultasInexistentes / 10);
-        double log = Math.Log2(n);
+        var datos = new DatosTamano(
+            n,
+            consecutivos,
+            Barajar(consecutivos, semilla),
+            Consultas(consecutivos, semilla, ConsultasExistentes, ConsultasInexistentes),
+            Consultas(consecutivos, semilla, ConsultasExistentes / 10, ConsultasInexistentes / 10),
+            Math.Log2(n));
 
-        // Tabla hash con la dispersion de produccion (FNV-1a) y el contador como igualdad.
+        MedirTablaHash(datos);
+        foreach ((string orden, Paquete[] paquetes) in new[] { ("consecutivas", datos.Consecutivos), ("aleatorias", datos.Aleatorios) })
+        {
+            MedirArboles(datos, orden, paquetes);
+        }
+
+        MedirBusquedasEnArreglo(datos);
+    }
+
+    /// <summary>Tabla hash con la dispersion de produccion (FNV-1a) y el contador como igualdad.</summary>
+    private void MedirTablaHash(DatosTamano datos)
+    {
         var igualdad = new ComparadorContador<string>(StringComparer.Ordinal, StringComparer.Ordinal);
         TablaHash<string, Paquete>? tabla = null;
         double construccion = Construir(() =>
         {
             tabla = new TablaHash<string, Paquete>(funcionDispersion: new DispersionFnv1a(), comparadorIgualdad: igualdad);
-            foreach (Paquete p in consecutivos)
+            foreach (Paquete p in datos.Consecutivos)
             {
                 tabla.Agregar(p.NumeroGuia, p);
             }
         });
-        Medir("TablaHash", "n/a", n, consultas, igualdad, 1, construccion, null, tabla!.FactorCarga, tabla.LongitudMaximaCadena, g => tabla.Contiene(g));
+        Medir(
+            new CasoBusqueda("TablaHash", "n/a", datos.N, datos.Consultas, igualdad, 1),
+            new FormaEstructura(construccion, null, tabla!.FactorCarga, tabla.LongitudMaximaCadena),
+            g => tabla.Contiene(g));
+    }
 
-        foreach ((string orden, Paquete[] datos) in new[] { ("consecutivas", consecutivos), ("aleatorias", aleatorios) })
+    /// <summary>AVL y ABB construidos con las claves en el orden dado (el ABB con claves consecutivas degenera en lista).</summary>
+    private void MedirArboles(DatosTamano datos, string orden, Paquete[] paquetes)
+    {
+        int n = datos.N;
+        var cmpAvl = new ComparadorContador<string>(StringComparer.Ordinal);
+        ArbolAvl<string, Paquete>? avl = null;
+        double construccion = Construir(() =>
         {
-            var cmpAvl = new ComparadorContador<string>(StringComparer.Ordinal);
-            ArbolAvl<string, Paquete>? avl = null;
-            construccion = Construir(() =>
+            avl = new ArbolAvl<string, Paquete>(cmpAvl);
+            foreach (Paquete p in paquetes)
             {
-                avl = new ArbolAvl<string, Paquete>(cmpAvl);
-                foreach (Paquete p in datos)
-                {
-                    avl.Agregar(p.NumeroGuia, p);
-                }
-            });
-            Medir("ArbolAvl", orden, n, consultas, cmpAvl, log, construccion, avl!.Altura, null, null, g => avl.Contiene(g));
-
-            if (orden == "consecutivas" && n > _contexto.Opciones.LimiteCuadratico)
-            {
-                _tabla.Agregar("busqueda", "ArbolBinarioBusqueda", orden, n, 0, null, null, null, null, null, null, n / 2.0, null, null, null, null, n, null, null, "omitido: O(n^2) al construir");
-                _contexto.InformarOmitido("busq", $"ArbolBinarioBusqueda {orden} n={n}", "construir con claves ordenadas es O(n^2)");
-                continue;
+                avl.Agregar(p.NumeroGuia, p);
             }
+        });
+        Medir(new CasoBusqueda("ArbolAvl", orden, n, datos.Consultas, cmpAvl, datos.Log), new FormaEstructura(construccion, avl!.Altura, null, null), g => avl.Contiene(g));
 
-            var cmpAbb = new ComparadorContador<string>(StringComparer.Ordinal);
-            ArbolBinarioBusqueda<string, Paquete>? abb = null;
-            construccion = Construir(() =>
-            {
-                abb = new ArbolBinarioBusqueda<string, Paquete>(cmpAbb);
-                foreach (Paquete p in datos)
-                {
-                    abb.Agregar(p.NumeroGuia, p);
-                }
-            });
-            bool degenerado = orden == "consecutivas";
-            Medir("ArbolBinarioBusqueda", orden, n, degenerado ? consultasCortas : consultas, cmpAbb, degenerado ? n / 2.0 : log, construccion, abb!.Altura, null, null, g => abb.Contiene(g));
+        bool degenerado = orden == "consecutivas";
+        if (degenerado && n > _contexto.Opciones.LimiteCuadratico)
+        {
+            _tabla.Agregar("busqueda", "ArbolBinarioBusqueda", orden, n, 0, null, null, null, null, null, null, n / 2.0, null, null, null, null, n, null, null, "omitido: O(n^2) al construir");
+            _contexto.InformarOmitido("busq", $"ArbolBinarioBusqueda {orden} n={n}", "construir con claves ordenadas es O(n^2)");
+            return;
         }
 
-        // Busqueda binaria sobre el arreglo de guias ordenado (el orden se hace fuera de lo medido).
+        var cmpAbb = new ComparadorContador<string>(StringComparer.Ordinal);
+        ArbolBinarioBusqueda<string, Paquete>? abb = null;
+        construccion = Construir(() =>
+        {
+            abb = new ArbolBinarioBusqueda<string, Paquete>(cmpAbb);
+            foreach (Paquete p in paquetes)
+            {
+                abb.Agregar(p.NumeroGuia, p);
+            }
+        });
+        Medir(
+            new CasoBusqueda("ArbolBinarioBusqueda", orden, n, degenerado ? datos.ConsultasCortas : datos.Consultas, cmpAbb, degenerado ? n / 2.0 : datos.Log),
+            new FormaEstructura(construccion, abb!.Altura, null, null),
+            g => abb.Contiene(g));
+    }
+
+    /// <summary>Busqueda binaria sobre el arreglo de guias ordenado (el orden se hace fuera de lo medido) y secuencial.</summary>
+    private void MedirBusquedasEnArreglo(DatosTamano datos)
+    {
+        int n = datos.N;
         string[] guias = new string[n];
         for (int i = 0; i < n; i++)
         {
-            guias[i] = consecutivos[i].NumeroGuia;
+            guias[i] = datos.Consecutivos[i].NumeroGuia;
         }
 
         var cmpBinaria = new ComparadorContador<string>(StringComparer.Ordinal);
         string[] ordenadas = (string[])guias.Clone();
-        construccion = Construir(() => QuickSort.Ordenar(ordenadas, n, StringComparer.Ordinal));
-        Medir("BusquedaBinaria", "n/a", n, consultas, cmpBinaria, log, construccion, null, null, null, g => BusquedaBinaria.Buscar(ordenadas, n, g, cmpBinaria) >= 0);
+        double construccion = Construir(() => QuickSort.Ordenar(ordenadas, n, StringComparer.Ordinal));
+        Medir(
+            new CasoBusqueda("BusquedaBinaria", "n/a", n, datos.Consultas, cmpBinaria, datos.Log),
+            new FormaEstructura(construccion, null, null, null),
+            g => BusquedaBinaria.Buscar(ordenadas, n, g, cmpBinaria) >= 0);
 
         var cmpSecuencial = new ComparadorContador<string>(StringComparer.Ordinal, StringComparer.Ordinal);
-        Medir("BusquedaSecuencial", "n/a", n, consultasCortas, cmpSecuencial, n / 2.0, 0, null, null, null, g => BusquedaSecuencial.Buscar(guias, n, g, cmpSecuencial) >= 0);
+        Medir(
+            new CasoBusqueda("BusquedaSecuencial", "n/a", n, datos.ConsultasCortas, cmpSecuencial, n / 2.0),
+            new FormaEstructura(0, null, null, null),
+            g => BusquedaSecuencial.Buscar(guias, n, g, cmpSecuencial) >= 0);
     }
 
-    private void Medir(string estructura, string orden, int n, string[] consultas, ComparadorContador<string> contador, double teoricoPorBusqueda,
-        double construccionMs, int? altura, double? factorCarga, int? cadenaMaxima, Func<string, bool> buscar)
+    private void Medir(CasoBusqueda caso, FormaEstructura forma, Func<string, bool> buscar)
     {
+        string[] consultas = caso.Consultas;
         void Tanda()
         {
             int encontradas = 0;
@@ -156,17 +188,17 @@ public sealed class EscenarioBusqueda
             ejecutar: Tanda,
             calentar: () =>
             {
-                contador.IniciarConteo();
+                caso.Contador.IniciarConteo();
                 Tanda();
-                contador.Activo = false;
+                caso.Contador.Activo = false;
             });
-        double porBusqueda = (double)contador.Comparaciones / consultas.Length;
+        double porBusqueda = (double)caso.Contador.Comparaciones / consultas.Length;
         double nsPorBusqueda = m.MedianaMs * 1e6 / consultas.Length;
         _tabla.Agregar(
-            "busqueda", estructura, orden, n, m.Repeticiones, m.MedianaMs, m.MinimoMs, m.MaximoMs, m.DesviacionMs, m.CpuMedianaMs,
-            porBusqueda, teoricoPorBusqueda, porBusqueda / teoricoPorBusqueda,
-            consultas.Length, nsPorBusqueda, construccionMs, altura, factorCarga, cadenaMaxima, "medido");
-        _contexto.Informar("busq", $"{estructura} {orden} n={n} ({nsPorBusqueda:0} ns/busq.)", m);
+            "busqueda", caso.Estructura, caso.Orden, caso.N, m.Repeticiones, m.MedianaMs, m.MinimoMs, m.MaximoMs, m.DesviacionMs, m.CpuMedianaMs,
+            porBusqueda, caso.TeoricoPorBusqueda, porBusqueda / caso.TeoricoPorBusqueda,
+            consultas.Length, nsPorBusqueda, forma.ConstruccionMs, forma.Altura, forma.FactorCarga, forma.CadenaMaxima, "medido");
+        _contexto.Informar("busq", $"{caso.Estructura} {caso.Orden} n={caso.N} ({nsPorBusqueda:0} ns/busq.)", m);
     }
 
     private static double Construir(Action construir)
@@ -189,8 +221,9 @@ public sealed class EscenarioBusqueda
         return copia;
     }
 
-    private static string[] Consultas(Paquete[] paquetes, int n, int semilla, int existentes, int inexistentes)
+    private static string[] Consultas(Paquete[] paquetes, int semilla, int existentes, int inexistentes)
     {
+        int n = paquetes.Length;
         var azar = new Random(semilla ^ 0x5EED);
         var consultas = new string[existentes + inexistentes];
         for (int i = 0; i < existentes; i++)
@@ -217,4 +250,15 @@ public sealed class EscenarioBusqueda
 
         return origen;
     }
+
+    /// <summary>Datos compartidos por todas las estructuras de un mismo tamano n.</summary>
+    private readonly record struct DatosTamano(
+        int N, Paquete[] Consecutivos, Paquete[] Aleatorios, string[] Consultas, string[] ConsultasCortas, double Log);
+
+    /// <summary>Que se mide: estructura, orden de construccion, consultas, contador y comparaciones teoricas por busqueda.</summary>
+    private readonly record struct CasoBusqueda(
+        string Estructura, string Orden, int N, string[] Consultas, ComparadorContador<string> Contador, double TeoricoPorBusqueda);
+
+    /// <summary>Forma de la estructura construida (columnas opcionales del CSV segun la estructura).</summary>
+    private readonly record struct FormaEstructura(double ConstruccionMs, int? Altura, double? FactorCarga, int? CadenaMaxima);
 }

@@ -24,7 +24,7 @@ public static class Presentador
         consola.EscribirLinea($"Buffer de recepcion: {contexto.DescripcionBuffer}");
         consola.EscribirLinea($"Pendientes en buffer: {contexto.Despacho.PendientesEnBuffer}");
         consola.EscribirLinea($"Pendientes en cola:   {contexto.Despacho.PendientesEnCola}");
-        consola.EscribirLinea($"Despachados pendientes de carga: {contexto.Despacho.PendientesDeCarga}");
+        consola.EscribirLinea($"Despachados pendientes de carga: {contexto.Despacho.CantidadPendientesDeCarga}");
         consola.EscribirLinea($"Descartados (cancelados al llegar al frente): {contexto.Despacho.PedidosDescartados}");
         consola.EscribirLinea(contexto.Despacho.IntentarVerSiguiente(out Pedido? siguiente)
             ? $"Siguiente a despachar: {Pedido(siguiente)}"
@@ -41,14 +41,14 @@ public static class Presentador
     public static void CompararBusquedas(IConsola consola, ServicioCatalogo catalogo, string guia)
     {
         // Calentamiento sin medir: la primera llamada incluye la compilacion JIT y sesgaria la comparacion.
-        bool existe = catalogo.IntentarBuscar(guia, out _);
+        bool existe = catalogo.IntentarObtenerPorGuia(guia, out _);
         if (existe)
         {
             catalogo.BuscarSecuencial(guia);
         }
 
         long t0 = Stopwatch.GetTimestamp();
-        bool encontrada = catalogo.IntentarBuscar(guia, out Paquete? paquete);
+        bool encontrada = catalogo.IntentarObtenerPorGuia(guia, out Paquete? paquete);
         long t1 = Stopwatch.GetTimestamp();
         if (!encontrada)
         {
@@ -62,7 +62,7 @@ public static class Presentador
         consola.EscribirColor($"Encontrada: {paquete}", ColorMensaje.Exito);
         consola.EscribirLinea($"  Tabla hash (O(1) promedio):   {Formato.Microsegundos(t0, t1)}");
         consola.EscribirLinea($"  Busqueda secuencial (O(n)):   {Formato.Microsegundos(t2, t3)}");
-        Metricas(consola, catalogo.ObtenerMetricas());
+        Metricas(consola, catalogo.Metricas());
     }
 
     /// <summary>Metricas de los indices del catalogo.</summary>

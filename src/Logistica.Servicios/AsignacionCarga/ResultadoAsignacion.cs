@@ -1,34 +1,5 @@
 namespace Logistica.Servicios.AsignacionCarga;
 
-/// <summary>Por que se detuvo <see cref="ServicioAsignacionCarga.AsignarPendientes"/>.</summary>
-public enum MotivoDetencion
-{
-    /// <summary>Se asignaron (o rechazaron) todos los pedidos de la cola.</summary>
-    ColaVacia = 0,
-
-    /// <summary>El pedido del frente no cabe AHORA en ningun vehiculo; se dejo en la cola para no adelantarlo.</summary>
-    NoCabeEnNingunVehiculo = 1,
-
-    /// <summary>No hay vehiculos en la flota.</summary>
-    SinVehiculos = 2,
-
-    /// <summary>El historial de la auditoria esta lleno: no se pueden registrar mas operaciones.</summary>
-    HistorialAuditoriaLleno = 3,
-}
-
-/// <summary>Un pedido asignado a un vehiculo.</summary>
-/// <param name="Folio">Folio del pedido.</param>
-/// <param name="Placa">Placa del vehiculo.</param>
-/// <param name="PesoKg">Peso del pedido.</param>
-/// <param name="Origen">Si venia de la cola de prioridad o de los despachados pendientes de carga.</param>
-public readonly record struct AsignacionPedido(long Folio, string Placa, double PesoKg, OrigenAsignacion Origen);
-
-/// <summary>Un pedido rechazado (cancelado) porque nunca cabra en la flota.</summary>
-/// <param name="Folio">Folio del pedido.</param>
-/// <param name="PesoKg">Peso del pedido.</param>
-/// <param name="Motivo">Explicacion.</param>
-public readonly record struct PedidoRechazado(long Folio, double PesoKg, string Motivo);
-
 /// <summary>Resultado de una corrida de asignacion. Inmutable: los arreglos se entregan como copia.</summary>
 public sealed class ResultadoAsignacion
 {

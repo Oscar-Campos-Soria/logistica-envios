@@ -88,7 +88,7 @@ public sealed class MenuCasosBorde : MenuBase
     private void GuiaInexistente() => Caso(
         "Buscar la guia GUIA-9999999999",
         "TablaHash (encadenamiento separado): la cadena de su cubeta no contiene la clave.",
-        () => Contexto.Catalogo.BuscarPorGuia("GUIA-9999999999"));
+        () => Contexto.Catalogo.ObtenerPorGuia("GUIA-9999999999"));
 
     private void PedidoDemasiadoPesado()
     {

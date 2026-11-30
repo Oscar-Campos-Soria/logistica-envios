@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using Logistica.Estructuras.Contratos;
 using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.Lineales;
+using Logistica.Estructuras.Ordenamiento;
 
 namespace Logistica.Estructuras.NoLineales.Arboles;
 
@@ -31,7 +32,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     where TClave : notnull
 {
     private readonly IComparer<TClave> _comparador;
-    private Nodo? _raiz;
+    private NodoAbb<TClave, TValor>? _raiz;
     private int _contar;
     private int _version;
 
@@ -45,7 +46,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     /// </param>
     public ArbolBinarioBusqueda(IComparer<TClave>? comparador = null)
     {
-        _comparador = comparador ?? ComparadorPorDefecto();
+        _comparador = comparador ?? OrdenamientoComun.ComparadorPorDefecto<TClave>();
     }
 
     /// <summary>Numero de pares almacenados.</summary>
@@ -58,40 +59,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
 
     /// <summary>Altura en niveles (0 vacio, 1 solo raiz). Se calcula recorriendo el arbol (los nodos no guardan altura).</summary>
     /// <remarks>Tiempo O(n), espacio O(h) de la pila propia (O(n) si el arbol degenero).</remarks>
-    public int Altura
-    {
-        get
-        {
-            if (_raiz is null)
-            {
-                return 0;
-            }
-
-            int maxima = 0;
-            var pendientes = new Pila<(Nodo Nodo, int Nivel)>();
-            pendientes.Apilar((_raiz, 1));
-            while (!pendientes.EstaVacia)
-            {
-                (Nodo nodo, int nivel) = pendientes.Desapilar();
-                if (nivel > maxima)
-                {
-                    maxima = nivel;
-                }
-
-                if (nodo.Izquierdo is not null)
-                {
-                    pendientes.Apilar((nodo.Izquierdo, nivel + 1));
-                }
-
-                if (nodo.Derecho is not null)
-                {
-                    pendientes.Apilar((nodo.Derecho, nivel + 1));
-                }
-            }
-
-            return maxima;
-        }
-    }
+    public int Altura => NodoAbb<TClave, TValor>.AlturaSubarbol(_raiz);
 
     /// <summary>Lectura: valor asociado. Escritura: inserta o reemplaza el valor.</summary>
     /// <remarks>Tiempo O(h): O(log n) promedio, O(n) peor caso; espacio O(1).</remarks>
@@ -129,7 +97,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     /// <exception cref="ArgumentNullException">Si la clave es <c>null</c>.</exception>
     public bool IntentarObtener(TClave clave, [MaybeNullWhen(false)] out TValor valor)
     {
-        Nodo? nodo = BuscarNodo(clave);
+        NodoAbb<TClave, TValor>? nodo = BuscarNodo(clave);
         if (nodo is null)
         {
             valor = default;
@@ -158,20 +126,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     public bool Eliminar(TClave clave)
     {
         ValidarClave(clave);
-        Nodo? padre = null;
-        Nodo? actual = _raiz;
-        while (actual is not null)
-        {
-            int comparacion = _comparador.Compare(clave, actual.Clave);
-            if (comparacion == 0)
-            {
-                break;
-            }
-
-            padre = actual;
-            actual = comparacion < 0 ? actual.Izquierdo : actual.Derecho;
-        }
-
+        (NodoAbb<TClave, TValor>? padre, NodoAbb<TClave, TValor>? actual) = BuscarConPadre(clave);
         if (actual is null)
         {
             return false;
@@ -179,23 +134,11 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
 
         if (actual.Izquierdo is not null && actual.Derecho is not null)
         {
-            // Dos hijos: buscar sucesor inorden (minimo del subarbol derecho) y su padre.
-            Nodo padreSucesor = actual;
-            Nodo sucesor = actual.Derecho;
-            while (sucesor.Izquierdo is not null)
-            {
-                padreSucesor = sucesor;
-                sucesor = sucesor.Izquierdo;
-            }
-
-            actual.Clave = sucesor.Clave;
-            actual.Valor = sucesor.Valor;
-            padre = padreSucesor;
-            actual = sucesor; // ahora hay que quitar al sucesor, que no tiene hijo izquierdo
+            (padre, actual) = CopiarSucesor(actual); // ahora hay que quitar al sucesor, que no tiene hijo izquierdo
         }
 
         // Hoja o un hijo: el hijo (o null) reemplaza al nodo en su padre.
-        Nodo? hijo = actual.Izquierdo ?? actual.Derecho;
+        NodoAbb<TClave, TValor>? hijo = actual.Izquierdo ?? actual.Derecho;
         if (padre is null)
         {
             _raiz = hijo;
@@ -209,10 +152,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
             padre.Derecho = hijo;
         }
 
-        actual.Izquierdo = null;
-        actual.Derecho = null;
-        actual.Clave = default!;
-        actual.Valor = default!;
+        actual.Desenlazar();
         _contar--;
         _version++;
         return true;
@@ -224,7 +164,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     /// <exception cref="EstructuraVaciaException">Si el arbol esta vacio.</exception>
     public TClave Minimo()
     {
-        Nodo nodo = _raiz ?? throw new EstructuraVaciaException("El arbol esta vacio: no hay minimo.");
+        NodoAbb<TClave, TValor> nodo = _raiz ?? throw new EstructuraVaciaException("El arbol esta vacio: no hay minimo.");
         while (nodo.Izquierdo is not null)
         {
             nodo = nodo.Izquierdo;
@@ -239,7 +179,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     /// <exception cref="EstructuraVaciaException">Si el arbol esta vacio.</exception>
     public TClave Maximo()
     {
-        Nodo nodo = _raiz ?? throw new EstructuraVaciaException("El arbol esta vacio: no hay maximo.");
+        NodoAbb<TClave, TValor> nodo = _raiz ?? throw new EstructuraVaciaException("El arbol esta vacio: no hay maximo.");
         while (nodo.Derecho is not null)
         {
             nodo = nodo.Derecho;
@@ -325,8 +265,8 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
     public IEnumerator<ParClaveValor<TClave, TValor>> GetEnumerator()
     {
         int versionInicial = _version;
-        var pila = new Pila<Nodo>();
-        Nodo? actual = _raiz;
+        var pila = new Pila<NodoAbb<TClave, TValor>>();
+        NodoAbb<TClave, TValor>? actual = _raiz;
         while (actual is not null || !pila.EstaVacia)
         {
             while (actual is not null)
@@ -335,7 +275,7 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
                 actual = actual.Izquierdo;
             }
 
-            Nodo nodo = pila.Desapilar();
+            NodoAbb<TClave, TValor> nodo = pila.Desapilar();
             yield return new ParClaveValor<TClave, TValor>(nodo.Clave, nodo.Valor);
             if (versionInicial != _version)
             {
@@ -353,13 +293,13 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
         ValidarClave(clave);
         if (_raiz is null)
         {
-            _raiz = new Nodo(clave, valor);
+            _raiz = new NodoAbb<TClave, TValor>(clave, valor);
             _contar++;
             _version++;
             return;
         }
 
-        Nodo actual = _raiz;
+        NodoAbb<TClave, TValor> actual = _raiz;
         while (true)
         {
             int comparacion = _comparador.Compare(clave, actual.Clave);
@@ -375,19 +315,10 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
                 return;
             }
 
-            Nodo? siguiente = comparacion < 0 ? actual.Izquierdo : actual.Derecho;
+            NodoAbb<TClave, TValor>? siguiente = comparacion < 0 ? actual.Izquierdo : actual.Derecho;
             if (siguiente is null)
             {
-                var nuevo = new Nodo(clave, valor);
-                if (comparacion < 0)
-                {
-                    actual.Izquierdo = nuevo;
-                }
-                else
-                {
-                    actual.Derecho = nuevo;
-                }
-
+                EnlazarHijo(actual, new NodoAbb<TClave, TValor>(clave, valor), aLaIzquierda: comparacion < 0);
                 _contar++;
                 _version++;
                 return;
@@ -397,10 +328,61 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
         }
     }
 
-    private Nodo? BuscarNodo(TClave clave)
+    private static void EnlazarHijo(NodoAbb<TClave, TValor> padre, NodoAbb<TClave, TValor> hijo, bool aLaIzquierda)
+    {
+        if (aLaIzquierda)
+        {
+            padre.Izquierdo = hijo;
+        }
+        else
+        {
+            padre.Derecho = hijo;
+        }
+    }
+
+    /// <summary>Nodo con la clave y su padre (null si es la raiz); el nodo es null si la clave no existe. O(h).</summary>
+    private (NodoAbb<TClave, TValor>? Padre, NodoAbb<TClave, TValor>? Nodo) BuscarConPadre(TClave clave)
+    {
+        NodoAbb<TClave, TValor>? padre = null;
+        NodoAbb<TClave, TValor>? actual = _raiz;
+        while (actual is not null)
+        {
+            int comparacion = _comparador.Compare(clave, actual.Clave);
+            if (comparacion == 0)
+            {
+                break;
+            }
+
+            padre = actual;
+            actual = comparacion < 0 ? actual.Izquierdo : actual.Derecho;
+        }
+
+        return (padre, actual);
+    }
+
+    /// <summary>
+    /// Para un nodo con dos hijos: copia en el la clave y el valor de su sucesor inorden (minimo del subarbol derecho)
+    /// y devuelve el sucesor junto con su padre, que es lo que hay que quitar. O(h).
+    /// </summary>
+    private static (NodoAbb<TClave, TValor> Padre, NodoAbb<TClave, TValor> Sucesor) CopiarSucesor(NodoAbb<TClave, TValor> nodo)
+    {
+        NodoAbb<TClave, TValor> padreSucesor = nodo;
+        NodoAbb<TClave, TValor> sucesor = nodo.Derecho!;
+        while (sucesor.Izquierdo is not null)
+        {
+            padreSucesor = sucesor;
+            sucesor = sucesor.Izquierdo;
+        }
+
+        nodo.Clave = sucesor.Clave;
+        nodo.Valor = sucesor.Valor;
+        return (padreSucesor, sucesor);
+    }
+
+    private NodoAbb<TClave, TValor>? BuscarNodo(TClave clave)
     {
         ValidarClave(clave);
-        Nodo? actual = _raiz;
+        NodoAbb<TClave, TValor>? actual = _raiz;
         while (actual is not null)
         {
             int comparacion = _comparador.Compare(clave, actual.Clave);
@@ -415,32 +397,11 @@ public sealed class ArbolBinarioBusqueda<TClave, TValor> : IDiccionario<TClave, 
         return null;
     }
 
-    private static IComparer<TClave> ComparadorPorDefecto() =>
-        typeof(TClave) == typeof(string) ? (IComparer<TClave>)(object)StringComparer.Ordinal : Comparer<TClave>.Default;
-
     private static void ValidarClave(TClave clave)
     {
         if (clave is null)
         {
             throw new ArgumentNullException(nameof(clave));
         }
-    }
-
-    /// <summary>Nodo del ABB simple: clave, valor y dos hijos (sin altura).</summary>
-    private sealed class Nodo
-    {
-        public Nodo(TClave clave, TValor valor)
-        {
-            Clave = clave;
-            Valor = valor;
-        }
-
-        public TClave Clave { get; set; }
-
-        public TValor Valor { get; set; }
-
-        public Nodo? Izquierdo { get; set; }
-
-        public Nodo? Derecho { get; set; }
     }
 }

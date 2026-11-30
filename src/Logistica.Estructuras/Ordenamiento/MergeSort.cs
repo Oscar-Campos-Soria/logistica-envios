@@ -41,61 +41,70 @@ public static class MergeSort
         }
 
         IComparer<T> orden = comparador ?? OrdenamientoComun.ComparadorPorDefecto<T>();
-        var auxiliar = new T[contar]; // unica reserva: O(n)
-        OrdenarRango(datos, auxiliar, 0, contar, orden);
+        new Mezclador<T>(datos, new T[contar], orden).OrdenarRango(0, contar); // el auxiliar se reserva una sola vez: O(n)
     }
 
-    /// <summary>Ordena el rango semiabierto [inicio, fin).</summary>
-    private static void OrdenarRango<T>(T[] datos, T[] auxiliar, int inicio, int fin, IComparer<T> comparador)
+    /// <summary>Datos, arreglo auxiliar y comparador de una llamada a <see cref="Ordenar{T}"/>.</summary>
+    private sealed class Mezclador<T>
     {
-        int n = fin - inicio;
-        if (n <= UmbralInsercion)
+        private readonly T[] _datos;
+        private readonly T[] _auxiliar;
+        private readonly IComparer<T> _comparador;
+
+        public Mezclador(T[] datos, T[] auxiliar, IComparer<T> comparador)
         {
-            InsercionSort.OrdenarSinValidar(datos, inicio, fin - 1, comparador);
-            return;
+            _datos = datos;
+            _auxiliar = auxiliar;
+            _comparador = comparador;
         }
 
-        int medio = inicio + (n / 2);
-        OrdenarRango(datos, auxiliar, inicio, medio, comparador);
-        OrdenarRango(datos, auxiliar, medio, fin, comparador);
-
-        if (comparador.Compare(datos[medio - 1], datos[medio]) <= 0)
+        /// <summary>Ordena el rango semiabierto [inicio, fin).</summary>
+        public void OrdenarRango(int inicio, int fin)
         {
-            return; // las mitades ya estan en orden: no hace falta mezclar
-        }
-
-        Mezclar(datos, auxiliar, inicio, medio, fin, comparador);
-    }
-
-    /// <summary>Mezcla las mitades ordenadas [inicio, medio) y [medio, fin). O(n) tiempo.</summary>
-    private static void Mezclar<T>(T[] datos, T[] auxiliar, int inicio, int medio, int fin, IComparer<T> comparador)
-    {
-        for (int k = inicio; k < fin; k++)
-        {
-            auxiliar[k] = datos[k];
-        }
-
-        int izquierda = inicio;
-        int derecha = medio;
-        int destino = inicio;
-        while (izquierda < medio && derecha < fin)
-        {
-            // Solo se toma de la derecha si es ESTRICTAMENTE menor: en empate gana la izquierda (estabilidad).
-            if (comparador.Compare(auxiliar[derecha], auxiliar[izquierda]) < 0)
+            int n = fin - inicio;
+            if (n <= UmbralInsercion)
             {
-                datos[destino++] = auxiliar[derecha++];
+                InsercionSort.OrdenarSinValidar(_datos, inicio, fin - 1, _comparador);
+                return;
             }
-            else
+
+            int medio = inicio + (n / 2);
+            OrdenarRango(inicio, medio);
+            OrdenarRango(medio, fin);
+
+            if (_comparador.Compare(_datos[medio - 1], _datos[medio]) <= 0)
             {
-                datos[destino++] = auxiliar[izquierda++];
+                return; // las mitades ya estan en orden: no hace falta mezclar
             }
+
+            Mezclar(inicio, medio, fin);
         }
 
-        while (izquierda < medio)
+        /// <summary>Mezcla las mitades ordenadas [inicio, medio) y [medio, fin). O(n) tiempo.</summary>
+        private void Mezclar(int inicio, int medio, int fin)
         {
-            datos[destino++] = auxiliar[izquierda++];
-        }
+            for (int k = inicio; k < fin; k++)
+            {
+                _auxiliar[k] = _datos[k];
+            }
 
-        // Si sobraron elementos de la derecha ya estan en su posicion final (destino == derecha).
+            int izquierda = inicio;
+            int derecha = medio;
+            int destino = inicio;
+            while (izquierda < medio && derecha < fin)
+            {
+                // Solo se toma de la derecha si es ESTRICTAMENTE menor: en empate gana la izquierda (estabilidad).
+                _datos[destino++] = _comparador.Compare(_auxiliar[derecha], _auxiliar[izquierda]) < 0
+                    ? _auxiliar[derecha++]
+                    : _auxiliar[izquierda++];
+            }
+
+            while (izquierda < medio)
+            {
+                _datos[destino++] = _auxiliar[izquierda++];
+            }
+
+            // Si sobraron elementos de la derecha ya estan en su posicion final (destino == derecha).
+        }
     }
 }

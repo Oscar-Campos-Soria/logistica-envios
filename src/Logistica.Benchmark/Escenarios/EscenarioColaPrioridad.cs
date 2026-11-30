@@ -41,21 +41,7 @@ public sealed class EscenarioColaPrioridad
                 prioridades[i] = azar.Next();
             }
 
-            var cmpMonticulo = new ComparadorContador<int>(Comparer<int>.Default);
-            Registrar("Monticulo", n, n * Math.Log2(n), cmpMonticulo, _contexto.Opciones.Repeticiones, () =>
-            {
-                var cola = new ColaPrioridad<int, int>(cmpMonticulo);
-                for (int i = 0; i < n; i++)
-                {
-                    cola.Encolar(i, prioridades[i]);
-                }
-
-                while (cola.IntentarDesencolar(out int e, out _))
-                {
-                    _suma += e;
-                }
-            });
-
+            MedirMonticulo(prioridades);
             if (n > _contexto.Opciones.LimiteCuadratico)
             {
                 _tabla.Agregar("cola_prioridad", "ListaOrdenada", "aleatorio", n, 0, null, null, null, null, null, null, (double)n * n / 2, null, 2 * n, "omitido: O(n^2)");
@@ -63,37 +49,65 @@ public sealed class EscenarioColaPrioridad
                 continue;
             }
 
-            var cmpLista = new ComparadorContador<int>(Comparer<int>.Default);
-            Registrar("ListaOrdenada", n, (double)n * n / 2, cmpLista, _contexto.RepeticionesCuadraticas, () =>
-            {
-                var cola = new ColaPrioridadListaOrdenada<int, int>(cmpLista);
-                for (int i = 0; i < n; i++)
-                {
-                    cola.Encolar(i, prioridades[i]);
-                }
-
-                while (cola.Contar > 0)
-                {
-                    _suma += cola.Desencolar();
-                }
-            });
+            MedirListaOrdenada(prioridades);
         }
 
         _tabla.Guardar(_contexto.Ruta(Archivo));
         GC.KeepAlive(_suma);
     }
 
-    private void Registrar(string algoritmo, int n, double teorico, ComparadorContador<int> contador, int repeticiones, Action ejecutar)
+    private void MedirMonticulo(int[] prioridades)
     {
-        Medicion m = Medidor.Medir(repeticiones, () => { }, ejecutar, () =>
+        int n = prioridades.Length;
+        var contador = new ComparadorContador<int>(Comparer<int>.Default);
+        Registrar(new CasoCola("Monticulo", n, n * Math.Log2(n), _contexto.Opciones.Repeticiones), contador, () =>
+        {
+            var cola = new ColaPrioridad<int, int>(contador);
+            for (int i = 0; i < n; i++)
+            {
+                cola.Encolar(i, prioridades[i]);
+            }
+
+            while (cola.IntentarDesencolar(out int e, out _))
+            {
+                _suma += e;
+            }
+        });
+    }
+
+    private void MedirListaOrdenada(int[] prioridades)
+    {
+        int n = prioridades.Length;
+        var contador = new ComparadorContador<int>(Comparer<int>.Default);
+        Registrar(new CasoCola("ListaOrdenada", n, (double)n * n / 2, _contexto.RepeticionesCuadraticas), contador, () =>
+        {
+            var cola = new ColaPrioridadListaOrdenada<int, int>(contador);
+            for (int i = 0; i < n; i++)
+            {
+                cola.Encolar(i, prioridades[i]);
+            }
+
+            while (cola.Contar > 0)
+            {
+                _suma += cola.Desencolar();
+            }
+        });
+    }
+
+    private void Registrar(CasoCola caso, ComparadorContador<int> contador, Action ejecutar)
+    {
+        Medicion m = Medidor.Medir(caso.Repeticiones, () => { }, ejecutar, () =>
         {
             contador.IniciarConteo();
             ejecutar();
             contador.Activo = false;
         });
         _tabla.Agregar(
-            "cola_prioridad", algoritmo, "aleatorio", n, m.Repeticiones, m.MedianaMs, m.MinimoMs, m.MaximoMs, m.DesviacionMs, m.CpuMedianaMs,
-            contador.Comparaciones, teorico, contador.Comparaciones / teorico, 2 * n, "medido");
-        _contexto.Informar("cola", $"{algoritmo} n={n}", m);
+            "cola_prioridad", caso.Algoritmo, "aleatorio", caso.N, m.Repeticiones, m.MedianaMs, m.MinimoMs, m.MaximoMs, m.DesviacionMs, m.CpuMedianaMs,
+            contador.Comparaciones, caso.Teorico, contador.Comparaciones / caso.Teorico, 2 * caso.N, "medido");
+        _contexto.Informar("cola", $"{caso.Algoritmo} n={caso.N}", m);
     }
+
+    /// <summary>Algoritmo medido, tamano, comparaciones teoricas y repeticiones.</summary>
+    private readonly record struct CasoCola(string Algoritmo, int N, double Teorico, int Repeticiones);
 }

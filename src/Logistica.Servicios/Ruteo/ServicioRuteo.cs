@@ -109,8 +109,47 @@ public sealed class ServicioRuteo
         ArgumentNullException.ThrowIfNull(destinos);
 
         var pendientes = new ArregloDinamico<string>();
-        var vistos = new TablaHash<string, bool>();
         var inalcanzables = new ArregloDinamico<string>();
+        ClasificarDestinos(codigoBase, destinos, pendientes, inalcanzables);
+
+        var paradas = new ArregloDinamico<NodoDistribucion>();
+        var tramos = new ArregloDinamico<TramoEntrega>();
+        double acumulado = 0;
+        string actual = codigoBase;
+        while (!pendientes.EstaVacia)
+        {
+            ResultadoDijkstra<string> desdeActual = Resultado(actual, conTraza: false);
+            int mejor = IndiceMasCercano(desdeActual, pendientes);
+            if (mejor < 0)
+            {
+                // Ninguno de los que quedan se alcanza desde aqui (calles de un solo sentido).
+                foreach (string restante in pendientes)
+                {
+                    inalcanzables.Agregar(restante);
+                }
+
+                break;
+            }
+
+            string siguiente = pendientes.EliminarEn(mejor);
+            AgregarTramos(desdeActual, siguiente, tramos, ref acumulado);
+            paradas.Agregar(_red.ObtenerNodo(siguiente));
+            actual = siguiente;
+        }
+
+        bool regresa = RegresarABase(actual, codigoBase, tramos, ref acumulado);
+        return new RecorridoVehiculo(nodoBase, paradas.ACopiaArreglo(), tramos.ACopiaArreglo(), inalcanzables.ACopiaArreglo(), regresa);
+    }
+
+    /// <summary>
+    /// Valida los destinos, descarta repetidos y la propia base, y los separa en alcanzables desde la base
+    /// (<paramref name="pendientes"/>, en el orden recibido) e <paramref name="inalcanzables"/>.
+    /// </summary>
+    /// <remarks>Tiempo O(k) mas un Dijkstra desde la base (o cache); espacio O(k).</remarks>
+    private void ClasificarDestinos(
+        string codigoBase, string[] destinos, ArregloDinamico<string> pendientes, ArregloDinamico<string> inalcanzables)
+    {
+        var vistos = new TablaHash<string, bool>();
         ResultadoDijkstra<string> desdeBase = Resultado(codigoBase, conTraza: false);
         foreach (string destino in destinos)
         {
@@ -130,55 +169,42 @@ public sealed class ServicioRuteo
                 inalcanzables.Agregar(destino);
             }
         }
+    }
 
-        var paradas = new ArregloDinamico<NodoDistribucion>();
-        var tramos = new ArregloDinamico<TramoEntrega>();
-        double acumulado = 0;
-        string actual = codigoBase;
-        while (!pendientes.EstaVacia)
+    /// <summary>Indice del pendiente mas cercano (el primero en empate); -1 si ninguno es alcanzable. O(k).</summary>
+    private static int IndiceMasCercano(ResultadoDijkstra<string> desdeActual, ArregloDinamico<string> pendientes)
+    {
+        int mejor = -1;
+        double mejorDistancia = double.PositiveInfinity;
+        for (int i = 0; i < pendientes.Contar; i++)
         {
-            ResultadoDijkstra<string> desdeActual = Resultado(actual, conTraza: false);
-            int mejor = -1;
-            double mejorDistancia = double.PositiveInfinity;
-            for (int i = 0; i < pendientes.Contar; i++)
+            double distancia = desdeActual.DistanciaA(pendientes[i]);
+            if (distancia < mejorDistancia)
             {
-                double distancia = desdeActual.DistanciaA(pendientes[i]);
-                if (distancia < mejorDistancia)
-                {
-                    mejorDistancia = distancia;
-                    mejor = i;
-                }
-            }
-
-            if (mejor < 0)
-            {
-                // Ninguno de los que quedan se alcanza desde aqui (calles de un solo sentido).
-                foreach (string restante in pendientes)
-                {
-                    inalcanzables.Agregar(restante);
-                }
-
-                break;
-            }
-
-            string siguiente = pendientes.EliminarEn(mejor);
-            AgregarTramos(desdeActual, siguiente, tramos, ref acumulado);
-            paradas.Agregar(_red.ObtenerNodo(siguiente));
-            actual = siguiente;
-        }
-
-        bool regresa = true;
-        if (actual != codigoBase)
-        {
-            ResultadoDijkstra<string> desdeUltima = Resultado(actual, conTraza: false);
-            regresa = desdeUltima.ExisteCamino(codigoBase);
-            if (regresa)
-            {
-                AgregarTramos(desdeUltima, codigoBase, tramos, ref acumulado);
+                mejorDistancia = distancia;
+                mejor = i;
             }
         }
 
-        return new RecorridoVehiculo(nodoBase, paradas.ACopiaArreglo(), tramos.ACopiaArreglo(), inalcanzables.ACopiaArreglo(), regresa);
+        return mejor;
+    }
+
+    /// <summary>Agrega los tramos de regreso a la base si existe camino. <c>true</c> si el recorrido cierra en la base.</summary>
+    private bool RegresarABase(string actual, string codigoBase, ArregloDinamico<TramoEntrega> tramos, ref double acumulado)
+    {
+        if (actual == codigoBase)
+        {
+            return true;
+        }
+
+        ResultadoDijkstra<string> desdeUltima = Resultado(actual, conTraza: false);
+        if (!desdeUltima.ExisteCamino(codigoBase))
+        {
+            return false;
+        }
+
+        AgregarTramos(desdeUltima, codigoBase, tramos, ref acumulado);
+        return true;
     }
 
     /// <summary>Recorrido de un vehiculo desde su base hasta los domicilios de los pedidos que tiene cargados.</summary>

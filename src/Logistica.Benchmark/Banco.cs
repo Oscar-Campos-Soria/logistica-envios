@@ -22,14 +22,7 @@ public static class Banco
             return 2;
         }
 
-        if (Entorno.EsDebug)
-        {
-            consola.WriteLine("****************************************************************************");
-            consola.WriteLine("*  AVISO: el banco se compilo en DEBUG. El JIT no optimiza y los tiempos    *");
-            consola.WriteLine("*  NO son validos para el reporte. Ejecute con:  dotnet run -c Release ...  *");
-            consola.WriteLine("****************************************************************************");
-        }
-
+        AvisarSiEsDebug(consola);
         string directorio = opciones.Salida ?? DirectorioResultadosDelRepositorio();
         Directory.CreateDirectory(directorio);
         DateTime fecha = RelojSistema.Instancia.Ahora;
@@ -37,6 +30,28 @@ public static class Banco
         consola.WriteLine($"Banco de pruebas | configuracion {Entorno.Configuracion} | {Entorno.ModeloCpu} | escenario {opciones.Escenario} | R={opciones.Repeticiones} | {(opciones.Rapido ? "rapido" : "completo")} | salida {directorio}");
 
         var contexto = new ContextoBanco(opciones, consola, directorio);
+        EjecutarEscenarios(opciones, contexto);
+        TimeSpan duracion = Stopwatch.GetElapsedTime(inicio);
+        File.WriteAllText(contexto.Ruta("entorno.txt"), Entorno.Describir(opciones.Semilla, fecha, duracion, string.Join(" ", args)));
+        consola.WriteLine($"Listo en {duracion.TotalSeconds:0.0} s. Resultados en {directorio}");
+        return 0;
+    }
+
+    private static void AvisarSiEsDebug(TextWriter consola)
+    {
+        if (!Entorno.EsDebug)
+        {
+            return;
+        }
+
+        consola.WriteLine("****************************************************************************");
+        consola.WriteLine("*  AVISO: el banco se compilo en DEBUG. El JIT no optimiza y los tiempos    *");
+        consola.WriteLine("*  NO son validos para el reporte. Ejecute con:  dotnet run -c Release ...  *");
+        consola.WriteLine("****************************************************************************");
+    }
+
+    private static void EjecutarEscenarios(OpcionesBenchmark opciones, ContextoBanco contexto)
+    {
         if (opciones.Incluye("ordenamiento"))
         {
             new EscenarioOrdenamiento(contexto).Ejecutar();
@@ -56,11 +71,6 @@ public static class Banco
         {
             new EscenarioDijkstra(contexto).Ejecutar();
         }
-
-        TimeSpan duracion = Stopwatch.GetElapsedTime(inicio);
-        File.WriteAllText(contexto.Ruta("entorno.txt"), Entorno.Describir(opciones.Semilla, fecha, duracion, string.Join(" ", args)));
-        consola.WriteLine($"Listo en {duracion.TotalSeconds:0.0} s. Resultados en {directorio}");
-        return 0;
     }
 
     /// <summary>benchmark/resultados del repositorio (busca Logistica.slnx hacia arriba); si no lo encuentra, el directorio actual.</summary>

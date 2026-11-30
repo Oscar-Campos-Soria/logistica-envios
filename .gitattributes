@@ -1,0 +1,11 @@
+# Normalizacion de fin de linea: git detecta texto/binario y guarda texto con LF en el repositorio.
+* text=auto
+
+# Fuentes, documentacion, scripts y CI: siempre LF tambien en la copia de trabajo (Windows incluido).
+*.cs   text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+
+# Graficas: binario (sin conversion ni diff de texto).
+*.png  binary

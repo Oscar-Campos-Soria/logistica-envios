@@ -163,14 +163,14 @@ public class PedidoTests
     }
 
     [Fact]
-    public void ObtenerPaquetes_DevuelveCopiaQueNoAfectaAlPedido()
+    public void Paquetes_DevuelveCopiaQueNoAfectaAlPedido()
     {
         Pedido pedido = Fabrica.Pedido(1);
 
-        Paquete[] copia = pedido.ObtenerPaquetes();
+        Paquete[] copia = pedido.Paquetes();
         copia[0] = Fabrica.Paquete(99);
 
-        Assert.Equal("GUIA-000001", pedido.ObtenerPaquetes()[0].NumeroGuia);
+        Assert.Equal("GUIA-000001", pedido.Paquetes()[0].NumeroGuia);
     }
 
     [Fact]

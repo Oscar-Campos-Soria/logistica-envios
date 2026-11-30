@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Logistica.Dominio.Entidades;
 using Logistica.Estructuras.Excepciones;
@@ -29,6 +30,8 @@ namespace Logistica.Servicios.AsignacionCarga;
 /// </remarks>
 public sealed class ServicioAsignacionCarga
 {
+    private const string HistorialLleno = "El historial de la auditoria esta lleno.";
+
     private readonly ServicioDespacho _despacho;
     private readonly ServicioAuditoria _auditoria;
     private readonly Vehiculo[] _flota;
@@ -78,19 +81,8 @@ public sealed class ServicioAsignacionCarga
     {
         var asignaciones = new ArregloDinamico<AsignacionPedido>();
         var rechazados = new ArregloDinamico<PedidoRechazado>();
-        while (true)
+        while (IntentarVerSiguiente(out Pedido? pedido, out OrigenAsignacion origen))
         {
-            // Primero los ya despachados (salieron antes del monticulo: eran los mas urgentes); luego la cola.
-            OrigenAsignacion origen = OrigenAsignacion.PendientesDeCarga;
-            if (!_despacho.IntentarVerSiguienteDeCarga(out Pedido? pedido))
-            {
-                origen = OrigenAsignacion.ColaDespacho;
-                if (!_despacho.IntentarVerSiguiente(out pedido))
-                {
-                    return Resultado(MotivoDetencion.ColaVacia, null, "Se procesaron todos los pedidos de la cola.");
-                }
-            }
-
             if (_flota.Length == 0)
             {
                 return Resultado(MotivoDetencion.SinVehiculos, pedido.Folio, "No hay vehiculos en la flota.");
@@ -98,35 +90,67 @@ public sealed class ServicioAsignacionCarga
 
             if (pedido.PesoTotalKg > _capacidadMaximaKg + Vehiculo.ToleranciaKg)
             {
-                string motivo = $"Pesa {Kg(pedido.PesoTotalKg)} kg y el vehiculo mas grande carga {Kg(_capacidadMaximaKg)} kg: nunca cabra.";
-                if (!IntentarEjecutar(new OperacionCancelarPedido(_despacho, pedido.Folio)))
+                if (!IntentarRechazarPorPeso(pedido, rechazados))
                 {
-                    return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, "El historial de la auditoria esta lleno.");
+                    return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, HistorialLleno);
                 }
 
-                rechazados.Agregar(new PedidoRechazado(pedido.Folio, pedido.PesoTotalKg, motivo));
                 continue;
             }
 
             Vehiculo? vehiculo = MejorAjuste(pedido.PesoTotalKg);
             if (vehiculo is null)
             {
-                return Resultado(
-                    MotivoDetencion.NoCabeEnNingunVehiculo,
-                    pedido.Folio,
-                    $"El pedido {pedido.Folio} ({pedido.Prioridad}, {Kg(pedido.PesoTotalKg)} kg) no cabe ahora en ningun vehiculo; se queda al frente para no ser adelantado.");
+                return Resultado(MotivoDetencion.NoCabeEnNingunVehiculo, pedido.Folio, DescribirSinLugar(pedido));
             }
 
             if (!IntentarEjecutar(new OperacionAsignarAVehiculo(_despacho, vehiculo, pedido, origen)))
             {
-                return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, "El historial de la auditoria esta lleno.");
+                return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, HistorialLleno);
             }
 
             asignaciones.Agregar(new AsignacionPedido(pedido.Folio, vehiculo.Placa, pedido.PesoTotalKg, origen));
         }
 
+        return Resultado(MotivoDetencion.ColaVacia, null, "Se procesaron todos los pedidos de la cola.");
+
         ResultadoAsignacion Resultado(MotivoDetencion motivo, long? folio, string descripcion) =>
             new(asignaciones.ACopiaArreglo(), rechazados.ACopiaArreglo(), motivo, folio, descripcion);
+    }
+
+    private static string DescribirSinLugar(Pedido pedido) =>
+        $"El pedido {pedido.Folio} ({pedido.Prioridad}, {Kg(pedido.PesoTotalKg)} kg) no cabe ahora en ningun vehiculo; se queda al frente para no ser adelantado.";
+
+    /// <summary>
+    /// Siguiente pedido a asignar SIN sacarlo: primero los ya despachados pendientes de carga (salieron antes del
+    /// monticulo: eran los mas urgentes) y luego el frente de la cola de despacho. O(1) amortizado.
+    /// </summary>
+    private bool IntentarVerSiguiente([NotNullWhen(true)] out Pedido? pedido, out OrigenAsignacion origen)
+    {
+        origen = OrigenAsignacion.PendientesDeCarga;
+        if (_despacho.IntentarVerSiguienteDeCarga(out pedido))
+        {
+            return true;
+        }
+
+        origen = OrigenAsignacion.ColaDespacho;
+        return _despacho.IntentarVerSiguiente(out pedido);
+    }
+
+    /// <summary>
+    /// Cancela (con auditoria) un pedido que pesa mas que el vehiculo mas grande y lo anota en <paramref name="rechazados"/>.
+    /// <c>false</c> si el historial de la auditoria esta lleno (no se cancelo).
+    /// </summary>
+    private bool IntentarRechazarPorPeso(Pedido pedido, ArregloDinamico<PedidoRechazado> rechazados)
+    {
+        string motivo = $"Pesa {Kg(pedido.PesoTotalKg)} kg y el vehiculo mas grande carga {Kg(_capacidadMaximaKg)} kg: nunca cabra.";
+        if (!IntentarEjecutar(new OperacionCancelarPedido(_despacho, pedido.Folio)))
+        {
+            return false;
+        }
+
+        rechazados.Agregar(new PedidoRechazado(pedido.Folio, pedido.PesoTotalKg, motivo));
+        return true;
     }
 
     /// <summary>Best-fit: vehiculo con menor capacidad disponible donde el peso todavia cabe; <c>null</c> si en ninguno.</summary>

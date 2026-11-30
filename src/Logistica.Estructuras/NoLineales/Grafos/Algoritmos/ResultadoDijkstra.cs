@@ -22,24 +22,16 @@ public sealed class ResultadoDijkstra<T>
     private readonly double[] _pesoDesdePredecesor;
     private readonly PasoDijkstra<T>[]? _traza;
 
-    internal ResultadoDijkstra(
-        GrafoPonderado<T> grafo,
-        int indiceOrigen,
-        T[] vertices,
-        double[] distancias,
-        int[] predecesores,
-        double[] pesoDesdePredecesor,
-        PasoDijkstra<T>[]? traza,
-        int entradasDescartadas)
+    internal ResultadoDijkstra(GrafoPonderado<T> grafo, EstadoDijkstra<T> estado)
     {
         _grafo = grafo;
-        _indiceOrigen = indiceOrigen;
-        _vertices = vertices;
-        _distancias = distancias;
-        _predecesores = predecesores;
-        _pesoDesdePredecesor = pesoDesdePredecesor;
-        _traza = traza;
-        EntradasDescartadas = entradasDescartadas;
+        _indiceOrigen = estado.IndiceOrigen;
+        _vertices = grafo.Vertices();
+        _distancias = estado.Distancias;
+        _predecesores = estado.Predecesores;
+        _pesoDesdePredecesor = estado.PesoDesdePredecesor;
+        _traza = estado.Traza?.ACopiaArreglo();
+        EntradasDescartadas = estado.EntradasDescartadas;
     }
 
     /// <summary>Vertice de origen del calculo.</summary>
@@ -140,57 +132,9 @@ public sealed class ResultadoDijkstra<T>
     /// </summary>
     /// <remarks>Tiempo O(V + E), espacio O(V + E) del texto.</remarks>
     /// <returns>La tabla, o una linea indicando que la traza no se registro.</returns>
-    public string FormatearTablaTraza()
-    {
-        if (_traza is null)
-        {
-            return "(traza no registrada: use Dijkstra.Calcular(..., registrarTraza: true))";
-        }
-
-        const string Paso = "Paso";
-        const string Extraido = "Extraido";
-        const string Dist = "Dist";
-        const string Relajaciones = "Relajaciones";
-
-        var celdasExtraido = new string[_traza.Length];
-        var celdasDist = new string[_traza.Length];
-        var celdasRelajaciones = new string[_traza.Length];
-        int anchoPaso = Paso.Length;
-        int anchoExtraido = Extraido.Length;
-        int anchoDist = Dist.Length;
-        for (int i = 0; i < _traza.Length; i++)
-        {
-            PasoDijkstra<T> paso = _traza[i];
-            celdasExtraido[i] = paso.VerticeExtraido.ToString() ?? string.Empty;
-            celdasDist[i] = Numero(paso.DistanciaExtraida);
-            celdasRelajaciones[i] = DescribirRelajaciones(paso.Relajaciones);
-            anchoPaso = Maximo(anchoPaso, paso.NumeroPaso.ToString(CultureInfo.InvariantCulture).Length);
-            anchoExtraido = Maximo(anchoExtraido, celdasExtraido[i].Length);
-            anchoDist = Maximo(anchoDist, celdasDist[i].Length);
-        }
-
-        var texto = new StringBuilder();
-        texto.Append("Dijkstra desde '").Append(Origen).AppendLine("'");
-        texto.Append(Paso.PadLeft(anchoPaso)).Append(" | ")
-            .Append(Extraido.PadRight(anchoExtraido)).Append(" | ")
-            .Append(Dist.PadLeft(anchoDist)).Append(" | ")
-            .AppendLine(Relajaciones);
-        texto.Append('-', anchoPaso).Append("-+-")
-            .Append('-', anchoExtraido).Append("-+-")
-            .Append('-', anchoDist).Append("-+-")
-            .Append('-', Relajaciones.Length).AppendLine();
-        for (int i = 0; i < _traza.Length; i++)
-        {
-            texto.Append(_traza[i].NumeroPaso.ToString(CultureInfo.InvariantCulture).PadLeft(anchoPaso)).Append(" | ")
-                .Append(celdasExtraido[i].PadRight(anchoExtraido)).Append(" | ")
-                .Append(celdasDist[i].PadLeft(anchoDist)).Append(" | ")
-                .AppendLine(celdasRelajaciones[i]);
-        }
-
-        texto.Append("Entradas obsoletas descartadas (eliminacion perezosa): ")
-            .Append(EntradasDescartadas.ToString(CultureInfo.InvariantCulture));
-        return texto.ToString();
-    }
+    public string FormatearTablaTraza() => _traza is null
+        ? "(traza no registrada: use Dijkstra.Calcular(..., registrarTraza: true))"
+        : FormatoTrazaDijkstra.Formatear(Origen, _traza, EntradasDescartadas);
 
     /// <summary>
     /// Agrega a <paramref name="acumulado"/> el camino desde el origen hasta <paramref name="vertice"/>.
@@ -236,34 +180,4 @@ public sealed class ResultadoDijkstra<T>
 
         return indice;
     }
-
-    private string DescribirRelajaciones(RelajacionDijkstra<T>[] relajaciones)
-    {
-        if (relajaciones.Length == 0)
-        {
-            return "(sin vecinos por visitar)";
-        }
-
-        var texto = new StringBuilder();
-        for (int i = 0; i < relajaciones.Length; i++)
-        {
-            RelajacionDijkstra<T> r = relajaciones[i];
-            if (i > 0)
-            {
-                texto.Append("; ");
-            }
-
-            texto.Append(r.Vecino).Append(": ")
-                .Append(Numero(r.DistanciaAnterior)).Append(" -> ")
-                .Append(Numero(r.DistanciaNueva))
-                .Append(r.Mejoro ? " (mejora)" : " (no)");
-        }
-
-        return texto.ToString();
-    }
-
-    private static string Numero(double valor) =>
-        double.IsPositiveInfinity(valor) ? "inf" : valor.ToString("0.##", CultureInfo.InvariantCulture);
-
-    private static int Maximo(int a, int b) => a > b ? a : b;
 }

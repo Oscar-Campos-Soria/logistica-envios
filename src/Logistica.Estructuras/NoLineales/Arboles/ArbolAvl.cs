@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using Logistica.Estructuras.Contratos;
 using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.Lineales;
+using Logistica.Estructuras.Ordenamiento;
 
 namespace Logistica.Estructuras.NoLineales.Arboles;
 
@@ -49,7 +50,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
     /// </param>
     public ArbolAvl(IComparer<TClave>? comparador = null)
     {
-        _comparador = comparador ?? ComparadorPorDefecto();
+        _comparador = comparador ?? OrdenamientoComun.ComparadorPorDefecto<TClave>();
     }
 
     /// <summary>Numero de pares almacenados.</summary>
@@ -62,7 +63,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
 
     /// <summary>Altura del arbol en niveles (0 si esta vacio, 1 si solo tiene raiz).</summary>
     /// <remarks>Tiempo O(1) (cada nodo guarda su altura), espacio O(1).</remarks>
-    public int Altura => AlturaDe(_raiz);
+    public int Altura => BalanceoAvl.AlturaDe(_raiz);
 
     /// <summary>Lectura: valor asociado. Escritura: inserta o reemplaza el valor.</summary>
     /// <remarks>Lectura O(log n) iterativa, espacio O(1). Escritura O(log n), espacio O(log n) de recursion.</remarks>
@@ -184,35 +185,17 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
     /// <summary>Claves en orden IZQUIERDO - RAIZ - DERECHO (orden ascendente).</summary>
     /// <remarks>Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion.</remarks>
     /// <returns>Arreglo nuevo con las claves.</returns>
-    public TClave[] RecorridoInorden()
-    {
-        var claves = new TClave[_contar];
-        int i = 0;
-        Inorden(_raiz, claves, ref i);
-        return claves;
-    }
+    public TClave[] RecorridoInorden() => RecorridosAvl.Inorden(_raiz, _contar);
 
     /// <summary>Claves en orden RAIZ - IZQUIERDO - DERECHO (refleja la forma del arbol).</summary>
     /// <remarks>Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion.</remarks>
     /// <returns>Arreglo nuevo con las claves.</returns>
-    public TClave[] RecorridoPreorden()
-    {
-        var claves = new TClave[_contar];
-        int i = 0;
-        Preorden(_raiz, claves, ref i);
-        return claves;
-    }
+    public TClave[] RecorridoPreorden() => RecorridosAvl.Preorden(_raiz, _contar);
 
     /// <summary>Claves en orden IZQUIERDO - DERECHO - RAIZ.</summary>
     /// <remarks>Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion.</remarks>
     /// <returns>Arreglo nuevo con las claves.</returns>
-    public TClave[] RecorridoPostorden()
-    {
-        var claves = new TClave[_contar];
-        int i = 0;
-        Postorden(_raiz, claves, ref i);
-        return claves;
-    }
+    public TClave[] RecorridoPostorden() => RecorridosAvl.Postorden(_raiz, _contar);
 
     /// <summary>
     /// Devuelve, en orden ascendente, las claves k con <paramref name="desde"/> &lt;= k &lt;= <paramref name="hasta"/>.
@@ -234,7 +217,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         }
 
         var resultado = new ArregloDinamico<TClave>();
-        Rango(_raiz, desde, hasta, resultado);
+        RecorridosAvl.Rango(_raiz, (desde, hasta), _comparador, resultado);
         return resultado.ACopiaArreglo();
     }
 
@@ -246,13 +229,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
     /// <summary>Valores en el orden ascendente de sus claves.</summary>
     /// <remarks>Tiempo O(n), espacio O(n) + O(log n) de recursion.</remarks>
     /// <returns>Arreglo nuevo con los valores.</returns>
-    public TValor[] Valores()
-    {
-        var valores = new TValor[_contar];
-        int i = 0;
-        InordenValores(_raiz, valores, ref i);
-        return valores;
-    }
+    public TValor[] Valores() => RecorridosAvl.InordenValores(_raiz, _contar);
 
     /// <summary>Elimina todos los pares soltando la raiz (el GC libera los nodos inalcanzables).</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
@@ -274,7 +251,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
     public void ValidarInvariantes()
     {
         int nodos = 0;
-        Validar(_raiz, null, null, ref nodos);
+        ValidadorAvl.Validar(_raiz, (null, null), _comparador, ref nodos);
         if (nodos != _contar)
         {
             throw new InvarianteVioladaException($"Contar = {_contar} pero el arbol tiene {nodos} nodos.");
@@ -313,8 +290,6 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    // ---------------- Insercion / eliminacion recursivas ----------------
-
     private NodoAvl<TClave, TValor> Insertar(NodoAvl<TClave, TValor>? nodo, TClave clave, TValor valor, bool reemplazar)
     {
         if (nodo is null)
@@ -344,7 +319,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
             return nodo;
         }
 
-        return Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo);
     }
 
     private NodoAvl<TClave, TValor>? EliminarRecursivo(NodoAvl<TClave, TValor>? nodo, TClave clave, ref bool eliminado)
@@ -366,34 +341,37 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         else
         {
             eliminado = true;
-            if (nodo.Izquierdo is null && nodo.Derecho is null)
-            {
-                // Caso 1: hoja.
-                Desenlazar(nodo);
-                return null;
-            }
-
-            if (nodo.Izquierdo is null || nodo.Derecho is null)
-            {
-                // Caso 2: un solo hijo; el hijo (ya balanceado) ocupa el lugar del nodo.
-                NodoAvl<TClave, TValor> hijo = nodo.Izquierdo ?? nodo.Derecho!;
-                Desenlazar(nodo);
-                return hijo;
-            }
-
-            // Caso 3: dos hijos. Se copia el sucesor inorden y se elimina del subarbol derecho.
-            NodoAvl<TClave, TValor> sucesor = nodo.Derecho;
-            while (sucesor.Izquierdo is not null)
-            {
-                sucesor = sucesor.Izquierdo;
-            }
-
-            nodo.Clave = sucesor.Clave;
-            nodo.Valor = sucesor.Valor;
-            nodo.Derecho = EliminarMinimo(nodo.Derecho);
+            return QuitarNodo(nodo);
         }
 
-        return Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo);
+    }
+
+    /// <summary>
+    /// Quita <paramref name="nodo"/> (ya encontrado) y devuelve la raiz balanceada que lo reemplaza. Casos: hoja (null),
+    /// un hijo (el hijo sube) y dos hijos (se copia el sucesor inorden y se elimina del subarbol derecho). O(log n).
+    /// </summary>
+    private NodoAvl<TClave, TValor>? QuitarNodo(NodoAvl<TClave, TValor> nodo)
+    {
+        if (nodo.Izquierdo is null || nodo.Derecho is null)
+        {
+            // Casos 1 y 2: hoja o un solo hijo; el hijo (ya balanceado) o null ocupa el lugar del nodo.
+            NodoAvl<TClave, TValor>? hijo = nodo.Izquierdo ?? nodo.Derecho;
+            Desenlazar(nodo);
+            return hijo;
+        }
+
+        // Caso 3: dos hijos.
+        NodoAvl<TClave, TValor> sucesor = nodo.Derecho;
+        while (sucesor.Izquierdo is not null)
+        {
+            sucesor = sucesor.Izquierdo;
+        }
+
+        nodo.Clave = sucesor.Clave;
+        nodo.Valor = sucesor.Valor;
+        nodo.Derecho = EliminarMinimo(nodo.Derecho);
+        return BalanceoAvl.Balancear(nodo);
     }
 
     /// <summary>Quita el nodo minimo del subarbol (el sucesor inorden), rebalanceando al regresar.</summary>
@@ -407,89 +385,8 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         }
 
         nodo.Izquierdo = EliminarMinimo(nodo.Izquierdo);
-        return Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo);
     }
-
-    // ---------------- Balanceo y rotaciones ----------------
-
-    /// <summary>Actualiza la altura y, si el factor de balance sale de {-1, 0, 1}, aplica la rotacion que corresponde.</summary>
-    private static NodoAvl<TClave, TValor> Balancear(NodoAvl<TClave, TValor> nodo)
-    {
-        ActualizarAltura(nodo);
-        int balance = FactorBalance(nodo);
-        if (balance > 1)
-        {
-            // Cargado a la izquierda.
-            if (FactorBalance(nodo.Izquierdo!) < 0)
-            {
-                // Caso ID (izquierda-derecha): rotacion doble.
-                nodo.Izquierdo = RotarIzquierda(nodo.Izquierdo!);
-            }
-
-            // Caso II (izquierda-izquierda): rotacion simple a la derecha.
-            return RotarDerecha(nodo);
-        }
-
-        if (balance < -1)
-        {
-            // Cargado a la derecha.
-            if (FactorBalance(nodo.Derecho!) > 0)
-            {
-                // Caso DI (derecha-izquierda): rotacion doble.
-                nodo.Derecho = RotarDerecha(nodo.Derecho!);
-            }
-
-            // Caso DD (derecha-derecha): rotacion simple a la izquierda.
-            return RotarIzquierda(nodo);
-        }
-
-        return nodo;
-    }
-
-    /// <summary>
-    /// Rotacion simple a la derecha sobre <paramref name="y"/>:
-    /// <code>
-    ///       y            x
-    ///      / \          / \
-    ///     x   C   =>   A   y
-    ///    / \              / \
-    ///   A   B            B   C
-    /// </code>
-    /// O(1).
-    /// </summary>
-    private static NodoAvl<TClave, TValor> RotarDerecha(NodoAvl<TClave, TValor> y)
-    {
-        NodoAvl<TClave, TValor> x = y.Izquierdo!;
-        y.Izquierdo = x.Derecho;
-        x.Derecho = y;
-        ActualizarAltura(y);
-        ActualizarAltura(x);
-        return x;
-    }
-
-    /// <summary>Rotacion simple a la izquierda (espejo de <see cref="RotarDerecha"/>). O(1).</summary>
-    private static NodoAvl<TClave, TValor> RotarIzquierda(NodoAvl<TClave, TValor> x)
-    {
-        NodoAvl<TClave, TValor> y = x.Derecho!;
-        x.Derecho = y.Izquierdo;
-        y.Izquierdo = x;
-        ActualizarAltura(x);
-        ActualizarAltura(y);
-        return y;
-    }
-
-    private static int AlturaDe(NodoAvl<TClave, TValor>? nodo) => nodo?.Altura ?? 0;
-
-    private static int FactorBalance(NodoAvl<TClave, TValor> nodo) => AlturaDe(nodo.Izquierdo) - AlturaDe(nodo.Derecho);
-
-    private static void ActualizarAltura(NodoAvl<TClave, TValor> nodo)
-    {
-        int izquierda = AlturaDe(nodo.Izquierdo);
-        int derecha = AlturaDe(nodo.Derecho);
-        nodo.Altura = 1 + (izquierda > derecha ? izquierda : derecha);
-    }
-
-    // ---------------- Busqueda iterativa y recorridos ----------------
 
     private NodoAvl<TClave, TValor>? BuscarNodo(TClave clave)
     {
@@ -509,114 +406,6 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         return null;
     }
 
-    private static void Inorden(NodoAvl<TClave, TValor>? nodo, TClave[] destino, ref int i)
-    {
-        if (nodo is null)
-        {
-            return;
-        }
-
-        Inorden(nodo.Izquierdo, destino, ref i);
-        destino[i++] = nodo.Clave;
-        Inorden(nodo.Derecho, destino, ref i);
-    }
-
-    private static void InordenValores(NodoAvl<TClave, TValor>? nodo, TValor[] destino, ref int i)
-    {
-        if (nodo is null)
-        {
-            return;
-        }
-
-        InordenValores(nodo.Izquierdo, destino, ref i);
-        destino[i++] = nodo.Valor;
-        InordenValores(nodo.Derecho, destino, ref i);
-    }
-
-    private static void Preorden(NodoAvl<TClave, TValor>? nodo, TClave[] destino, ref int i)
-    {
-        if (nodo is null)
-        {
-            return;
-        }
-
-        destino[i++] = nodo.Clave;
-        Preorden(nodo.Izquierdo, destino, ref i);
-        Preorden(nodo.Derecho, destino, ref i);
-    }
-
-    private static void Postorden(NodoAvl<TClave, TValor>? nodo, TClave[] destino, ref int i)
-    {
-        if (nodo is null)
-        {
-            return;
-        }
-
-        Postorden(nodo.Izquierdo, destino, ref i);
-        Postorden(nodo.Derecho, destino, ref i);
-        destino[i++] = nodo.Clave;
-    }
-
-    private void Rango(NodoAvl<TClave, TValor>? nodo, TClave desde, TClave hasta, ArregloDinamico<TClave> resultado)
-    {
-        if (nodo is null)
-        {
-            return;
-        }
-
-        int contraDesde = _comparador.Compare(nodo.Clave, desde);
-        int contraHasta = _comparador.Compare(nodo.Clave, hasta);
-        if (contraDesde > 0)
-        {
-            Rango(nodo.Izquierdo, desde, hasta, resultado); // puede haber claves del rango a la izquierda
-        }
-
-        if (contraDesde >= 0 && contraHasta <= 0)
-        {
-            resultado.Agregar(nodo.Clave);
-        }
-
-        if (contraHasta < 0)
-        {
-            Rango(nodo.Derecho, desde, hasta, resultado); // puede haber claves del rango a la derecha
-        }
-    }
-
-    private int Validar(NodoAvl<TClave, TValor>? nodo, NodoAvl<TClave, TValor>? cotaInferior, NodoAvl<TClave, TValor>? cotaSuperior, ref int nodos)
-    {
-        if (nodo is null)
-        {
-            return 0;
-        }
-
-        nodos++;
-        if (cotaInferior is not null && _comparador.Compare(nodo.Clave, cotaInferior.Clave) <= 0)
-        {
-            throw new InvarianteVioladaException($"Orden ABB roto: '{nodo.Clave}' no es mayor que su ancestro '{cotaInferior.Clave}'.");
-        }
-
-        if (cotaSuperior is not null && _comparador.Compare(nodo.Clave, cotaSuperior.Clave) >= 0)
-        {
-            throw new InvarianteVioladaException($"Orden ABB roto: '{nodo.Clave}' no es menor que su ancestro '{cotaSuperior.Clave}'.");
-        }
-
-        int izquierda = Validar(nodo.Izquierdo, cotaInferior, nodo, ref nodos);
-        int derecha = Validar(nodo.Derecho, nodo, cotaSuperior, ref nodos);
-        int alturaReal = 1 + (izquierda > derecha ? izquierda : derecha);
-        if (nodo.Altura != alturaReal)
-        {
-            throw new InvarianteVioladaException($"Altura incorrecta en '{nodo.Clave}': guardada {nodo.Altura}, real {alturaReal}.");
-        }
-
-        int balance = izquierda - derecha;
-        if (balance < -1 || balance > 1)
-        {
-            throw new InvarianteVioladaException($"Factor de balance {balance} fuera de {{-1, 0, 1}} en '{nodo.Clave}'.");
-        }
-
-        return alturaReal;
-    }
-
     private static void Desenlazar(NodoAvl<TClave, TValor> nodo)
     {
         nodo.Izquierdo = null;
@@ -624,9 +413,6 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         nodo.Clave = default!;
         nodo.Valor = default!;
     }
-
-    private static IComparer<TClave> ComparadorPorDefecto() =>
-        typeof(TClave) == typeof(string) ? (IComparer<TClave>)(object)StringComparer.Ordinal : Comparer<TClave>.Default;
 
     private static void ValidarClave(TClave clave, string nombre = "clave")
     {

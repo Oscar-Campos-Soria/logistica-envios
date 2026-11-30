@@ -1,9 +1,9 @@
 using System.Runtime.CompilerServices;
 using Logistica.Estructuras.Contratos;
 using Logistica.Estructuras.Lineales;
+using Logistica.Estructuras.NoLineales;
 using Logistica.Estructuras.NoLineales.Arboles;
 using Logistica.Estructuras.NoLineales.Hash;
-using Logistica.Estructuras.NoLineales;
 
 namespace Logistica.Tests.Estructuras;
 

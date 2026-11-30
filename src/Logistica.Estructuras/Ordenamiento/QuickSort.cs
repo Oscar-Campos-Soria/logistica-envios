@@ -73,136 +73,171 @@ public static class QuickSort
             return;
         }
 
-        OrdenarRango(datos, 0, contar - 1, comparador ?? OrdenamientoComun.ComparadorPorDefecto<T>(), 1);
-    }
-
-    /// <summary>Ordena el rango cerrado [inicio, fin]: recursion sobre la zona menor, bucle sobre la mayor.</summary>
-    private static void OrdenarRango<T>(T[] datos, int inicio, int fin, IComparer<T> comparador, int profundidad)
-    {
-        if (profundidad > _profundidadMaxima)
-        {
-            _profundidadMaxima = profundidad;
-        }
-
-        while (fin - inicio + 1 > UmbralInsercion)
-        {
-            MedianaDeTresAlInicio(datos, inicio, fin, comparador);
-            Particionar3Vias(datos, inicio, fin, comparador, out int finMenores, out int inicioMayores);
-
-            // Zonas pendientes: [inicio, finMenores] y [inicioMayores, fin]. La de en medio ya esta en su lugar.
-            if (finMenores - inicio < fin - inicioMayores)
-            {
-                OrdenarRango(datos, inicio, finMenores, comparador, profundidad + 1);
-                inicio = inicioMayores;
-            }
-            else
-            {
-                OrdenarRango(datos, inicioMayores, fin, comparador, profundidad + 1);
-                fin = finMenores;
-            }
-        }
-
-        InsercionSort.OrdenarSinValidar(datos, inicio, fin, comparador);
+        new Ordenador<T>(datos, comparador ?? OrdenamientoComun.ComparadorPorDefecto<T>()).OrdenarRango(0, contar - 1, 1);
     }
 
     /// <summary>
-    /// Ordena entre si <c>datos[inicio]</c>, <c>datos[medio]</c> y <c>datos[fin]</c> (3 comparaciones como maximo)
-    /// y mueve la mediana de los tres a <c>datos[inicio]</c>, donde la espera la particion. Ademas
-    /// <c>datos[fin]</c> queda &gt;= pivote, lo que sirve de centinela al recorrido de izquierda a derecha.
+    /// Ordenamiento de un arreglo concreto: guarda <c>datos</c> y <c>comparador</c> para que no viajen como parametros en
+    /// cada llamada recursiva. Una instancia por llamada a <see cref="Ordenar{T}"/>.
     /// </summary>
-    private static void MedianaDeTresAlInicio<T>(T[] datos, int inicio, int fin, IComparer<T> comparador)
+    private sealed class Ordenador<T>
     {
-        int medio = inicio + ((fin - inicio) / 2);
-        if (comparador.Compare(datos[medio], datos[inicio]) < 0)
+        private readonly T[] _datos;
+        private readonly IComparer<T> _comparador;
+
+        public Ordenador(T[] datos, IComparer<T> comparador)
         {
-            OrdenamientoComun.Intercambiar(datos, medio, inicio);
+            _datos = datos;
+            _comparador = comparador;
         }
 
-        if (comparador.Compare(datos[fin], datos[inicio]) < 0)
+        /// <summary>Ordena el rango cerrado [inicio, fin]: recursion sobre la zona menor, bucle sobre la mayor.</summary>
+        public void OrdenarRango(int inicio, int fin, int profundidad)
         {
-            OrdenamientoComun.Intercambiar(datos, fin, inicio);
-        }
-
-        if (comparador.Compare(datos[fin], datos[medio]) < 0)
-        {
-            OrdenamientoComun.Intercambiar(datos, fin, medio);
-        }
-
-        OrdenamientoComun.Intercambiar(datos, inicio, medio);
-    }
-
-    /// <summary>
-    /// Particion de tres vias de Bentley-McIlroy con pivote en <c>datos[inicio]</c>. Al terminar:
-    /// <c>[inicio, finMenores]</c> &lt; pivote, <c>(finMenores, inicioMayores)</c> == pivote y
-    /// <c>[inicioMayores, fin]</c> &gt; pivote. Tiempo O(n), espacio O(1).
-    /// </summary>
-    /// <remarks>
-    /// Invariante durante el recorrido:
-    /// <c>[inicio, p] == | (p, i) &lt; | [i, j] sin revisar | (j, q) &gt; | [q, fin] ==</c>.
-    /// i avanza mientras encuentra menores, j retrocede mientras encuentra mayores; al detenerse ambos se
-    /// intercambian, y si alguno quedo igual al pivote se aparta a su orilla (p o q). Al cruzarse, los iguales
-    /// de las dos orillas se mueven al centro.
-    /// </remarks>
-    private static void Particionar3Vias<T>(T[] datos, int inicio, int fin, IComparer<T> comparador, out int finMenores, out int inicioMayores)
-    {
-        T pivote = datos[inicio];
-        int i = inicio;
-        int j = fin + 1;
-        int p = inicio;
-        int q = fin + 1;
-        while (true)
-        {
-            while (comparador.Compare(datos[++i], pivote) < 0)
+            if (profundidad > _profundidadMaxima)
             {
-                if (i == fin)
+                _profundidadMaxima = profundidad;
+            }
+
+            while (fin - inicio + 1 > UmbralInsercion)
+            {
+                MedianaDeTresAlInicio(inicio, fin);
+                (int finMenores, int inicioMayores) = Particionar3Vias(inicio, fin);
+
+                // Zonas pendientes: [inicio, finMenores] y [inicioMayores, fin]. La de en medio ya esta en su lugar.
+                if (finMenores - inicio < fin - inicioMayores)
+                {
+                    OrdenarRango(inicio, finMenores, profundidad + 1);
+                    inicio = inicioMayores;
+                }
+                else
+                {
+                    OrdenarRango(inicioMayores, fin, profundidad + 1);
+                    fin = finMenores;
+                }
+            }
+
+            InsercionSort.OrdenarSinValidar(_datos, inicio, fin, _comparador);
+        }
+
+        /// <summary>
+        /// Ordena entre si <c>datos[inicio]</c>, <c>datos[medio]</c> y <c>datos[fin]</c> (3 comparaciones como maximo)
+        /// y mueve la mediana de los tres a <c>datos[inicio]</c>, donde la espera la particion. Ademas
+        /// <c>datos[fin]</c> queda &gt;= pivote, lo que sirve de centinela al recorrido de izquierda a derecha.
+        /// </summary>
+        private void MedianaDeTresAlInicio(int inicio, int fin)
+        {
+            int medio = inicio + ((fin - inicio) / 2);
+            IntercambiarSiMenor(medio, inicio);
+            IntercambiarSiMenor(fin, inicio);
+            IntercambiarSiMenor(fin, medio);
+            OrdenamientoComun.Intercambiar(_datos, inicio, medio);
+        }
+
+        private void IntercambiarSiMenor(int a, int b)
+        {
+            if (_comparador.Compare(_datos[a], _datos[b]) < 0)
+            {
+                OrdenamientoComun.Intercambiar(_datos, a, b);
+            }
+        }
+
+        /// <summary>
+        /// Particion de tres vias de Bentley-McIlroy con pivote en <c>datos[inicio]</c>. Al terminar:
+        /// <c>[inicio, FinMenores]</c> &lt; pivote, <c>(FinMenores, InicioMayores)</c> == pivote y
+        /// <c>[InicioMayores, fin]</c> &gt; pivote. Tiempo O(n), espacio O(1).
+        /// </summary>
+        /// <remarks>
+        /// Invariante durante el recorrido:
+        /// <c>[inicio, p] == | (p, i) &lt; | [i, j] sin revisar | (j, q) &gt; | [q, fin] ==</c>.
+        /// i avanza mientras encuentra menores, j retrocede mientras encuentra mayores; al detenerse ambos se
+        /// intercambian, y si alguno quedo igual al pivote se aparta a su orilla (p o q). Al cruzarse, los iguales
+        /// de las dos orillas se mueven al centro.
+        /// </remarks>
+        private (int FinMenores, int InicioMayores) Particionar3Vias(int inicio, int fin)
+        {
+            T pivote = _datos[inicio];
+            var cursores = new Cursores { I = inicio, J = fin + 1, P = inicio, Q = fin + 1 };
+            while (BarrerHastaCruzarse(ref cursores, inicio, fin, pivote))
+            {
+            }
+
+            return MoverIgualesAlCentro(cursores, inicio, fin);
+        }
+
+        /// <summary>Un paso del barrido desde ambos extremos. Devuelve <c>false</c> cuando i y j se cruzaron.</summary>
+        private bool BarrerHastaCruzarse(ref Cursores c, int inicio, int fin, T pivote)
+        {
+            while (_comparador.Compare(_datos[++c.I], pivote) < 0)
+            {
+                if (c.I == fin)
                 {
                     break;
                 }
             }
 
-            while (comparador.Compare(pivote, datos[--j]) < 0)
+            while (_comparador.Compare(pivote, _datos[--c.J]) < 0)
             {
-                if (j == inicio)
+                if (c.J == inicio)
                 {
                     break;
                 }
             }
 
-            if (i == j && comparador.Compare(datos[i], pivote) == 0)
+            if (c.I == c.J && _comparador.Compare(_datos[c.I], pivote) == 0)
             {
-                OrdenamientoComun.Intercambiar(datos, ++p, i);
+                OrdenamientoComun.Intercambiar(_datos, ++c.P, c.I);
             }
 
-            if (i >= j)
+            if (c.I >= c.J)
             {
-                break;
+                return false;
             }
 
-            OrdenamientoComun.Intercambiar(datos, i, j);
-            if (comparador.Compare(datos[i], pivote) == 0)
-            {
-                OrdenamientoComun.Intercambiar(datos, ++p, i);
-            }
-
-            if (comparador.Compare(datos[j], pivote) == 0)
-            {
-                OrdenamientoComun.Intercambiar(datos, --q, j);
-            }
+            OrdenamientoComun.Intercambiar(_datos, c.I, c.J);
+            ApartarIguales(ref c, pivote);
+            return true;
         }
 
-        // Mover los iguales de las orillas al centro.
-        i = j + 1;
-        for (int k = inicio; k <= p; k++)
+        /// <summary>Tras intercambiar i y j: si alguno quedo igual al pivote, se aparta a su orilla (p o q). O(1).</summary>
+        private void ApartarIguales(ref Cursores c, T pivote)
         {
-            OrdenamientoComun.Intercambiar(datos, k, j--);
+            if (_comparador.Compare(_datos[c.I], pivote) == 0)
+            {
+                OrdenamientoComun.Intercambiar(_datos, ++c.P, c.I);
+            }
+
+            if (_comparador.Compare(_datos[c.J], pivote) == 0)
+            {
+                OrdenamientoComun.Intercambiar(_datos, --c.Q, c.J);
+            }
         }
 
-        for (int k = fin; k >= q; k--)
+        /// <summary>Lleva los iguales apartados en las orillas [inicio, p] y [q, fin] al centro.</summary>
+        private (int FinMenores, int InicioMayores) MoverIgualesAlCentro(Cursores c, int inicio, int fin)
         {
-            OrdenamientoComun.Intercambiar(datos, k, i++);
-        }
+            int j = c.J;
+            int i = j + 1;
+            for (int k = inicio; k <= c.P; k++)
+            {
+                OrdenamientoComun.Intercambiar(_datos, k, j--);
+            }
 
-        finMenores = j;
-        inicioMayores = i;
+            for (int k = fin; k >= c.Q; k--)
+            {
+                OrdenamientoComun.Intercambiar(_datos, k, i++);
+            }
+
+            return (j, i);
+        }
+    }
+
+    /// <summary>Indices del barrido de la particion de tres vias.</summary>
+    private struct Cursores
+    {
+        public int I;
+        public int J;
+        public int P;
+        public int Q;
     }
 }

@@ -29,9 +29,6 @@ public sealed class TablaCsv
     /// <summary>Encabezado CSV.</summary>
     public string Encabezado => string.Join(",", _columnas);
 
-    /// <summary>Filas agregadas.</summary>
-    public int Filas => _filas.Contar;
-
     /// <summary>Agrega una fila; debe tener exactamente un valor por columna. <c>null</c> se escribe como celda vacia.</summary>
     /// <param name="valores">Valores en el orden de las columnas.</param>
     /// <exception cref="ArgumentException">Si el numero de valores no coincide con el de columnas.</exception>

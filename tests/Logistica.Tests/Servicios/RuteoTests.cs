@@ -284,6 +284,35 @@ public class ServicioRuteoTests
     }
 
     [Fact]
+    public void Cache_MilesDeConsultas_NuncaGuardaMasDeUnResultadoPorNodo()
+    {
+        RedLogistica red = RedEjemplo.Crear();
+        var ruteo = new ServicioRuteo(red);
+        string[] codigos = red.Grafo.Vertices();
+        var azar = new Random(11);
+
+        for (int i = 0; i < 5_000; i++)
+        {
+            try
+            {
+                ruteo.CalcularRuta(codigos[azar.Next(codigos.Length)], codigos[azar.Next(codigos.Length)]);
+            }
+            catch (CaminoInexistenteException)
+            {
+                // DOM-12 y algunos pares con calles de un solo sentido no tienen camino; el origen igual queda en cache.
+            }
+        }
+
+        // Cota de memoria de la cache: a lo mas un ResultadoDijkstra (O(V)) por origen, es decir O(V^2) en total.
+        Assert.Equal(red.CantidadNodos, ruteo.OrigenesEnCache);
+        Assert.Equal(red.CantidadNodos, ruteo.CalculosDijkstra);
+
+        red.AgregarConexion(new ConexionVial("ALM-01", "DOM-07", 5.0, dobleSentido: false));
+        ruteo.CalcularRuta("ALM-01", "DOM-07");
+        Assert.Equal(1, ruteo.OrigenesEnCache); // al cambiar la red se vacia completa antes de responder
+    }
+
+    [Fact]
     public void Cache_SeInvalidaAlAgregarUnaConexion()
     {
         RedLogistica red = RedEjemplo.Crear();

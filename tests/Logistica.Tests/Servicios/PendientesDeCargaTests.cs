@@ -50,12 +50,12 @@ public class PendientesDeCargaTests
     {
         (ServicioDespacho despacho, ServicioAuditoria auditoria) = Crear(Fabrica.Pedido(1), Fabrica.Pedido(2));
         auditoria.Ejecutar(new OperacionDespachar(despacho));
-        Assert.Equal(1, despacho.PendientesDeCarga);
-        Assert.Equal(1, despacho.ObtenerPendientesDeCarga()[0].Folio);
+        Assert.Equal(1, despacho.CantidadPendientesDeCarga);
+        Assert.Equal(1, despacho.PendientesDeCarga()[0].Folio);
 
         auditoria.Deshacer();
 
-        Assert.Equal(0, despacho.PendientesDeCarga);
+        Assert.Equal(0, despacho.CantidadPendientesDeCarga);
         Assert.Equal(2, despacho.PendientesEnCola);
         Assert.Equal(1, despacho.VerSiguiente().Folio);
     }
@@ -74,13 +74,13 @@ public class PendientesDeCargaTests
         auditoria.Deshacer(); // asignacion del folio 2 (de la cola)
         auditoria.Deshacer(); // asignacion del folio 1 (de pendientes de carga)
         Assert.Equal(EstadoPedido.Despachado, pedido.Estado);
-        Assert.Same(pedido, despacho.ObtenerPendientesDeCarga()[0]);
+        Assert.Same(pedido, despacho.PendientesDeCarga()[0]);
         Assert.False(vehiculo.Contiene(1));
 
         auditoria.Deshacer(); // el despacho
         Assert.Equal(EstadoPedido.EnColaDespacho, pedido.Estado);
         Assert.Same(pedido, despacho.VerSiguiente());
-        Assert.Equal(0, despacho.PendientesDeCarga);
+        Assert.Equal(0, despacho.CantidadPendientesDeCarga);
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public class PendientesDeCargaTests
         auditoria.Deshacer(); // asignacion del 2
         auditoria.Deshacer(); // rechazo (cancelacion) del 1
         Assert.Equal(EstadoPedido.Despachado, gigante.Estado);
-        Assert.Same(gigante, despacho.ObtenerPendientesDeCarga()[0]);
+        Assert.Same(gigante, despacho.PendientesDeCarga()[0]);
     }
 
     [Fact]
@@ -125,14 +125,14 @@ public class PendientesDeCargaTests
     {
         (ServicioDespacho despacho, ServicioAuditoria auditoria) = Crear(Fabrica.Pedido(1));
         auditoria.Ejecutar(new OperacionDespachar(despacho));
-        Pedido pedido = despacho.ObtenerPendientesDeCarga()[0];
+        Pedido pedido = despacho.PendientesDeCarga()[0];
 
         auditoria.Ejecutar(new OperacionCancelarPedido(despacho, 1));
         Assert.Equal(EstadoPedido.Cancelado, pedido.Estado);
-        Assert.Equal(0, despacho.PendientesDeCarga);
+        Assert.Equal(0, despacho.CantidadPendientesDeCarga);
 
         auditoria.Deshacer();
         Assert.Equal(EstadoPedido.Despachado, pedido.Estado);
-        Assert.Equal(1, despacho.PendientesDeCarga);
+        Assert.Equal(1, despacho.CantidadPendientesDeCarga);
     }
 }

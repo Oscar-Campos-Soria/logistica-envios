@@ -73,9 +73,9 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
         ArgumentOutOfRangeException.ThrowIfGreaterThan(cubetasIniciales, CubetasMaximas);
 
         _comparador = comparadorIgualdad ?? EqualityComparer<TClave>.Default;
-        _dispersion = funcionDispersion ?? CrearDispersionPorDefecto(comparadorIgualdad);
-        _cubetas = new NodoHash<TClave, TValor>?[SiguientePotenciaDeDos(cubetasIniciales)];
-        _umbralRehash = CalcularUmbral(_cubetas.Length);
+        _dispersion = funcionDispersion ?? DispersionPorDefecto.Crear(comparadorIgualdad);
+        _cubetas = new NodoHash<TClave, TValor>?[CubetasHash.SiguientePotenciaDeDos(cubetasIniciales)];
+        _umbralRehash = CubetasHash.Umbral(_cubetas.Length);
     }
 
     /// <summary>Numero de pares almacenados.</summary>
@@ -128,8 +128,6 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
     /// <summary>Numero de rehash realizados desde la creacion de la tabla.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public int TotalRehashes => _totalRehashes;
-
-    // ---------------- Operaciones ----------------
 
     /// <summary>
     /// Lectura: devuelve el valor asociado. Escritura: inserta el par o reemplaza el valor si la clave ya existe.
@@ -202,7 +200,7 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
     public bool Eliminar(TClave clave)
     {
         uint dispersion = Dispersar(clave);
-        int indice = IndiceDe(dispersion, _cubetas.Length);
+        int indice = CubetasHash.IndiceDe(dispersion, _cubetas.Length);
         NodoHash<TClave, TValor>? anterior = null;
         for (NodoHash<TClave, TValor>? actual = _cubetas[indice]; actual is not null; actual = actual.Siguiente)
         {
@@ -312,8 +310,6 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    // ---------------- Internos ----------------
-
     private void Insertar(TClave clave, TValor valor, bool reemplazar)
     {
         uint dispersion = Dispersar(clave);
@@ -335,7 +331,7 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
             Rehash(_cubetas.Length * 2);
         }
 
-        int indice = IndiceDe(dispersion, _cubetas.Length);
+        int indice = CubetasHash.IndiceDe(dispersion, _cubetas.Length);
         NodoHash<TClave, TValor>? cabeza = _cubetas[indice];
         if (cabeza is null)
         {
@@ -358,7 +354,7 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
             while (actual is not null)
             {
                 NodoHash<TClave, TValor>? siguiente = actual.Siguiente;
-                int indice = IndiceDe(actual.Dispersion, nuevasCubetas);
+                int indice = CubetasHash.IndiceDe(actual.Dispersion, nuevasCubetas);
                 if (nuevo[indice] is null)
                 {
                     ocupadas++;
@@ -372,7 +368,7 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
 
         _cubetas = nuevo;
         _cubetasOcupadas = ocupadas;
-        _umbralRehash = CalcularUmbral(nuevasCubetas);
+        _umbralRehash = CubetasHash.Umbral(nuevasCubetas);
         _totalRehashes++;
     }
 
@@ -384,7 +380,7 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
 
     private NodoHash<TClave, TValor>? BuscarNodo(TClave clave, uint dispersion)
     {
-        for (NodoHash<TClave, TValor>? n = _cubetas[IndiceDe(dispersion, _cubetas.Length)]; n is not null; n = n.Siguiente)
+        for (NodoHash<TClave, TValor>? n = _cubetas[CubetasHash.IndiceDe(dispersion, _cubetas.Length)]; n is not null; n = n.Siguiente)
         {
             if (n.Dispersion == dispersion && _comparador.Equals(n.Clave, clave))
             {
@@ -411,33 +407,5 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
         {
             throw new InvalidOperationException("La tabla hash se modifico durante el recorrido.");
         }
-    }
-
-    private static int IndiceDe(uint dispersion, int cubetas) => (int)(dispersion & (uint)(cubetas - 1));
-
-    private static int CalcularUmbral(int cubetas) => (int)(cubetas * FactorCargaMaximo);
-
-    private static int SiguientePotenciaDeDos(int valor)
-    {
-        int potencia = 1;
-        while (potencia < valor)
-        {
-            potencia <<= 1;
-        }
-
-        return potencia;
-    }
-
-    private static IFuncionDispersion<TClave> CrearDispersionPorDefecto(IEqualityComparer<TClave>? comparadorIgualdad)
-    {
-        // FNV-1a solo es coherente con la igualdad ordinal de string (la de por defecto).
-        bool igualdadPorDefecto = comparadorIgualdad is null
-            || ReferenceEquals(comparadorIgualdad, EqualityComparer<TClave>.Default);
-        if (typeof(TClave) == typeof(string) && igualdadPorDefecto)
-        {
-            return (IFuncionDispersion<TClave>)(object)new DispersionFnv1a();
-        }
-
-        return new DispersionGenerica<TClave>(comparadorIgualdad);
     }
 }

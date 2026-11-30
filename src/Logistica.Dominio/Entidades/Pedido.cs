@@ -11,7 +11,7 @@ namespace Logistica.Dominio.Entidades;
 /// </summary>
 /// <remarks>
 /// Los paquetes se guardan en un <see cref="ArregloDinamico{T}"/> privado y se exponen solo como copia
-/// (<see cref="ObtenerPaquetes"/>), para que nadie pueda agregar o quitar paquetes desde fuera.
+/// (<see cref="Paquetes"/>), para que nadie pueda agregar o quitar paquetes desde fuera.
 /// <see cref="Prioridad"/> y <see cref="PesoTotalKg"/> se calculan una vez en el constructor (los paquetes no cambian).
 /// </remarks>
 public sealed class Pedido
@@ -47,20 +47,7 @@ public sealed class Pedido
         double pesoTotal = 0;
         for (int i = 0; i < paquetes.Length; i++)
         {
-            Paquete paquete = paquetes[i] ?? throw new ArgumentNullException(nameof(paquetes), $"El paquete {i} es null.");
-            if (paquete.ClienteId != cliente.Id)
-            {
-                throw new ArgumentException($"El paquete {paquete.NumeroGuia} es del cliente {paquete.ClienteId}, no del {cliente.Id}.", nameof(paquetes));
-            }
-
-            for (int j = 0; j < i; j++)
-            {
-                if (string.Equals(paquetes[j].NumeroGuia, paquete.NumeroGuia, StringComparison.Ordinal))
-                {
-                    throw new ArgumentException($"La guia {paquete.NumeroGuia} esta repetida en el pedido.", nameof(paquetes));
-                }
-            }
-
+            Paquete paquete = ValidarPaquete(paquetes, i, cliente);
             if (paquete.Prioridad < masUrgente)
             {
                 masUrgente = paquete.Prioridad; // menor valor = mas urgente
@@ -76,6 +63,29 @@ public sealed class Pedido
         Prioridad = masUrgente;
         PesoTotalKg = pesoTotal;
         Estado = EstadoPedido.Registrado;
+    }
+
+    /// <summary>
+    /// Valida <c>paquetes[i]</c>: no nulo, del mismo cliente y con guia distinta a las de <c>paquetes[0..i)</c>.
+    /// </summary>
+    /// <remarks>Tiempo O(i) por la comparacion de guias (O(p^2) en total para p paquetes, con p pequeno); espacio O(1).</remarks>
+    private static Paquete ValidarPaquete(Paquete[] paquetes, int i, Cliente cliente)
+    {
+        Paquete paquete = paquetes[i] ?? throw new ArgumentNullException(nameof(paquetes), $"El paquete {i} es null.");
+        if (paquete.ClienteId != cliente.Id)
+        {
+            throw new ArgumentException($"El paquete {paquete.NumeroGuia} es del cliente {paquete.ClienteId}, no del {cliente.Id}.", nameof(paquetes));
+        }
+
+        for (int j = 0; j < i; j++)
+        {
+            if (string.Equals(paquetes[j].NumeroGuia, paquete.NumeroGuia, StringComparison.Ordinal))
+            {
+                throw new ArgumentException($"La guia {paquete.NumeroGuia} esta repetida en el pedido.", nameof(paquetes));
+            }
+        }
+
+        return paquete;
     }
 
     /// <summary>Folio unico del pedido.</summary>
@@ -102,7 +112,7 @@ public sealed class Pedido
     /// <summary>Copia de los paquetes del pedido.</summary>
     /// <remarks>Tiempo O(k), espacio O(k).</remarks>
     /// <returns>Arreglo nuevo con los paquetes en el orden de captura.</returns>
-    public Paquete[] ObtenerPaquetes() => _paquetes.ACopiaArreglo();
+    public Paquete[] Paquetes() => _paquetes.ACopiaArreglo();
 
     /// <summary>Cambia el estado si la transicion esta permitida por <see cref="TransicionesPedido"/>.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>

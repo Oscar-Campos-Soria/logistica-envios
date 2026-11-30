@@ -27,8 +27,8 @@ public class CatalogoTests
         Assert.Equal(0, catalogo.Contar);
         Assert.Empty(catalogo.ListarOrdenado());
         Assert.Empty(catalogo.BuscarRango("GUIA-000000", "GUIA-999999"));
-        Assert.False(catalogo.IntentarBuscar("GUIA-000001", out _));
-        Assert.Throws<ClaveNoEncontradaException>(() => catalogo.BuscarPorGuia("GUIA-000001"));
+        Assert.False(catalogo.IntentarObtenerPorGuia("GUIA-000001", out _));
+        Assert.Throws<ClaveNoEncontradaException>(() => catalogo.ObtenerPorGuia("GUIA-000001"));
         Assert.Throws<ClaveNoEncontradaException>(() => catalogo.BuscarSecuencial("GUIA-000001"));
         Assert.False(catalogo.Eliminar("GUIA-000001"));
     }
@@ -41,9 +41,9 @@ public class CatalogoTests
 
         catalogo.Registrar(paquete);
 
-        Assert.Same(paquete, catalogo.BuscarPorGuia("GUIA-000007"));
+        Assert.Same(paquete, catalogo.ObtenerPorGuia("GUIA-000007"));
         Assert.Same(paquete, catalogo.BuscarSecuencial("GUIA-000007"));
-        Assert.True(catalogo.IntentarBuscar("GUIA-000007", out Paquete? encontrado));
+        Assert.True(catalogo.IntentarObtenerPorGuia("GUIA-000007", out Paquete? encontrado));
         Assert.Same(paquete, encontrado);
         AssertIndicesSincronizados(catalogo);
     }
@@ -58,7 +58,7 @@ public class CatalogoTests
         Assert.Throws<ClaveDuplicadaException>(() => catalogo.Registrar(P(1, 99)));
 
         Assert.Equal(1, catalogo.Contar);
-        Assert.Same(original, catalogo.BuscarPorGuia("GUIA-000001"));
+        Assert.Same(original, catalogo.ObtenerPorGuia("GUIA-000001"));
         AssertIndicesSincronizados(catalogo);
     }
 
@@ -68,7 +68,7 @@ public class CatalogoTests
         var catalogo = new ServicioCatalogo();
 
         Assert.Throws<ArgumentNullException>(() => catalogo.Registrar(null!));
-        Assert.Throws<ArgumentNullException>(() => catalogo.BuscarPorGuia(null!));
+        Assert.Throws<ArgumentNullException>(() => catalogo.ObtenerPorGuia(null!));
         Assert.Throws<ArgumentNullException>(() => catalogo.BuscarSecuencial(null!));
         Assert.Throws<ArgumentNullException>(() => catalogo.Eliminar(null!));
     }
@@ -112,7 +112,7 @@ public class CatalogoTests
         Assert.True(catalogo.Eliminar("GUIA-000002"));
         Assert.False(catalogo.Eliminar("GUIA-000002"));
 
-        Assert.False(catalogo.IntentarBuscar("GUIA-000002", out _));
+        Assert.False(catalogo.IntentarObtenerPorGuia("GUIA-000002", out _));
         Assert.Throws<ClaveNoEncontradaException>(() => catalogo.BuscarSecuencial("GUIA-000002"));
         Assert.Equal(new[] { "GUIA-000001", "GUIA-000003" }, catalogo.ListarOrdenado().Select(p => p.NumeroGuia).ToArray());
         AssertIndicesSincronizados(catalogo);
@@ -147,7 +147,7 @@ public class CatalogoTests
 
         Assert.Throws<InvalidOperationException>(() => catalogo.Registrar(P(2)));
 
-        Assert.False(catalogo.IntentarBuscar("GUIA-000002", out _)); // la tabla hash se revirtio
+        Assert.False(catalogo.IntentarObtenerPorGuia("GUIA-000002", out _)); // la tabla hash se revirtio
         Assert.Equal(1, catalogo.Contar);
         AssertIndicesSincronizados(catalogo);
         catalogo.Registrar(P(3)); // el catalogo sigue funcionando
@@ -185,7 +185,7 @@ public class CatalogoTests
                     break;
                 default:
                     bool existe = oraculo.TryGetValue(guia, out Paquete? esperado);
-                    Assert.Equal(existe, catalogo.IntentarBuscar(guia, out Paquete? real));
+                    Assert.Equal(existe, catalogo.IntentarObtenerPorGuia(guia, out Paquete? real));
                     if (existe)
                     {
                         Assert.Same(esperado, real);
@@ -207,13 +207,13 @@ public class CatalogoTests
     }
 
     [Fact]
-    public void BuscarPorGuia_Express_ConservaTodosLosDatos()
+    public void ObtenerPorGuia_Express_ConservaTodosLosDatos()
     {
         var catalogo = new ServicioCatalogo();
         var paquete = new Paquete("GUIA-1234567890", 12.5, "25790", Prioridad.Express, 3);
         catalogo.Registrar(paquete);
 
-        Paquete encontrado = catalogo.BuscarPorGuia("GUIA-1234567890");
+        Paquete encontrado = catalogo.ObtenerPorGuia("GUIA-1234567890");
 
         Assert.Equal(12.5, encontrado.PesoKg);
         Assert.Equal(Prioridad.Express, encontrado.Prioridad);

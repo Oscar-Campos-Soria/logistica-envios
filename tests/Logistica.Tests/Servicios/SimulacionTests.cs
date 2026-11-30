@@ -59,7 +59,7 @@ public class GeneradorDatosTests
                 Assert.True(p.FechaRegistro > pedidos[i - 1].FechaRegistro); // el reloj fijo no avanza: se suma 1 s
             }
 
-            foreach (Paquete paquete in p.ObtenerPaquetes())
+            foreach (Paquete paquete in p.Paquetes())
             {
                 Assert.Equal($"GUIA-{guia++:D6}", paquete.NumeroGuia);
                 Assert.InRange(paquete.PesoKg, GeneradorDatos.PesoMinimoKg, GeneradorDatos.PesoMaximoKg);
@@ -147,7 +147,7 @@ public class ServiciosDeAplicacionTests
         Assert.Throws<DesbordamientoException>(() => registro.Registrar(Fabrica.Pedido(2)));
 
         Assert.Equal(1, catalogo.Contar);
-        Assert.False(catalogo.IntentarBuscar("GUIA-000002", out _));
+        Assert.False(catalogo.IntentarObtenerPorGuia("GUIA-000002", out _));
         Assert.Equal(1, registro.PedidosRegistrados);
     }
 
@@ -196,7 +196,7 @@ public class ServiciosDeAplicacionTests
             catalogo.Registrar(Fabrica.Paquete(i));
         }
 
-        MetricasCatalogo m = catalogo.ObtenerMetricas();
+        MetricasCatalogo m = catalogo.Metricas();
 
         Assert.Equal(100, m.Paquetes);
         Assert.Equal(256, m.Cubetas); // 100 > 0.75 * 128 = 96, asi que llega a 256

@@ -23,9 +23,11 @@ public static class RedEjemplo
 
     /// <summary>Construye una red nueva (cada llamada devuelve una instancia independiente).</summary>
     /// <returns>La red de ejemplo con 18 nodos.</returns>
-    public static RedLogistica Crear()
-    {
-        NodoDistribucion[] nodos =
+    public static RedLogistica Crear() => new(Nodos(), Conexiones());
+
+    /// <summary>Los 18 nodos: 2 almacenes, 4 centros de acopio y 12 domicilios.</summary>
+    private static NodoDistribucion[] Nodos() =>
+        new NodoDistribucion[]
         {
             new("ALM-01", "Almacen Central Norte", TipoNodo.AlmacenCentral, "25700"),
             new("ALM-02", "Almacen Central Sur", TipoNodo.AlmacenCentral, "25790"),
@@ -47,7 +49,9 @@ public static class RedEjemplo
             new("DOM-12", "Domicilio Periferia (sin acceso)", TipoNodo.Domicilio, "25750"),
         };
 
-        ConexionVial[] conexiones =
+    /// <summary>Calles: troncales de doble sentido, ultima milla y atajos de un solo sentido.</summary>
+    private static ConexionVial[] Conexiones() =>
+        new ConexionVial[]
         {
             // Troncales entre almacenes y centros de acopio (doble sentido)
             new("ALM-01", "ALM-02", 25.0, dobleSentido: true),
@@ -78,7 +82,4 @@ public static class RedEjemplo
             new("DOM-11", "ACO-04", 1.9, dobleSentido: false),
             new("DOM-12", "DOM-11", 2.0, dobleSentido: false),   // DOM-12 solo tiene SALIDA: es inaccesible
         };
-
-        return new RedLogistica(nodos, conexiones);
-    }
 }

@@ -10,16 +10,6 @@ using Logistica.Servicios.Simulacion;
 
 namespace Logistica.Consola;
 
-/// <summary>Tipo de buffer de recepcion elegido al iniciar.</summary>
-public enum TipoBuffer
-{
-    /// <summary>ColaCircular de capacidad fija (con contrapresion).</summary>
-    Estatico = 1,
-
-    /// <summary>ColaEnlazada sin limite.</summary>
-    Dinamico = 2,
-}
-
 /// <summary>
 /// RAIZ DE COMPOSICION: el unico lugar donde se crean y conectan todos los servicios (inyeccion de dependencias a
 /// mano, sin contenedor). Los menus y la demostracion reciben este contexto y solo llaman a los servicios.

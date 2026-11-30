@@ -57,7 +57,7 @@ public sealed class ServicioDespacho
 
     /// <summary>Pedidos ya despachados que esperan ser asignados a un vehiculo.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
-    public int PendientesDeCarga => _pendientesDeCarga.Contar;
+    public int CantidadPendientesDeCarga => _pendientesDeCarga.Contar;
 
     /// <summary>Pedidos descartados porque cambiaron de estado (p. ej. cancelados) mientras esperaban.</summary>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
@@ -146,7 +146,7 @@ public sealed class ServicioDespacho
     /// <summary>Copia de los despachados pendientes de carga, en el orden en que se atenderan.</summary>
     /// <remarks>Tiempo O(p), espacio O(p).</remarks>
     /// <returns>Arreglo nuevo.</returns>
-    public Pedido[] ObtenerPendientesDeCarga() => _pendientesDeCarga.ACopiaArreglo();
+    public Pedido[] PendientesDeCarga() => _pendientesDeCarga.ACopiaArreglo();
 
     /// <summary>Primer despachado pendiente de carga, sin sacarlo.</summary>
     /// <remarks>Tiempo O(1) (mas los que se descarten por haber cambiado de estado fuera del servicio), espacio O(1).</remarks>
@@ -323,7 +323,15 @@ public sealed class ServicioDespacho
             return;
         }
 
-        // Ya se descarto: hay que reinsertarlo de verdad.
+        Reinsertar(pedido, estadoAnterior);
+    }
+
+    /// <summary>
+    /// Reinserta un pedido cancelado que ya se descarto: a la cola de prioridad si estaba EnColaDespacho o al final
+    /// del buffer si estaba Registrado. Si falla, el pedido vuelve a quedar Cancelado. O(log n).
+    /// </summary>
+    private void Reinsertar(Pedido pedido, EstadoPedido estadoAnterior)
+    {
         pedido.CambiarEstadoPorReversion(estadoAnterior);
         try
         {

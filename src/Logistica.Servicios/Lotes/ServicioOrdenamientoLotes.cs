@@ -3,38 +3,6 @@ using Logistica.Estructuras.Ordenamiento;
 
 namespace Logistica.Servicios.Lotes;
 
-/// <summary>Criterio de orden de un lote de paquetes.</summary>
-public enum CriterioOrden
-{
-    /// <summary>Por peso.</summary>
-    Peso = 0,
-
-    /// <summary>Por codigo postal de destino.</summary>
-    CodigoPostal = 1,
-
-    /// <summary>Por urgencia (Express primero).</summary>
-    Urgencia = 2,
-
-    /// <summary>Por urgencia y luego por peso.</summary>
-    UrgenciaLuegoPeso = 3,
-
-    /// <summary>Por numero de guia.</summary>
-    NumeroGuia = 4,
-}
-
-/// <summary>Algoritmo de ordenamiento a usar.</summary>
-public enum AlgoritmoOrden
-{
-    /// <summary>QuickSort de 3 vias (no estable, el mas rapido en promedio).</summary>
-    QuickSort = 0,
-
-    /// <summary>MergeSort (estable).</summary>
-    MergeSort = 1,
-
-    /// <summary>HeapSort (O(n log n) garantizado, O(1) de espacio, no estable).</summary>
-    HeapSort = 2,
-}
-
 /// <summary>Ordena lotes de paquetes con los algoritmos propios de <c>Logistica.Estructuras.Ordenamiento</c>.</summary>
 /// <remarks>Nunca modifica el arreglo recibido: ordena una copia (espacio O(n) adicional).</remarks>
 public static class ServicioOrdenamientoLotes
