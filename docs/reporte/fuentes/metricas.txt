@@ -1,0 +1,9 @@
+Archivos analizados: 163 (src/**/*.cs)
+
+| regla | hallazgos |
+|---|---:|
+| Metodos de mas de 40 lineas | 0 |
+| Tipos de mas de 400 lineas | 0 |
+| Metodos con mas de 4 parametros | 4 |
+| Anidamiento de control de mas de 3 niveles | 0 |
+| Archivos con mas de un tipo publico | 0 |

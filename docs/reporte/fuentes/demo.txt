@@ -1,0 +1,243 @@
+=== DEMOSTRACION - Logistica de envios (semilla 20261129, buffer estatico (ColaCircular, capacidad 50)) ===
+
+--- 1. Recepcion de 30 pedidos (buffer FIFO) ---
+Se generaron y registraron 30 pedidos (sus guias tambien entraron al catalogo). Los primeros 5, en orden de llegada:
+  Folio     1 | Estandar |   24.7 kg | 1 paq. | DOM-10 | Registrado
+  Folio     2 | Estandar |   41.7 kg | 3 paq. | DOM-01 | Registrado
+  Folio     3 | Estandar |   19.1 kg | 2 paq. | DOM-05 | Registrado
+  Folio     4 | Estandar |     50 kg | 2 paq. | DOM-06 | Registrado
+  Folio     5 | Estandar |   58.9 kg | 2 paq. | DOM-03 | Registrado
+Buffer de recepcion: estatico (ColaCircular, capacidad 50)
+Pendientes en buffer: 30
+Pendientes en cola:   0
+Despachados pendientes de carga: 0
+Descartados (cancelados al llegar al frente): 0
+Siguiente a despachar: (cola vacia)
+
+--- 2. Procesar la recepcion (cola de prioridad: monticulo binario) ---
+30 pedidos pasaron del buffer FIFO a la cola de prioridad (Express primero, luego por fecha y folio).
+Buffer de recepcion: estatico (ColaCircular, capacidad 50)
+Pendientes en buffer: 0
+Pendientes en cola:   30
+Despachados pendientes de carga: 0
+Descartados (cancelados al llegar al frente): 0
+Siguiente a despachar: Folio     6 | Express  |   34.3 kg | 1 paq. | DOM-01 | EnColaDespacho
+
+--- 3. Despachar 3 pedidos y deshacer 1 (pila de auditoria) ---
+  Despachado: Folio     6 | Express  |   34.3 kg | 1 paq. | DOM-01 | Despachado
+  Despachado: Folio     8 | Express  |   70.1 kg | 3 paq. | DOM-05 | Despachado
+  Despachado: Folio     9 | Express  |   74.9 kg | 3 paq. | DOM-01 | Despachado
+Deshacer (cima de la pila): Despachar pedido 9 (Express)
+El pedido volvio al frente de la cola: Folio     9 | Express  |   74.9 kg | 3 paq. | DOM-01 | EnColaDespacho
+Pila de deshacer: 2 operacion(es); para rehacer: 1.
+
+--- 4. Buscar una guia: tabla hash contra busqueda secuencial ---
+Se busca GUIA-000063 (la ultima registrada: peor caso para la busqueda secuencial).
+Encontrada: GUIA-000063 (20.9 kg, Estandar, CP 25742)
+  Tabla hash (O(1) promedio):   4.9 us
+  Busqueda secuencial (O(n)):   10.1 us
+  Paquetes: 63 | cubetas: 128 (ocupadas 59) | factor de carga: 0.49
+  Cadena mas larga: 2 | rehashes: 3 | altura del AVL: 6
+
+--- 5. Trazas: rotaciones del AVL (10, 20, 30, 40, 50, 25) y colisiones y rehash de la tabla hash ---
+Insercion de 10, 20, 30, 40, 50, 25 en un AVL (fb = altura izquierda - altura derecha):
+Paso | Clave | Camino         | Rotacion         | Pivote | Altura
+-----+-------+----------------+------------------+--------+-------
+   1 | 10    | (arbol vacio)  | -                | -      |      1
+   2 | 20    | 10             | -                | -      |      2
+   3 | 30    | 10 -> 20       | DD en 10 (fb -2) | 20     |      2
+   4 | 40    | 20 -> 30       | -                | -      |      3
+   5 | 50    | 20 -> 30 -> 40 | DD en 30 (fb -2) | 40     |      3
+   6 | 25    | 20 -> 40 -> 30 | DI en 20 (fb -2) | 30     |      3
+
+Arbol final (clave(fb)), altura 3:
+                      30(0)
+                 /         \
+        20(0)               40(-1)
+      /      \                    \
+ 10(0)         25(0)                50(0)
+
+Insercion de 12 guias con FNV-1a en 8 cubetas (indice = dispersion & (m - 1); rehash al superar n/m = 0.75):
+Paso | Clave       | Dispersion |  m | Indice | Colision | Cadena | Rehash
+-----+-------------+------------+----+--------+----------+--------+----------------------
+   1 | GUIA-000001 | 0xB9FA946B |  8 |      3 | no       |      1 | -
+   2 | GUIA-000002 | 0x47F32530 |  8 |      0 | no       |      1 | -
+   3 | GUIA-000003 | 0x6DF59F99 |  8 |      1 | no       |      1 | -
+   4 | GUIA-000004 | 0x2C0203A6 |  8 |      6 | no       |      1 | -
+   5 | GUIA-000005 | 0x52047E0F |  8 |      7 | no       |      1 | -
+   6 | GUIA-000006 | 0xDFFD0ED4 |  8 |      4 | no       |      1 | -
+   7 | GUIA-000007 | 0x05FF893D | 16 |     13 | no       |      1 | 8 -> 16 (n/m = 0.875)
+   8 | GUIA-000008 | 0xC40BED4A | 16 |     10 | no       |      1 | -
+   9 | GUIA-000009 | 0xEA0E67B3 | 16 |      3 | no       |      1 | -
+  10 | GUIA-000010 | 0x6385BED3 | 16 |      3 | si       |      2 | -
+  11 | GUIA-000011 | 0x3D83446A | 16 |     10 | si       |      2 | -
+  12 | GUIA-000012 | 0x1780CA01 | 16 |      1 | no       |      1 | -
+  GUIA-000007 disparo el rehash 8 -> 16: n/m = 7/8 = 0.875 > 0.75; todas las claves se reubicaron con la mascara 15.
+  GUIA-000010 colisiono en la cubeta 3 (m = 16): entra al inicio de una cadena que queda con 2 claves.
+  GUIA-000011 colisiono en la cubeta 10 (m = 16): entra al inicio de una cadena que queda con 2 claves.
+
+Tabla hash: n = 12, m = 16, factor de carga = 0.75, cadena maxima = 2, rehashes = 1
+[ 0] GUIA-000002 -> ∅
+[ 1] GUIA-000012 -> ∅
+[ 2] ∅
+[ 3] GUIA-000010 -> GUIA-000009 -> ∅
+[ 4] GUIA-000006 -> ∅
+[ 5] ∅
+[ 6] GUIA-000004 -> ∅
+[ 7] ∅
+[ 8] ∅
+[ 9] GUIA-000003 -> ∅
+[10] GUIA-000011 -> GUIA-000008 -> ∅
+[11] GUIA-000001 -> ∅
+[12] ∅
+[13] GUIA-000007 -> ∅
+[14] ∅
+[15] GUIA-000005 -> ∅
+
+--- 6. Asignar la carga a la flota (best-fit en orden de prioridad) ---
+Asignados: 13 | rechazados: 0
+  Folio     6 -> VAN-150 (34.3 kg) [ya despachado]
+  Folio     8 -> VAN-150 (70.1 kg) [ya despachado]
+  Folio     9 -> CAM-200 (74.9 kg)
+  Folio    11 -> CAM-200 (60.8 kg)
+  Folio    14 -> CAM-200 (56.4 kg)
+  Folio    15 -> VAN-150 (42.2 kg)
+  Folio    18 -> CAM-300 (68.3 kg)
+  Folio    20 -> CAM-300 (24.6 kg)
+  Folio    21 -> CAM-300 (19.7 kg)
+  Folio    24 -> CAM-300 (77.5 kg)
+  Folio    25 -> CAM-300 (28.9 kg)
+  Folio    26 -> CAM-300 (34.8 kg)
+  Folio    27 -> CAM-300 (38.5 kg)
+Motivo de detencion: NoCabeEnNingunVehiculo. El pedido 1 (Estandar, 24.7 kg) no cabe ahora en ningun vehiculo; se queda al frente para no ser adelantado.
+  1) VAN-150  [##########] 98%  146.6/150 kg, 3 pedido(s), base ALM-01
+  2) CAM-200  [##########] 96%  192.1/200 kg, 3 pedido(s), base ALM-01
+  3) CAM-300  [##########] 97%  292.3/300 kg, 7 pedido(s), base ALM-01
+
+--- 7. Ruta ALM-01 -> DOM-07 con traza de Dijkstra (grafo) ---
+Dijkstra desde 'ALM-01'
+Paso | Extraido | Dist | Relajaciones
+-----+----------+------+-------------
+   1 | ALM-01   |    0 | ALM-02: inf -> 25 (mejora); ACO-01: inf -> 8.5 (mejora); ACO-02: inf -> 12 (mejora)
+   2 | ACO-01   |  8.5 | ACO-02: 12 -> 14.5 (no); ACO-04: inf -> 26.5 (mejora); DOM-01: inf -> 10.5 (mejora); DOM-02: inf -> 12 (mejora)
+   3 | DOM-01   | 10.5 | DOM-02: 12 -> 11.7 (mejora)
+   4 | DOM-02   | 11.7 | (sin vecinos por visitar)
+   5 | ACO-02   |   12 | ACO-03: inf -> 19.5 (mejora); DOM-03: inf -> 14.8 (mejora); DOM-04: inf -> 16.1 (mejora)
+   6 | DOM-03   | 14.8 | DOM-04: 16.1 -> 15.8 (mejora)
+   7 | DOM-04   | 15.8 | (sin vecinos por visitar)
+   8 | ACO-03   | 19.5 | ALM-02: 25 -> 28.5 (no); ACO-04: 26.5 -> 24.5 (mejora); DOM-05: inf -> 22.5 (mejora); DOM-06: inf -> 21.7 (mejora)
+   9 | DOM-06   | 21.7 | (sin vecinos por visitar)
+  10 | DOM-05   | 22.5 | DOM-07: inf -> 24 (mejora)
+  11 | DOM-07   |   24 | ALM-02: 25 -> 38 (no)
+  12 | ACO-04   | 24.5 | ALM-02: 25 -> 36 (no); DOM-08: inf -> 27.1 (mejora); DOM-09: inf -> 27.8 (mejora)
+  13 | ALM-02   |   25 | (sin vecinos por visitar)
+  14 | DOM-08   | 27.1 | DOM-10: inf -> 27.6 (mejora)
+  15 | DOM-10   | 27.6 | DOM-11: inf -> 28.4 (mejora)
+  16 | DOM-09   | 27.8 | (sin vecinos por visitar)
+  17 | DOM-11   | 28.4 | (sin vecinos por visitar)
+Entradas obsoletas descartadas (eliminacion perezosa): 3
+
+Ruta ALM-01 -> DOM-07: 24.0 km
+   1. ALM-01 (Almacen Central Norte) -> ACO-02 (Acopio Colonia Norte): 12.0 km, acumulado 12.0 km
+   2. ACO-02 (Acopio Colonia Norte) -> ACO-03 (Acopio Zona Industrial): 7.5 km, acumulado 19.5 km
+   3. ACO-03 (Acopio Zona Industrial) -> DOM-05 (Domicilio Industrial 1): 3.0 km, acumulado 22.5 km
+   4. DOM-05 (Domicilio Industrial 1) -> DOM-07 (Domicilio Industrial 3): 1.5 km, acumulado 24.0 km
+
+--- 8. Recorrido de un vehiculo (vecino mas cercano) ---
+Vehiculo con mas pedidos: Vehiculo CAM-300 (292.3/300 kg, 7 pedido(s))
+Paradas: ALM-01 -> DOM-02 -> DOM-03 -> DOM-06 -> DOM-05 -> DOM-10 -> ALM-01
+Recorrido desde ALM-01: 79.7 km
+   1. ALM-01 (Almacen Central Norte) -> ACO-01 (Acopio Zona Centro): 8.5 km, acumulado 8.5 km
+   2. ACO-01 (Acopio Zona Centro) -> DOM-01 (Domicilio Centro 1): 2.0 km, acumulado 10.5 km
+   3. DOM-01 (Domicilio Centro 1) -> DOM-02 (Domicilio Centro 2): 1.2 km, acumulado 11.7 km
+   4. DOM-02 (Domicilio Centro 2) -> DOM-01 (Domicilio Centro 1): 1.2 km, acumulado 12.9 km
+   5. DOM-01 (Domicilio Centro 1) -> ACO-01 (Acopio Zona Centro): 2.0 km, acumulado 14.9 km
+   6. ACO-01 (Acopio Zona Centro) -> ACO-02 (Acopio Colonia Norte): 6.0 km, acumulado 20.9 km
+   7. ACO-02 (Acopio Colonia Norte) -> DOM-03 (Domicilio Norte 1): 2.8 km, acumulado 23.7 km
+   8. DOM-03 (Domicilio Norte 1) -> ACO-02 (Acopio Colonia Norte): 2.8 km, acumulado 26.5 km
+   9. ACO-02 (Acopio Colonia Norte) -> ACO-03 (Acopio Zona Industrial): 7.5 km, acumulado 34.0 km
+  10. ACO-03 (Acopio Zona Industrial) -> DOM-06 (Domicilio Industrial 2): 2.2 km, acumulado 36.2 km
+  11. DOM-06 (Domicilio Industrial 2) -> ACO-03 (Acopio Zona Industrial): 2.2 km, acumulado 38.4 km
+  12. ACO-03 (Acopio Zona Industrial) -> DOM-05 (Domicilio Industrial 1): 3.0 km, acumulado 41.4 km
+  13. DOM-05 (Domicilio Industrial 1) -> ACO-03 (Acopio Zona Industrial): 3.0 km, acumulado 44.4 km
+  14. ACO-03 (Acopio Zona Industrial) -> ACO-04 (Acopio Colonia Sur): 5.0 km, acumulado 49.4 km
+  15. ACO-04 (Acopio Colonia Sur) -> DOM-08 (Domicilio Sur 1): 2.6 km, acumulado 52.0 km
+  16. DOM-08 (Domicilio Sur 1) -> DOM-10 (Domicilio Sur 3): 0.5 km, acumulado 52.5 km
+  17. DOM-10 (Domicilio Sur 3) -> DOM-11 (Domicilio Sur 4): 0.8 km, acumulado 53.3 km
+  18. DOM-11 (Domicilio Sur 4) -> ACO-04 (Acopio Colonia Sur): 1.9 km, acumulado 55.2 km
+  19. ACO-04 (Acopio Colonia Sur) -> ACO-03 (Acopio Zona Industrial): 5.0 km, acumulado 60.2 km
+  20. ACO-03 (Acopio Zona Industrial) -> ACO-02 (Acopio Colonia Norte): 7.5 km, acumulado 67.7 km
+  21. ACO-02 (Acopio Colonia Norte) -> ALM-01 (Almacen Central Norte): 12.0 km, acumulado 79.7 km
+
+--- 9. Reparto del CAM-300: salir a ruta, 2 entregas, 1 entrega fallida y deshacer ---
+CAM-300 sale a ruta con 7 pedido(s): todos pasan de AsignadoAVehiculo a EnRuta.
+Recorrido guardado: ALM-01 -> DOM-02 -> DOM-03 -> DOM-06 -> DOM-05 -> DOM-10 -> ALM-01 (79.7 km)
+  Entregado: Folio    18 | Express  |   68.3 kg | 2 paq. | DOM-10 | Entregado
+  Entregado: Folio    20 | Express  |   24.6 kg | 2 paq. | DOM-03 | Entregado
+  Entrega fallida: Folio    21 | Express  |   19.7 kg | 1 paq. | DOM-05 | Despachado
+  Despachados pendientes de carga: 1 (la fallida entro al frente)
+Deshacer (cima de la pila): Entrega fallida del pedido 21 (vehiculo CAM-300): Domicilio cerrado
+  1) VAN-150  [##########] 98%  146.6/150 kg, 3 pedido(s), base ALM-01
+  2) CAM-200  [##########] 96%  192.1/200 kg, 3 pedido(s), base ALM-01
+  3) CAM-300  [#######---] 66% [EN RUTA]  199.4/300 kg, 5 pedido(s), base ALM-01
+Estado de los 3 pedidos:
+  Folio    18 | Express  |   68.3 kg | 2 paq. | DOM-10 | Entregado
+  Folio    20 | Express  |   24.6 kg | 2 paq. | DOM-03 | Entregado
+  Folio    21 | Express  |   19.7 kg | 1 paq. | DOM-05 | EnRuta
+Entregados: 2 | entregas fallidas: 0 | despachados pendientes de carga: 0
+
+--- 10. Ordenar un lote de 10,000 paquetes por peso (QuickSort) ---
+10,000 paquetes ordenados por peso con QuickSort en 17.73 ms. Los primeros 15:
+   1. GUIA-003174 (0.5 kg, Estandar, CP 25721)
+   2. GUIA-003967 (0.5 kg, Estandar, CP 25711)
+   3. GUIA-000782 (0.5 kg, Estandar, CP 25742)
+   4. GUIA-007862 (0.5 kg, Estandar, CP 25721)
+   5. GUIA-005022 (0.5 kg, Estandar, CP 25744)
+   6. GUIA-001912 (0.5 kg, Express, CP 25743)
+   7. GUIA-000696 (0.5 kg, Estandar, CP 25712)
+   8. GUIA-002379 (0.5 kg, Estandar, CP 25712)
+   9. GUIA-003159 (0.5 kg, Express, CP 25721)
+  10. GUIA-003146 (0.5 kg, Estandar, CP 25712)
+  11. GUIA-003008 (0.5 kg, Express, CP 25732)
+  12. GUIA-007096 (0.5 kg, Estandar, CP 25742)
+  13. GUIA-002393 (0.5 kg, Estandar, CP 25731)
+  14. GUIA-000095 (0.5 kg, Estandar, CP 25731)
+  15. GUIA-004618 (0.5 kg, Express, CP 25732)
+(El lote tiene 2,962 paquetes Express, ~30%.)
+
+--- 11. Casos de borde (excepciones controladas) ---
+> Caso: Ruta ALM-01 -> DOM-12
+  Excepcion controlada [CaminoInexistenteException]: No existe ruta de ALM-01 (Almacen Central Norte) a DOM-12 (Domicilio Periferia (sin acceso)): el destino es inalcanzable en la red.
+  Estructura: Grafo dirigido + Dijkstra: DOM-12 no tiene ninguna arista de entrada, su distancia queda en infinito.
+> Caso: Deshacer sin operaciones
+  Excepcion controlada [EstructuraVaciaException]: No hay operaciones que deshacer.
+  Estructura: Pila (nodos enlazados) de la auditoria vacia: Desapilar no tiene cima.
+> Caso: Despachar con la cola vacia
+  Excepcion controlada [EstructuraVaciaException]: No hay pedidos en la cola de despacho.
+  Estructura: Cola de prioridad (monticulo binario) vacia: no hay raiz que extraer.
+> Caso: Recibir 6 pedidos en un buffer estatico de capacidad 5
+  recibido 31 -> en buffer: 1/5
+  recibido 32 -> en buffer: 2/5
+  recibido 33 -> en buffer: 3/5
+  recibido 34 -> en buffer: 4/5
+  recibido 35 -> en buffer: 5/5
+  Excepcion controlada [DesbordamientoException]: La cola circular esta llena (capacidad 5).
+  Estructura: ColaCircular de arreglo fijo llena: rechaza el elemento (contrapresion) en lugar de crecer.
+> Caso: Buscar la guia GUIA-9999999999
+  Excepcion controlada [ClaveNoEncontradaException]: La guia 'GUIA-9999999999' no esta registrada en el catalogo.
+  Estructura: TablaHash (encadenamiento separado): la cadena de su cubeta no contiene la clave.
+> Caso: Cargar un pedido de 400 kg en una camioneta de 150 kg
+  Excepcion controlada [ReglaDeNegocioException]: El pedido 37 (400 kg) excede la capacidad disponible del vehiculo VAN-DEMO (150 kg de 150).
+  Estructura: Vehiculo (ArregloDinamico de carga): la regla de capacidad rechaza la carga.
+  Con la asignacion automatica (regla 2: nunca cabra -> se rechaza y se continua):
+Asignados: 0 | rechazados: 1
+  Rechazado folio 37: Pesa 400 kg y el vehiculo mas grande carga 150 kg: nunca cabra.
+Motivo de detencion: ColaVacia. Se procesaron todos los pedidos de la cola.
+> Caso: Confirmar la entrega del pedido 38 (AsignadoAVehiculo, vehiculo en base)
+  Excepcion controlada [ReglaDeNegocioException]: El pedido 38 esta AsignadoAVehiculo en el vehiculo VAN-DEMO (EnBase): solo se entregan pedidos EnRuta.
+  Estructura: Maquina de estados (matriz de adyacencia): AsignadoAVehiculo -> Entregado no es una transicion; primero hay que iniciar la ruta.
+> Caso: Cargar un pedido en un vehiculo que ya salio a ruta
+  Excepcion controlada [ReglaDeNegocioException]: El vehiculo VAN-DEMO esta en ruta: no acepta carga hasta regresar a su base.
+  Estructura: Vehiculo (EstadoVehiculo.EnRuta): no acepta carga hasta regresar a su base; la asignacion best-fit lo ignora.
+
+=== Fin de la demostracion ===

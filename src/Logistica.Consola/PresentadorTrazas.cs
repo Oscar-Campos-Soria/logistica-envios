@@ -37,14 +37,8 @@ public static class PresentadorTrazas
     public static void TrazaHash(IConsola consola)
     {
         ArgumentNullException.ThrowIfNull(consola);
-        var guias = new string[GuiasTrazaHash];
-        for (int i = 0; i < guias.Length; i++)
-        {
-            guias[i] = $"GUIA-{i + 1:D6}";
-        }
-
         var tabla = new TablaHash<string, string>(CubetasTrazaHash);
-        PasoTrazaHash[] pasos = TrazaTablaHash.Insertar(tabla, guias);
+        PasoTrazaHash[] pasos = TrazaTablaHash.Insertar(tabla, GuiasDeTraza());
         consola.EscribirColor(
             $"Insercion de {GuiasTrazaHash} guias con FNV-1a en {CubetasTrazaHash} cubetas (indice = dispersion & (m - 1); rehash al superar n/m = 0.75):",
             ColorMensaje.Titulo);
@@ -65,6 +59,19 @@ public static class PresentadorTrazas
 
         consola.EscribirLinea();
         consola.EscribirLinea(tabla.VisualizarCubetas());
+    }
+
+    /// <summary>GUIA-000001 a GUIA-000012: las guias de la traza hash.</summary>
+    /// <returns>Arreglo nuevo.</returns>
+    public static string[] GuiasDeTraza()
+    {
+        var guias = new string[GuiasTrazaHash];
+        for (int i = 0; i < guias.Length; i++)
+        {
+            guias[i] = $"GUIA-{i + 1:D6}";
+        }
+
+        return guias;
     }
 
     private static string Numero(double valor) => valor.ToString("0.###", CultureInfo.InvariantCulture);

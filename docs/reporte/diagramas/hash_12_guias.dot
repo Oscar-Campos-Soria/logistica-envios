@@ -1,0 +1,29 @@
+digraph "Tabla hash, 12 guias" {
+  rankdir=LR;
+  node [fontname="Liberation Sans"];
+  cubetas [shape=record, label="<c0> 0|<c1> 1|<c2> 2 ∅|<c3> 3|<c4> 4|<c5> 5 ∅|<c6> 6|<c7> 7 ∅|<c8> 8 ∅|<c9> 9|<c10> 10|<c11> 11|<c12> 12 ∅|<c13> 13|<c14> 14 ∅|<c15> 15"];
+  "GUIA-000002" [label="GUIA-000002", shape=box];
+  cubetas:c0 -> "GUIA-000002";
+  "GUIA-000012" [label="GUIA-000012", shape=box];
+  cubetas:c1 -> "GUIA-000012";
+  "GUIA-000010" [label="GUIA-000010", shape=box];
+  cubetas:c3 -> "GUIA-000010";
+  "GUIA-000009" [label="GUIA-000009", shape=box];
+  "GUIA-000010" -> "GUIA-000009";
+  "GUIA-000006" [label="GUIA-000006", shape=box];
+  cubetas:c4 -> "GUIA-000006";
+  "GUIA-000004" [label="GUIA-000004", shape=box];
+  cubetas:c6 -> "GUIA-000004";
+  "GUIA-000003" [label="GUIA-000003", shape=box];
+  cubetas:c9 -> "GUIA-000003";
+  "GUIA-000011" [label="GUIA-000011", shape=box];
+  cubetas:c10 -> "GUIA-000011";
+  "GUIA-000008" [label="GUIA-000008", shape=box];
+  "GUIA-000011" -> "GUIA-000008";
+  "GUIA-000001" [label="GUIA-000001", shape=box];
+  cubetas:c11 -> "GUIA-000001";
+  "GUIA-000007" [label="GUIA-000007", shape=box];
+  cubetas:c13 -> "GUIA-000007";
+  "GUIA-000005" [label="GUIA-000005", shape=box];
+  cubetas:c15 -> "GUIA-000005";
+}

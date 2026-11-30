@@ -1,0 +1,9 @@
+digraph "Estados del vehiculo" {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontname="Liberation Sans"];
+  edge [fontname="Liberation Sans", fontsize=9];
+  inicio [shape=point];
+  inicio -> "EnBase";
+  "EnBase" -> "EnRuta" [label="iniciar ruta\n(con al menos un pedido)"];
+  "EnRuta" -> "EnBase" [label="finalizar ruta\n(sin pedidos a bordo)"];
+}

@@ -1,0 +1,23 @@
+digraph "Arquitectura" {
+  rankdir=BT;
+  node [shape=box, style=rounded, fontname="Liberation Sans"];
+  edge [fontname="Liberation Sans"];
+  "Logistica.Benchmark" [label="Logistica.Benchmark\nbanco empirico -> CSV"];
+  "Logistica.Consola" [label="Logistica.Consola\nmenus, demostracion, E/S"];
+  "Logistica.Dominio" [label="Logistica.Dominio\nentidades y maquina de estados"];
+  "Logistica.Estructuras" [label="Logistica.Estructuras\nTDAs genericos desde cero"];
+  "Logistica.Servicios" [label="Logistica.Servicios\ndespacho, catalogo, ruteo,\ncarga, reparto, auditoria"];
+  "Logistica.Tests" [label="Logistica.Tests\npruebas xUnit", style="rounded,dashed"];
+  "Logistica.Benchmark" -> "Logistica.Estructuras";
+  "Logistica.Benchmark" -> "Logistica.Dominio";
+  "Logistica.Benchmark" -> "Logistica.Servicios";
+  "Logistica.Consola" -> "Logistica.Servicios";
+  "Logistica.Dominio" -> "Logistica.Estructuras";
+  "Logistica.Servicios" -> "Logistica.Dominio";
+  "Logistica.Servicios" -> "Logistica.Estructuras";
+  "Logistica.Tests" -> "Logistica.Estructuras" [style=dashed];
+  "Logistica.Tests" -> "Logistica.Dominio" [style=dashed];
+  "Logistica.Tests" -> "Logistica.Servicios" [style=dashed];
+  "Logistica.Tests" -> "Logistica.Consola" [style=dashed];
+  "Logistica.Tests" -> "Logistica.Benchmark" [style=dashed];
+}

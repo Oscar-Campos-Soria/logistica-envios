@@ -1,0 +1,19 @@
+digraph "Estados del pedido" {
+  rankdir=TB;
+  node [shape=box, style=rounded, fontname="Liberation Sans"];
+  edge [fontname="Liberation Sans", fontsize=9];
+  inicio [shape=point];
+  inicio -> "Registrado" [label="recibir"];
+  "Registrado" -> "EnColaDespacho" [label="procesar recepcion"];
+  "Registrado" -> "Cancelado" [label="cancelar"];
+  "EnColaDespacho" -> "Despachado" [label="despachar"];
+  "EnColaDespacho" -> "Cancelado" [label="cancelar"];
+  "Despachado" -> "EnColaDespacho" [label="devolver a la cola"];
+  "Despachado" -> "AsignadoAVehiculo" [label="asignar (best-fit)"];
+  "AsignadoAVehiculo" -> "Despachado" [label="descargar"];
+  "AsignadoAVehiculo" -> "EnRuta" [label="iniciar ruta"];
+  "EnRuta" -> "Despachado" [label="entrega fallida"];
+  "EnRuta" -> "Entregado" [label="confirmar entrega"];
+  "Entregado" [shape=doublecircle];
+  "Cancelado" [shape=doublecircle];
+}

@@ -1,0 +1,46 @@
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "inverso")
+  Mensajes de salida estándar:
+ QuickSort inverso: 1,508,199 comparaciones (cota 3 n log2 n = 4,982,892; 0.908 n log2 n)
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "tresValores")
+  Mensajes de salida estándar:
+ QuickSort tresValores: 299,614 comparaciones (cota 3 n log2 n = 4,982,892; 0.180 n log2 n)
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones(patron: "ordenado")
+  Mensajes de salida estándar:
+ QuickSort ordenado: 1,408,203 comparaciones (cota 3 n log2 n = 4,982,892; 0.848 n log2 n)
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica
+  Mensajes de salida estándar:
+ 1,000,000 ordenados: profundidad 17, 17,065,550 comparaciones
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.EficienciaOrdenamientoTests.TablaDeComparaciones_ParaElReporte
+  Mensajes de salida estándar:
+ Comparaciones con n = 100,000 (n log2 n = 1,660,964)
+ Patron       |    QuickSort |    MergeSort |     HeapSort
+ ----------------------------------------------------------
+ aleatorio    |    2,503,957 |    1,647,488 |    3,020,359
+ ordenado     |    1,408,203 |       99,999 |    3,112,517
+ inverso      |    1,508,199 |    1,221,423 |    2,926,640
+ iguales      |      200,002 |       99,999 |      299,994
+ tresValores  |      299,614 |    1,362,672 |    2,085,265
+ organo       |    6,055,568 |      735,709 |    3,053,431
+  Correctas Logistica.Tests.Estructuras.Ordenamiento.QuickSortTests.Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica
+  Mensajes de salida estándar:
+ Adversario de McIlroy, n = 5,000: 6,267,395 comparaciones (102.0 n log2 n; n^2/4 = 6,250,000); profundidad 2
+  Correctas Logistica.Tests.Estructuras.Grafos.DijkstraTests.Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos
+  Mensajes de salida estándar:
+ Pares (origen, destino) verificados: 253087
+  Correctas Logistica.Tests.Estructuras.Grafos.DijkstraTests.Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX
+  Mensajes de salida estándar:
+ Dijkstra desde 's'
+ Paso | Extraido | Dist | Relajaciones
+ -----+----------+------+-------------
+    1 | s        |    0 | t: inf -> 10 (mejora); y: inf -> 5 (mejora)
+    2 | y        |    5 | t: 10 -> 8 (mejora); x: inf -> 14 (mejora); z: inf -> 7 (mejora)
+    3 | z        |    7 | x: 14 -> 13 (mejora)
+    4 | t        |    8 | x: 13 -> 9 (mejora)
+    5 | x        |    9 | (sin vecinos por visitar)
+ Entradas obsoletas descartadas (eliminacion perezosa): 3
+  Correctas Logistica.Tests.Servicios.EstabilidadMemoriaTests.CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno
+  Mensajes de salida estándar:
+ memoria viva: ciclo 200 = 7,606,648 B, ciclo 2000 = 9,180,112 B, crecimiento = 1,573,464 B
+ por diseno: catalogo 1800 paquetes = 408,504 B; bitacora 7200 entradas = 1,151,232 B
+ residual = 13,728 B (7.6 B/ciclo); un pedido retenido cuesta 128 B -> umbral = 115,200 B
+[xUnit.net 00:00:06.38]   Finished:    Logistica.Tests
