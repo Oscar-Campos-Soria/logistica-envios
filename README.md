@@ -35,9 +35,12 @@ logistica-envios/
 │   │   ├── Contratos/             # IColaPrioridad, IPila, IDiccionario, IGrafo
 │   │   ├── Excepciones/           # EstructuraDatosException y derivadas
 │   │   ├── Lineales/              # ArregloDinamico, ListaEnlazada (+NodoLista), Pila
-│   │   ├── NoLineales/            # ColaPrioridad (monticulo binario minimo); pendiente: Grafo
+│   │   ├── NoLineales/            # ColaPrioridad (monticulo binario minimo)
 │   │   │   ├── Hash/              # TablaHash (encadenamiento separado), FNV-1a, DispersionGenerica (fmix32)
-│   │   │   └── Arboles/           # ArbolAvl (autobalanceado), ArbolBinarioBusqueda (simple, linea base)
+│   │   │   ├── Arboles/           # ArbolAvl (autobalanceado), ArbolBinarioBusqueda (simple, linea base)
+│   │   │   └── Grafos/            # GrafoPonderado (lista de adyacencia)
+│   │   │       └── Algoritmos/    # Dijkstra, ResultadoDijkstra (camino recursivo, hoja de ruta, traza)
+│   │   ├── Busqueda/              # BusquedaSecuencial, BusquedaBinaria (iterativa)
 │   │   └── Ordenamiento/          # QuickSort
 │   ├── Logistica.Dominio/         # Paquete, Cliente, Pedido, NodoDistribucion, ConexionVial, Vehiculo
 │   │   ├── Entidades/
