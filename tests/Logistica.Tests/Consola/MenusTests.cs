@@ -120,6 +120,29 @@ public class MenusTests
     }
 
     [Fact]
+    public void Catalogo_TrazaAvlPorDefectoYPropiaYCubetasHash()
+    {
+        ConsolaFalsa consola = Correr(
+            (c, k, l) => new MenuCatalogo(c, k, l),
+            Contexto(),
+            "5", "",                 // traza AVL con las claves por defecto
+            "5", "7,x", "3,3", "30,10,20", // invalida, repetida y luego valida (caso ID)
+            "6",                     // cubetas de la tabla hash
+            "0");
+
+        Assert.Contains("DD en 10 (fb -2)", consola.Salida);
+        Assert.Contains("DI en 20 (fb -2)", consola.Salida);
+        Assert.Contains("                      30(0)", consola.Salida); // dibujo final de 10,20,30,40,50,25
+        Assert.Contains("'x' no es un entero", consola.Salida);
+        Assert.Contains("La clave 3 esta repetida", consola.Salida);
+        Assert.Contains("ID en 30 (fb +2)", consola.Salida);
+        Assert.Contains("GUIA-000007 disparo el rehash 8 -> 16", consola.Salida);
+        Assert.Contains("GUIA-000010 colisiono en la cubeta 3", consola.Salida);
+        Assert.Contains("Tabla hash: n = 12, m = 16, factor de carga = 0.75, cadena maxima = 2, rehashes = 1", consola.Salida);
+        Assert.Empty(consola.Errores);
+    }
+
+    [Fact]
     public void Flota_VerAsignarYVerCarga()
     {
         ContextoAplicacion contexto = Contexto();

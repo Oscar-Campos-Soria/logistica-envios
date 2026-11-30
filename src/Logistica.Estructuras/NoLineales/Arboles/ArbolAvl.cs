@@ -61,6 +61,15 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
     /// <remarks>Tiempo O(1), espacio O(1).</remarks>
     public bool EstaVacia => _contar == 0;
 
+    /// <summary>Si no es <c>null</c>, recibe cada rotacion (lo usa <see cref="TrazaAvl"/>; <c>null</c> = sin traza).</summary>
+    internal IRegistroRotaciones<TClave>? RegistroRotaciones { get; set; }
+
+    /// <summary>Raiz, para los recorridos de la traza y el dibujo (mismo ensamblado).</summary>
+    internal NodoAvl<TClave, TValor>? Raiz => _raiz;
+
+    /// <summary>Comparador de claves (la traza lo usa para reconstruir el camino de insercion).</summary>
+    internal IComparer<TClave> Comparador => _comparador;
+
     /// <summary>Altura del arbol en niveles (0 si esta vacio, 1 si solo tiene raiz).</summary>
     /// <remarks>Tiempo O(1) (cada nodo guarda su altura), espacio O(1).</remarks>
     public int Altura => BalanceoAvl.AlturaDe(_raiz);
@@ -319,7 +328,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
             return nodo;
         }
 
-        return BalanceoAvl.Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo, RegistroRotaciones);
     }
 
     private NodoAvl<TClave, TValor>? EliminarRecursivo(NodoAvl<TClave, TValor>? nodo, TClave clave, ref bool eliminado)
@@ -344,7 +353,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
             return QuitarNodo(nodo);
         }
 
-        return BalanceoAvl.Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo, RegistroRotaciones);
     }
 
     /// <summary>
@@ -371,7 +380,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         nodo.Clave = sucesor.Clave;
         nodo.Valor = sucesor.Valor;
         nodo.Derecho = EliminarMinimo(nodo.Derecho);
-        return BalanceoAvl.Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo, RegistroRotaciones);
     }
 
     /// <summary>Quita el nodo minimo del subarbol (el sucesor inorden), rebalanceando al regresar.</summary>
@@ -385,7 +394,7 @@ public sealed class ArbolAvl<TClave, TValor> : IDiccionario<TClave, TValor>
         }
 
         nodo.Izquierdo = EliminarMinimo(nodo.Izquierdo);
-        return BalanceoAvl.Balancear(nodo);
+        return BalanceoAvl.Balancear(nodo, RegistroRotaciones);
     }
 
     private NodoAvl<TClave, TValor>? BuscarNodo(TClave clave)

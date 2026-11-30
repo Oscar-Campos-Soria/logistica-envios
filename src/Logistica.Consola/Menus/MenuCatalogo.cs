@@ -1,3 +1,4 @@
+using System.Globalization;
 using Logistica.Consola.EntradaSalida;
 using Logistica.Dominio.Entidades;
 
@@ -18,6 +19,9 @@ public sealed class MenuCatalogo : MenuBase
     {
     }
 
+    /// <summary>Maximo de claves de la traza del AVL.</summary>
+    public const int MaximoClavesTraza = 15;
+
     /// <inheritdoc/>
     public override string Titulo => "Catalogo de guias (almacen)";
 
@@ -28,6 +32,8 @@ public sealed class MenuCatalogo : MenuBase
         ("Listar ordenado por guia (AVL, de 20 en 20)", Listar),
         ("Buscar rango de guias (AVL)", Rango),
         ("Metricas de los indices (tabla hash y altura del AVL)", () => Presentador.Metricas(Consola, Contexto.Catalogo.Metricas())),
+        ("Traza de insercion en el AVL (rotaciones y dibujo)", () => PresentadorTrazas.TrazaAvl(Consola, LeerClavesAvl())),
+        ("Ver cubetas de la tabla hash (traza con colisiones y rehash)", () => PresentadorTrazas.TrazaHash(Consola)),
     };
 
     private void Buscar() => Presentador.CompararBusquedas(Consola, Contexto.Catalogo, Lector.LeerTexto("Numero de guia (p. ej. GUIA-000001)", 15));
@@ -65,5 +71,50 @@ public sealed class MenuCatalogo : MenuBase
         Paquete[] rango = Contexto.Catalogo.BuscarRango(desde, hasta);
         Consola.EscribirColor($"{rango.Length} paquete(s) entre {desde} y {hasta}:", rango.Length == 0 ? ColorMensaje.Aviso : ColorMensaje.Exito);
         Presentador.PrimerosPaquetes(Consola, rango, int.MaxValue);
+    }
+
+    /// <summary>Hasta <see cref="MaximoClavesTraza"/> enteros distintos separados por coma; Enter = claves por defecto.</summary>
+    private int[] LeerClavesAvl()
+    {
+        while (true)
+        {
+            string texto = Lector.LeerTexto(
+                $"Claves enteras separadas por coma, hasta {MaximoClavesTraza} (Enter = {string.Join(",", PresentadorTrazas.ClavesAvlPorDefecto)})",
+                200,
+                permitirVacio: true);
+            if (texto.Length == 0)
+            {
+                return PresentadorTrazas.ClavesAvlPorDefecto;
+            }
+
+            if (IntentarConvertirClaves(texto, out int[] claves, out string error))
+            {
+                return claves;
+            }
+
+            Consola.EscribirColor(error, ColorMensaje.Aviso);
+        }
+    }
+
+    private static bool IntentarConvertirClaves(string texto, out int[] claves, out string error)
+    {
+        string[] partes = texto.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        claves = new int[partes.Length];
+        error = partes.Length == 0 ? "Escriba al menos una clave."
+            : partes.Length > MaximoClavesTraza ? $"A lo mas {MaximoClavesTraza} claves."
+            : string.Empty;
+        for (int i = 0; i < partes.Length && error.Length == 0; i++)
+        {
+            if (!int.TryParse(partes[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out claves[i]))
+            {
+                error = $"'{partes[i]}' no es un entero.";
+            }
+            else if (Array.IndexOf(claves, claves[i], 0, i) >= 0)
+            {
+                error = $"La clave {claves[i]} esta repetida.";
+            }
+        }
+
+        return error.Length == 0;
     }
 }

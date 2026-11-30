@@ -22,12 +22,13 @@ public sealed class GuionDemostracion
         "2. Procesar la recepcion (cola de prioridad: monticulo binario)",
         "3. Despachar 3 pedidos y deshacer 1 (pila de auditoria)",
         "4. Buscar una guia: tabla hash contra busqueda secuencial",
-        "5. Asignar la carga a la flota (best-fit en orden de prioridad)",
-        "6. Ruta ALM-01 -> DOM-07 con traza de Dijkstra (grafo)",
-        "7. Recorrido de un vehiculo (vecino mas cercano)",
-        "8. Reparto del CAM-300: salir a ruta, 2 entregas, 1 entrega fallida y deshacer",
-        "9. Ordenar un lote de 10,000 paquetes por peso (QuickSort)",
-        "10. Casos de borde (excepciones controladas)",
+        "5. Trazas: rotaciones del AVL (10, 20, 30, 40, 50, 25) y colisiones y rehash de la tabla hash",
+        "6. Asignar la carga a la flota (best-fit en orden de prioridad)",
+        "7. Ruta ALM-01 -> DOM-07 con traza de Dijkstra (grafo)",
+        "8. Recorrido de un vehiculo (vecino mas cercano)",
+        "9. Reparto del CAM-300: salir a ruta, 2 entregas, 1 entrega fallida y deshacer",
+        "10. Ordenar un lote de 10,000 paquetes por peso (QuickSort)",
+        "11. Casos de borde (excepciones controladas)",
     };
 
     private const int PedidosDemo = 30;
@@ -54,7 +55,7 @@ public sealed class GuionDemostracion
     public void Ejecutar()
     {
         _consola.EscribirColor($"=== DEMOSTRACION - Logistica de envios (semilla {_contexto.Semilla}, buffer {_contexto.DescripcionBuffer}) ===", ColorMensaje.Titulo);
-        Action[] secciones = { Recepcion, Procesar, DespacharYDeshacer, BuscarGuia, AsignarCarga, Ruta, Recorrido, Reparto, OrdenarLote, _casosBorde.EjecutarTodos };
+        Action[] secciones = { Recepcion, Procesar, DespacharYDeshacer, BuscarGuia, Trazas, AsignarCarga, Ruta, Recorrido, Reparto, OrdenarLote, _casosBorde.EjecutarTodos };
         for (int i = 0; i < secciones.Length; i++)
         {
             Seccion(TitulosSecciones[i], secciones[i]);
@@ -128,6 +129,13 @@ public sealed class GuionDemostracion
         string guia = registro[^1].NumeroGuia; // la ultima registrada: peor caso de la busqueda secuencial
         _consola.EscribirLinea($"Se busca {guia} (la ultima registrada: peor caso para la busqueda secuencial).");
         Presentador.CompararBusquedas(_consola, _contexto.Catalogo, guia);
+    }
+
+    private void Trazas()
+    {
+        PresentadorTrazas.TrazaAvl(_consola, PresentadorTrazas.ClavesAvlPorDefecto);
+        _consola.EscribirLinea();
+        PresentadorTrazas.TrazaHash(_consola);
     }
 
     private void AsignarCarga()

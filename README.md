@@ -161,12 +161,12 @@ La semilla por defecto es `20261129`: con ella la demostracion produce siempre l
 ## Pruebas
 
 ```bash
-dotnet test Logistica.slnx                                       # 953 pruebas xUnit
+dotnet test Logistica.slnx                                       # 980 pruebas xUnit
 dotnet test Logistica.slnx --collect:"XPlat Code Coverage"       # con cobertura (coverlet)
 python3 scripts/cobertura.py                                     # resumen por proyecto del ultimo reporte
 ```
 
-Estado actual: **953 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
+Estado actual: **980 pruebas, 0 fallas**. Cada estructura tiene pruebas de casos de borde (vacia, un elemento,
 duplicados, limites de capacidad y redimensionamiento, entradas invalidas), pruebas de contrato compartidas por las tres
 implementaciones de `IDiccionario`, pruebas de propiedades contra colecciones de .NET (solo en `tests/`), pruebas de
 liberacion de memoria con `WeakReference`, una prueba de estabilidad de 2,000 ciclos de vida de pedidos y el ciclo
@@ -185,6 +185,41 @@ Cobertura (Debug, `scripts/cobertura.py`):
 
 Lo no cubierto es, sobre todo, `ConsolaSistema` (el adaptador a `System.Console`; las pruebas usan una consola falsa)
 y los constructores de excepciones que no se usan con mensaje interno.
+
+## Trazas de algoritmos
+
+Tres trazas paso a paso, visibles en la demostracion (`--demo`, secciones 5 y 7) y en los menus 2 y 4:
+
+| Traza | Codigo | Que muestra | Pruebas |
+|---|---|---|---|
+| Dijkstra | `src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/FormatoTrazaDijkstra.cs` | vertice extraido, distancia y cada relajacion (mejora o no); entradas obsoletas descartadas | `tests/Logistica.Tests/Estructuras/Grafos/DijkstraTests.cs` |
+| AVL | `src/Logistica.Estructuras/NoLineales/Arboles/TrazaAvl.cs`, `src/Logistica.Estructuras/NoLineales/Arboles/DibujoArbol.cs` | camino de cada insercion, nodo desbalanceado, factor que lo disparo, rotacion (II, DD, ID, DI) con su pivote, altura; dibujo final con clave(fb) | `tests/Logistica.Tests/Estructuras/TrazaAvlTests.cs` |
+| Tabla hash | `src/Logistica.Estructuras/NoLineales/Hash/TrazaTablaHash.cs` y `TablaHash.VisualizarCubetas` | dispersion FNV-1a en hexadecimal, indice = dispersion &amp; (m - 1), colision y longitud de cadena, rehash de m a 2m con el n/m que lo provoco; cadenas de cada cubeta | `tests/Logistica.Tests/Estructuras/TrazaTablaHashTests.cs` |
+
+Ejemplo (demo, seccion 5): las claves 10, 20, 30, 40, 50, 25 provocan una DD al insertar 30 (en 10, pivote 20), otra DD
+al insertar 50 (en 30, pivote 40) y una DI al insertar 25 (en 20, pivote 30):
+
+```
+Paso | Clave | Camino         | Rotacion         | Pivote | Altura
+-----+-------+----------------+------------------+--------+-------
+   3 | 30    | 10 -> 20       | DD en 10 (fb -2) | 20     |      2
+   5 | 50    | 20 -> 30 -> 40 | DD en 30 (fb -2) | 40     |      3
+   6 | 25    | 20 -> 40 -> 30 | DI en 20 (fb -2) | 30     |      3
+
+                      30(0)
+                 /         \
+        20(0)               40(-1)
+      /      \                    \
+ 10(0)         25(0)                50(0)
+```
+
+En la tabla hash, `GUIA-000001` a `GUIA-000012` en 8 cubetas: `GUIA-000007` dispara el rehash 8 -&gt; 16
+(n/m = 7/8 = 0.875 &gt; 0.75) y `GUIA-000010` y `GUIA-000011` colisionan en las cubetas 3 y 10.
+
+**Costo cero sin traza.** El AVL avisa de cada rotacion a un `IRegistroRotaciones` opcional
+(`registro?.Registrar(...)`, sin eventos de C#); con `null` no se evaluan los argumentos ni se crea ningun objeto.
+`Agregar_SinTraza_LasRotacionesNoAsignanMemoria` mide con `GC.GetAllocatedBytesForCurrentThread` que insertar con
+cientos de rotaciones asigna lo mismo que sin ninguna, y en Release exactamente un nodo por insercion.
 
 ## Banco de pruebas (benchmark)
 
@@ -254,7 +289,9 @@ Menu principal
 │   ├── 1 Buscar guia ........................ TablaHash O(1) vs busqueda secuencial O(n), con tiempos
 │   ├── 2 Listar ordenado (de 20 en 20) ...... recorrido inorden del AVL
 │   ├── 3 Buscar rango de guias .............. AVL O(log n + k)
-│   └── 4 Metricas ........................... factor de carga, cubetas, cadena maxima, altura del AVL
+│   ├── 4 Metricas ........................... factor de carga, cubetas, cadena maxima, altura del AVL
+│   ├── 5 Traza de insercion en el AVL ....... rotaciones II/DD/ID/DI con pivote + dibujo del arbol (hasta 15 claves)
+│   └── 6 Ver cubetas de la tabla hash ....... traza FNV-1a: indice, colisiones, rehash 8 -> 16 y vista de cubetas
 ├── 3 Flota, carga y reparto
 │   ├── 1 Ver flota .......................... barras de ocupacion [#####-----] y marca [EN RUTA]
 │   ├── 2 Asignar pedidos pendientes ......... best-fit en orden de prioridad, ignora vehiculos en ruta (deshacible)
@@ -298,7 +335,7 @@ Rubrica de Estructura de Datos (100 pts).
 | 2. Ruteo, busqueda y ordenamiento: Dijkstra preciso; busqueda O(log n) u O(1); ordenamiento O(n log n) funcional y eficiente | 25 | Dijkstra: `src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs`, verificado contra el grafo del Cormen (`Calcular_GrafoDeCormen_DistanciasConocidas`, `Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX`) y en la red de ejemplo (`tests/Logistica.Tests/Servicios/RuteoTests.cs`). Busqueda O(1): `TablaHash`; O(log n): `ArbolAvl` y `src/Logistica.Estructuras/Busqueda/BusquedaBinaria.cs` (`Binaria_NumeroDeComparaciones_EsLogaritmico` en `tests/Logistica.Tests/Estructuras/BusquedaTests.cs`). Ordenamiento O(n log n): `src/Logistica.Estructuras/Ordenamiento/QuickSort.cs`, `src/Logistica.Estructuras/Ordenamiento/MergeSort.cs`, `src/Logistica.Estructuras/Ordenamiento/HeapSort.cs` (`tests/Logistica.Tests/Estructuras/Ordenamiento/OrdenamientoContratoTests.cs`, `tests/Logistica.Tests/Estructuras/Ordenamiento/EficienciaOrdenamientoTests.cs`); QuickSort a la par de `Array.Sort` (27.7 contra 28.1 ms con 100,000 paquetes) |
 | 3. Eficiencia y banco de pruebas empirico: 10,000 a 100,000 registros; complejidad teorica con rigor; graficas comparativas de CPU | 20 | Banco: `src/Logistica.Benchmark/` con n = 10,000, 50,000 y 100,000 (Dijkstra hasta V = 50,000); tiempo de CPU del proceso, comparaciones contadas y ajuste c·f(n) por minimos cuadrados con R^2 en `benchmark/resultados/resumen.md`. Complejidad temporal y espacial en el comentario XML de cada estructura y operacion, y en la tabla "Estructuras de datos implementadas". Graficas en `benchmark/graficas/` (`scripts/graficar.py`), incluidas las de este README. Pruebas del banco: `tests/Logistica.Tests/Benchmark/BenchmarkTests.cs` |
 | 4. Calidad del codigo y arquitectura POO: Clean Code, modular, encapsulado, documentado, TDAs; excepciones robustas | 15 | 6 proyectos en capas (diagrama de "Arquitectura"); TDAs como contratos en `src/Logistica.Estructuras/Contratos/`; estado privado y copias defensivas. `scripts/metricas_codigo.py`: 0 metodos de mas de 40 lineas, 0 clases de mas de 400, 1 tipo publico por archivo. SOLID: `IBufferRecepcion`, `IFuncionDispersion`, `IGrafoLectura`, `IReloj`, `IConsola`. Excepciones propias en `src/Logistica.Estructuras/Excepciones/` y `src/Logistica.Dominio/Excepciones/`, probadas en `tests/Logistica.Tests/Estructuras/ExcepcionesTests.cs` y en el menu de casos de borde (`src/Logistica.Consola/Menus/MenuCasosBorde.cs`). Build con 0 advertencias (`TreatWarningsAsErrors`) y CI en `.github/workflows/ci.yml` |
-| 5. Explicacion tecnica en video: memoria dinamica, referencias (punteros en C#) y estructuras | 10 | Ver guion de la demo: `--demo` (`src/Logistica.Consola/Demo/GuionDemostracion.cs`, 10 secciones con semilla fija) |
+| 5. Explicacion tecnica en video: memoria dinamica, referencias (punteros en C#) y estructuras | 10 | Ver guion de la demo: `--demo` (`src/Logistica.Consola/Demo/GuionDemostracion.cs`, 11 secciones con semilla fija, incluidas las trazas de Dijkstra, AVL y tabla hash) |
 
 Fases del proyecto integrador:
 

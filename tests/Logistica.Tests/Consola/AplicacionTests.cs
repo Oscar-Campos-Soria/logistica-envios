@@ -157,37 +157,57 @@ public class AplicacionTests
 public class DemoPendientesDeCargaTests
 {
     [Fact]
-    public void Demo_Seccion5_AsignaLosFolios6Y8DespachadosEnLaSeccion3()
+    public void Demo_Seccion6_AsignaLosFolios6Y8DespachadosEnLaSeccion3()
     {
         var consola = new ConsolaFalsa();
 
         Aplicacion.Ejecutar(new[] { "--demo", "--sin-pausa" }, consola, new RelojFijo(Fabrica.FechaBase));
 
-        string seccion5 = consola.Salida[consola.Salida.IndexOf("--- 5.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 6.", StringComparison.Ordinal)];
-        Assert.Contains("Folio     6 ->", seccion5);
-        Assert.Contains("Folio     8 ->", seccion5);
+        string seccion6 = consola.Salida[consola.Salida.IndexOf("--- 6.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 7.", StringComparison.Ordinal)];
+        Assert.Contains("Folio     6 ->", seccion6);
+        Assert.Contains("Folio     8 ->", seccion6);
     }
 }
 
 public class DemoRepartoTests
 {
     [Fact]
-    public void Demo_Seccion8_Cam300IniciaRutaEntregaDosFallaUnaYDeshaceLaFallida()
+    public void Demo_Seccion9_Cam300IniciaRutaEntregaDosFallaUnaYDeshaceLaFallida()
     {
         var consola = new ConsolaFalsa();
 
         Aplicacion.Ejecutar(new[] { "--demo", "--sin-pausa" }, consola, new RelojFijo(Fabrica.FechaBase));
 
-        string seccion8 = consola.Salida[consola.Salida.IndexOf("--- 8.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 9.", StringComparison.Ordinal)];
-        Assert.Contains("CAM-300 sale a ruta con 7 pedido(s)", seccion8);
-        Assert.Equal(2, seccion8.Split("Entregado: Folio").Length - 1);
-        Assert.Contains("Entrega fallida: Folio", seccion8);
-        Assert.Contains("Deshacer (cima de la pila): Entrega fallida del pedido", seccion8);
-        Assert.Contains("CAM-300  [##", seccion8);
-        Assert.Contains("[EN RUTA]", seccion8);
-        Assert.Contains("5 pedido(s)", seccion8); // 7 - 2 entregados; la fallida se deshizo y sigue a bordo
-        Assert.Contains("Entregados: 2 | entregas fallidas: 0", seccion8);
-        Assert.Equal(10, GuionDemostracion.TitulosSecciones.Length);
+        string seccion9 = consola.Salida[consola.Salida.IndexOf("--- 9.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 10.", StringComparison.Ordinal)];
+        Assert.Contains("CAM-300 sale a ruta con 7 pedido(s)", seccion9);
+        Assert.Equal(2, seccion9.Split("Entregado: Folio").Length - 1);
+        Assert.Contains("Entrega fallida: Folio", seccion9);
+        Assert.Contains("Deshacer (cima de la pila): Entrega fallida del pedido", seccion9);
+        Assert.Contains("CAM-300  [##", seccion9);
+        Assert.Contains("[EN RUTA]", seccion9);
+        Assert.Contains("5 pedido(s)", seccion9); // 7 - 2 entregados; la fallida se deshizo y sigue a bordo
+        Assert.Contains("Entregados: 2 | entregas fallidas: 0", seccion9);
+        Assert.Equal(11, GuionDemostracion.TitulosSecciones.Length);
+    }
+}
+
+public class DemoTrazasTests
+{
+    [Fact]
+    public void Demo_Seccion5_TrazaDelAvlConSusRotacionesYTrazaHashConColisionYRehash()
+    {
+        var consola = new ConsolaFalsa();
+
+        Aplicacion.Ejecutar(new[] { "--demo", "--sin-pausa" }, consola, new RelojFijo(Fabrica.FechaBase));
+
+        string seccion5 = consola.Salida[consola.Salida.IndexOf("--- 5.", StringComparison.Ordinal)..consola.Salida.IndexOf("--- 6.", StringComparison.Ordinal)];
+        Assert.Contains("DD en 10 (fb -2)", seccion5);
+        Assert.Contains("DD en 30 (fb -2)", seccion5);
+        Assert.Contains("DI en 20 (fb -2)", seccion5);
+        Assert.Contains(" 10(0)         25(0)                50(0)", seccion5);
+        Assert.Contains("GUIA-000007 disparo el rehash 8 -> 16", seccion5);
+        Assert.Contains("colisiono en la cubeta", seccion5);
+        Assert.Contains("rehashes = 1", seccion5);
     }
 }
 

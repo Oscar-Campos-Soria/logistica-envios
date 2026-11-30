@@ -401,6 +401,22 @@ public sealed class TablaHash<TClave, TValor> : IDiccionario<TClave, TValor>
         return _dispersion.Dispersar(clave);
     }
 
+    /// <summary>
+    /// Cada cubeta con su indice y su cadena (<c>GUIA-000003 -&gt; GUIA-000011 -&gt; (vacio)</c>, la mas reciente primero),
+    /// con un resumen de n, m, factor de carga, cadena maxima y rehashes. Pensado para tablas pequenas.
+    /// </summary>
+    /// <remarks>Tiempo O(n + m), espacio O(n + min(m, maxCubetas)) del texto.</remarks>
+    /// <param name="maxCubetas">Cubetas que se muestran como maximo; las demas se resumen en una linea.</param>
+    /// <returns>El texto.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Si <paramref name="maxCubetas"/> no es positivo.</exception>
+    public string VisualizarCubetas(int maxCubetas = 32) => VisualizacionCubetas.Formatear(this, maxCubetas);
+
+    /// <summary>Dispersion que usa la tabla para <paramref name="clave"/> (para la traza). O(longitud de la clave).</summary>
+    internal uint DispersionDe(TClave clave) => Dispersar(clave);
+
+    /// <summary>Primer nodo de la cadena de la cubeta <paramref name="indice"/>; <c>null</c> si esta vacia. O(1).</summary>
+    internal NodoHash<TClave, TValor>? PrimeroDeCubeta(int indice) => _cubetas[indice];
+
     private void VerificarVersion(int versionInicial)
     {
         if (versionInicial != _version)
