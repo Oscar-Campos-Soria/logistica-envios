@@ -119,8 +119,8 @@ nunca se libera: es una fuga lógica de memoria. Por eso:
 
 | Configuración | Crecimiento (ciclos 200 a 2,000) | Retenido por diseño | Residual | Residual por ciclo | Umbral |
 |-------|--------:|----------:|-------:|-------:|----------:|
-| Debug | 1,573,464 B | 408,504 + 1,151,232 B | 13,728 B | 7.6 B | 115,200 B (64 B/ciclo) |
-| Release | 1,551,984 B | 409,040 + 1,151,232 B | −8,288 B | −4.6 B | 115,200 B (64 B/ciclo) |
+| Debug | 1,573,488 B | 408,456 + 1,151,232 B | 13,800 B | 7.7 B | 122,400 B (68 B/ciclo) |
+| Release | 1,554,384 B | 408,504 + 1,151,232 B | −5,352 B | −3.0 B | 115,200 B (64 B/ciclo) |
 
 : Prueba de estabilidad de memoria en 2,000 ciclos de vida de pedidos. {#tbl:estabilidad}
 
@@ -583,9 +583,31 @@ No todos los resultados siguen la teoría al pie de la letra. Se presentan sin o
    una vez). La cota teórica es de peor caso o de caso promedio; las optimizaciones aprovechan estructura de la entrada
    que esa cota no supone.
 
+## Pruebas de escritorio
+
+La Fase 3 de la guía pide validar el módulo con pruebas de escritorio. Se hicieron tres, en el formato clásico: paso,
+operación, estado de la estructura, variables clave, resultado esperado a mano y resultado obtenido por el programa.
+
+**Cómo se obtuvieron los dos resultados.** Lo esperado se calculó a mano antes de ejecutar el programa y está en
+`docs/reporte/datos/escritorio_esperado.json`. Lo obtenido NO se escribió a mano: la opción `--exportar-diagramas`
+ejecuta el código real (`src/Logistica.Consola/Diagramas/PruebasEscritorio.cs`) y escribe
+`docs/reporte/diagramas/pruebas_escritorio.json`. Para la cola de prioridad toma la traza de `TrazaColaPrioridad`, para
+las pilas usa `ServicioAuditoria` y para el buffer las casillas internas de `ColaCircular`. Después,
+`scripts/reporte/pruebas_escritorio.py` compara ambos paso por paso y el generador se detiene si alguno difiere. En esta
+generación coinciden las 44 filas<!-- fuente: salida de scripts/reporte/pruebas_escritorio.py -->.
+
+El caso de la cola de prioridad mezcla Express y Estándar con horas distintas. El orden esperado es el de la clave de
+despacho: primero Express y, a igual prioridad, la hora más temprana. Por eso los tres desencolar devuelven los Express
+2, 4 y 6 en su orden de llegada, aunque llegaron intercalados con los Estándar. En la pila se ve que una operación nueva
+vacía la pila de rehacer (paso 8). En la cola circular, el índice final da la vuelta a la casilla 0 al llenarse y los
+pedidos P6 y P7 ocupan las casillas 0 y 1 que liberaron P1 y P2. Un sexto pedido con la cola llena lanza
+`DesbordamientoException` sin modificar nada.
+
+<!-- incluir: generado/pruebas_escritorio.md -->
+
 ## Verificación de las estructuras
 
-La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 1057 pruebas, todas
+La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 1063 pruebas, todas
 correctas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->. Cada estructura tiene pruebas de casos de borde: estructura
 vacía, un elemento, duplicados, límites de capacidad y redimensionamiento, y entradas inválidas. La nomenclatura sigue
 el formato `Metodo_Escenario_ResultadoEsperado`. La @tbl:cobertura muestra la cobertura medida con coverlet.

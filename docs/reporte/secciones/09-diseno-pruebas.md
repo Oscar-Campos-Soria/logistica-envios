@@ -3,8 +3,8 @@
 ## Estrategia
 
 La verificación sigue una pirámide: muchas pruebas unitarias rápidas en la base y menos pruebas, más costosas, en los
-niveles superiores. Las 1057 pruebas de esta generación (todas correctas) se reparten por área así: 582 de
-estructuras, 184 de dominio, 171 de servicios, 69 de consola, 31 de la versión web, 19 del banco de pruebas y 1 de
+niveles superiores. Las 1063 pruebas de esta generación (todas correctas) se reparten por área así: 584 de
+estructuras, 184 de dominio, 171 de servicios, 73 de consola, 31 de la versión web, 19 del banco de pruebas y 1 de
 humo<!-- fuente: docs/reporte/fuentes/resultados_pruebas.tsv y pruebas.txt -->. Los niveles son:
 
 1. **Unitarias:** cada estructura y cada operación pública, incluidos sus casos de borde (vacía, un elemento,
@@ -23,10 +23,11 @@ humo<!-- fuente: docs/reporte/fuentes/resultados_pruebas.tsv y pruebas.txt -->. 
 6. **De archivos estáticos:** `ArchivosEstaticosTests` (12 ejecuciones) comprueba que `index.html`, los módulos
    JavaScript y la hoja de estilos se sirven con su tipo de contenido y que ningún archivo de `wwwroot` contiene
    direcciones `http(s)://` ni recursos de otro origen<!-- fuente: docs/reporte/fuentes/resultados_pruebas.tsv -->.
-7. **De mutación («meter un error»):** se introducen errores a propósito y se exige que alguna prueba falle; los 12 casos
-   registrados están en `docs/reporte/fuentes/mutaciones.md`, incluido el candado de la sesión web.
+7. **De mutación («meter un error»):** se introducen errores a propósito y se exige que alguna prueba falle; los 13 casos
+   registrados están en `docs/reporte/fuentes/mutaciones.md`, incluidos el candado de la sesión web y una casilla sin
+   limpiar en la cola circular, que detecta la prueba de escritorio.
 8. **De memoria:** `WeakReference` para comprobar que las estructuras no retienen objetos, y 2,000 ciclos de vida de
-   pedidos con un residual de 7.6 B por ciclo en Debug y −4.6 B en Release, frente a un umbral de 64
+   pedidos con un residual de 7.7 B por ciclo en Debug y −3.0 B en Release, frente a umbrales de 68 y 64
    B<!-- fuente: docs/reporte/fuentes/salidas_pruebas_debug.txt y salidas_pruebas_release.txt -->.
 9. **De estrés y rendimiento:** 29 ejecuciones con 100,000 elementos (AVL, tabla hash, búsquedas y los tres
    ordenamientos con varios patrones) y QuickSort con un millón de elementos sin desbordar la pila; las mediciones de
@@ -61,8 +62,8 @@ se indica cuántos pasaron.
 
 ## Resultados
 
-- **Total:** 1057 pruebas, 0 fallidas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->.
-- **Cobertura:** 96.6 % de líneas y 93.3 % de ramas en total; la capa web tiene 97.5 % de líneas y 87.5 % de ramas
+- **Total:** 1063 pruebas, 0 fallidas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->.
+- **Cobertura:** 96.7 % de líneas y 93.3 % de ramas en total; la capa web tiene 97.5 % de líneas y 87.5 % de ramas
   (@tbl:cobertura)<!-- fuente: docs/reporte/fuentes/cobertura.txt -->.
 - **Estrés:** las 29 ejecuciones con 100,000 elementos pasan, y QuickSort ordena un millón de elementos ya ordenados o en
   orden inverso con profundidad de recursión logarítmica<!-- fuente: docs/reporte/fuentes/resultados_pruebas.tsv -->.

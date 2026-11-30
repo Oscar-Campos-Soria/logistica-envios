@@ -7,6 +7,7 @@ Convenciones en las secciones (docs/reporte/secciones/NN-nombre.md):
   - tabla:       linea de pie despues de la tabla:  : Pie de la tabla. {#tbl:id}
   - referencias: @fig:id -> "Figura N", @tbl:id -> "Tabla N" (un id desconocido es error).
   - inclusion:   <!-- incluir: generado/complejidad.md -->  (ruta relativa a docs/reporte)
+  - video:       {{video_url}} -> enlace de datos.json ("video_url") o "[enlace pendiente]" si esta vacio
 Uso: python3 scripts/reporte/preparar.py <docs/reporte> <logo.png> <salida.md>
 """
 
@@ -20,6 +21,12 @@ RE_FIGURA = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)\{#fig:([\w-]+)([^}]*)\}")
 RE_TABLA = re.compile(r"^: (.*?)[ \t]*\{#tbl:([\w-]+)\}[ \t]*$", re.M)
 RE_REFERENCIA = re.compile(r"@(fig|tbl):([\w-]+)")
 RE_INCLUIR = re.compile(r"^<!-- incluir: (\S+) -->$", re.M)
+
+
+def texto_video(datos):
+    """Enlace del video demostrativo desde datos.json ("video_url"); mientras este vacio, "[enlace pendiente]"."""
+    url = datos.get("video_url", "").strip()
+    return f"<{url}>" if url else "[enlace pendiente]"
 
 
 def yaml(texto):
@@ -108,6 +115,7 @@ def main():
             return archivo.read().strip()
 
     cuerpo = RE_INCLUIR.sub(incluir, cuerpo)
+    cuerpo = cuerpo.replace("{{video_url}}", texto_video(datos))
     cuerpo = listas_holgadas(cuerpo)
     cuerpo, figuras, tablas = numerar(cuerpo)
     with open(salida, "w", encoding="utf-8") as archivo:

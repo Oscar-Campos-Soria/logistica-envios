@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comprueba que todo lo que citan los datos del reporte existe de verdad:
 
-  - docs/reporte/datos/requerimientos.json (RF y RNF), riesgos.json y casos_prueba.json;
+  - docs/reporte/datos/requerimientos.json (RF y RNF), riesgos.json, casos_prueba.json y anexo_cumplimiento.json;
   - archivos (rutas relativas a la raiz del repositorio);
   - pruebas: "Clase.Metodo" (o solo "Metodo"), buscadas en tests/**/*.cs como metodos publicos de esa clase;
   - endpoints: "METODO /ruta", tal como se registran en src/Logistica.Web/Api (MapGroup + MapGet/MapPost);
@@ -103,7 +103,8 @@ def revisar(origen, elemento, indice, rutas, faltantes, conteo):
 def main():
     indice, rutas = indice_pruebas(), endpoints()
     faltantes, conteo = [], {"archivos": 0, "pruebas": 0, "endpoints": 0, "commits": 0}
-    fuentes = (("requerimientos.json", ("funcionales", "no_funcionales")), ("riesgos.json", ("riesgos",)), ("casos_prueba.json", ("casos",)))
+    fuentes = (("requerimientos.json", ("funcionales", "no_funcionales")), ("riesgos.json", ("riesgos",)), ("casos_prueba.json", ("casos",)),
+                ("anexo_cumplimiento.json", ("elementos",)))
     elementos = 0
     for nombre, claves in fuentes:
         with open(os.path.join(DATOS, nombre), encoding="utf-8") as archivo:

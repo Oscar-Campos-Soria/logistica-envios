@@ -59,6 +59,18 @@ public sealed class ColaCircular<T> : ICola<T>
     /// <remarks>Tiempo O(1), espacio O(1). Sirve para dibujar el anillo; no cambia el comportamiento FIFO.</remarks>
     public int IndiceFrente => _frente;
 
+    /// <summary>Indice de la casilla donde se escribira el siguiente elemento: (frente + contar) mod capacidad.</summary>
+    /// <remarks>Tiempo O(1), espacio O(1).</remarks>
+    public int IndiceFinal => _final;
+
+    /// <summary>
+    /// Copia de las casillas internas en su posicion real (para trazas y pruebas de escritorio); las casillas libres
+    /// valen <c>default</c> porque se limpian al desencolar.
+    /// </summary>
+    /// <remarks>Tiempo O(capacidad), espacio O(capacidad).</remarks>
+    /// <returns>Arreglo nuevo del tamano de la capacidad.</returns>
+    public T[] Casillas() => (T[])_elementos.Clone();
+
     /// <summary>Escribe el elemento en <c>_final</c> y avanza <c>_final</c> de forma circular.</summary>
     /// <remarks>Tiempo O(1), espacio O(1) (no reserva memoria).</remarks>
     /// <param name="elemento">Elemento a encolar.</param>

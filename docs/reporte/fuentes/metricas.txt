@@ -1,4 +1,4 @@
-Archivos analizados: 233 (src/**/*.cs)
+Archivos analizados: 234 (src/**/*.cs)
 
 | regla | hallazgos |
 |---|---:|

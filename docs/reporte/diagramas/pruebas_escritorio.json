@@ -1,0 +1,680 @@
+{
+  "monticulo": {
+    "pedidos": [
+      {
+        "folio": 1,
+        "prioridad": "Estandar",
+        "hora": "08:00"
+      },
+      {
+        "folio": 2,
+        "prioridad": "Express",
+        "hora": "08:05"
+      },
+      {
+        "folio": 3,
+        "prioridad": "Estandar",
+        "hora": "08:10"
+      },
+      {
+        "folio": 4,
+        "prioridad": "Express",
+        "hora": "08:15"
+      },
+      {
+        "folio": 5,
+        "prioridad": "Estandar",
+        "hora": "08:20"
+      },
+      {
+        "folio": 6,
+        "prioridad": "Express",
+        "hora": "08:25"
+      }
+    ],
+    "operaciones": [
+      {
+        "operacion": "Encolar",
+        "folio": 1,
+        "pasos": [],
+        "final": [
+          1
+        ]
+      },
+      {
+        "operacion": "Encolar",
+        "folio": 2,
+        "pasos": [
+          {
+            "tipo": "Comparar",
+            "i": 1,
+            "j": 0,
+            "arreglo": [
+              1,
+              2
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 1,
+            "j": 0,
+            "arreglo": [
+              2,
+              1
+            ]
+          }
+        ],
+        "final": [
+          2,
+          1
+        ]
+      },
+      {
+        "operacion": "Encolar",
+        "folio": 3,
+        "pasos": [
+          {
+            "tipo": "Comparar",
+            "i": 2,
+            "j": 0,
+            "arreglo": [
+              2,
+              1,
+              3
+            ]
+          }
+        ],
+        "final": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "operacion": "Encolar",
+        "folio": 4,
+        "pasos": [
+          {
+            "tipo": "Comparar",
+            "i": 3,
+            "j": 1,
+            "arreglo": [
+              2,
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 3,
+            "j": 1,
+            "arreglo": [
+              2,
+              4,
+              3,
+              1
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 1,
+            "j": 0,
+            "arreglo": [
+              2,
+              4,
+              3,
+              1
+            ]
+          }
+        ],
+        "final": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "operacion": "Encolar",
+        "folio": 5,
+        "pasos": [
+          {
+            "tipo": "Comparar",
+            "i": 4,
+            "j": 1,
+            "arreglo": [
+              2,
+              4,
+              3,
+              1,
+              5
+            ]
+          }
+        ],
+        "final": [
+          2,
+          4,
+          3,
+          1,
+          5
+        ]
+      },
+      {
+        "operacion": "Encolar",
+        "folio": 6,
+        "pasos": [
+          {
+            "tipo": "Comparar",
+            "i": 5,
+            "j": 2,
+            "arreglo": [
+              2,
+              4,
+              3,
+              1,
+              5,
+              6
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 5,
+            "j": 2,
+            "arreglo": [
+              2,
+              4,
+              6,
+              1,
+              5,
+              3
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 2,
+            "j": 0,
+            "arreglo": [
+              2,
+              4,
+              6,
+              1,
+              5,
+              3
+            ]
+          }
+        ],
+        "final": [
+          2,
+          4,
+          6,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "operacion": "Desencolar",
+        "folio": 2,
+        "pasos": [
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 5,
+            "arreglo": [
+              3,
+              4,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 2,
+            "j": 1,
+            "arreglo": [
+              3,
+              4,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 0,
+            "j": 1,
+            "arreglo": [
+              3,
+              4,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 1,
+            "arreglo": [
+              4,
+              3,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 4,
+            "j": 3,
+            "arreglo": [
+              4,
+              3,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 1,
+            "j": 3,
+            "arreglo": [
+              4,
+              3,
+              6,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 1,
+            "j": 3,
+            "arreglo": [
+              4,
+              1,
+              6,
+              3,
+              5
+            ]
+          }
+        ],
+        "final": [
+          4,
+          1,
+          6,
+          3,
+          5
+        ],
+        "resultado": 2
+      },
+      {
+        "operacion": "Desencolar",
+        "folio": 4,
+        "pasos": [
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 4,
+            "arreglo": [
+              5,
+              1,
+              6,
+              3
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 2,
+            "j": 1,
+            "arreglo": [
+              5,
+              1,
+              6,
+              3
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 0,
+            "j": 2,
+            "arreglo": [
+              5,
+              1,
+              6,
+              3
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 2,
+            "arreglo": [
+              6,
+              1,
+              5,
+              3
+            ]
+          }
+        ],
+        "final": [
+          6,
+          1,
+          5,
+          3
+        ],
+        "resultado": 4
+      },
+      {
+        "operacion": "Desencolar",
+        "folio": 6,
+        "pasos": [
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 3,
+            "arreglo": [
+              3,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 2,
+            "j": 1,
+            "arreglo": [
+              3,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Comparar",
+            "i": 0,
+            "j": 1,
+            "arreglo": [
+              3,
+              1,
+              5
+            ]
+          },
+          {
+            "tipo": "Intercambiar",
+            "i": 0,
+            "j": 1,
+            "arreglo": [
+              1,
+              3,
+              5
+            ]
+          }
+        ],
+        "final": [
+          1,
+          3,
+          5
+        ],
+        "resultado": 6
+      }
+    ]
+  },
+  "pila": [
+    {
+      "paso": 1,
+      "operacion": "Ejecutar A",
+      "resultado": "",
+      "cima": "A",
+      "deshacer": [
+        "A"
+      ],
+      "rehacer": []
+    },
+    {
+      "paso": 2,
+      "operacion": "Ejecutar B",
+      "resultado": "",
+      "cima": "B",
+      "deshacer": [
+        "B",
+        "A"
+      ],
+      "rehacer": []
+    },
+    {
+      "paso": 3,
+      "operacion": "Ejecutar C",
+      "resultado": "",
+      "cima": "C",
+      "deshacer": [
+        "C",
+        "B",
+        "A"
+      ],
+      "rehacer": []
+    },
+    {
+      "paso": 4,
+      "operacion": "Ejecutar D",
+      "resultado": "",
+      "cima": "D",
+      "deshacer": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "rehacer": []
+    },
+    {
+      "paso": 5,
+      "operacion": "Deshacer",
+      "resultado": "D",
+      "cima": "C",
+      "deshacer": [
+        "C",
+        "B",
+        "A"
+      ],
+      "rehacer": [
+        "D"
+      ]
+    },
+    {
+      "paso": 6,
+      "operacion": "Deshacer",
+      "resultado": "C",
+      "cima": "B",
+      "deshacer": [
+        "B",
+        "A"
+      ],
+      "rehacer": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "paso": 7,
+      "operacion": "Rehacer",
+      "resultado": "C",
+      "cima": "C",
+      "deshacer": [
+        "C",
+        "B",
+        "A"
+      ],
+      "rehacer": [
+        "D"
+      ]
+    },
+    {
+      "paso": 8,
+      "operacion": "Ejecutar E (nueva)",
+      "resultado": "",
+      "cima": "E",
+      "deshacer": [
+        "E",
+        "C",
+        "B",
+        "A"
+      ],
+      "rehacer": []
+    }
+  ],
+  "cola": [
+    {
+      "paso": 1,
+      "operacion": "Encolar P1",
+      "resultado": "ok",
+      "arreglo": [
+        "P1",
+        null,
+        null,
+        null,
+        null
+      ],
+      "frente": 0,
+      "final": 1,
+      "contar": 1
+    },
+    {
+      "paso": 2,
+      "operacion": "Encolar P2",
+      "resultado": "ok",
+      "arreglo": [
+        "P1",
+        "P2",
+        null,
+        null,
+        null
+      ],
+      "frente": 0,
+      "final": 2,
+      "contar": 2
+    },
+    {
+      "paso": 3,
+      "operacion": "Encolar P3",
+      "resultado": "ok",
+      "arreglo": [
+        "P1",
+        "P2",
+        "P3",
+        null,
+        null
+      ],
+      "frente": 0,
+      "final": 3,
+      "contar": 3
+    },
+    {
+      "paso": 4,
+      "operacion": "Encolar P4",
+      "resultado": "ok",
+      "arreglo": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        null
+      ],
+      "frente": 0,
+      "final": 4,
+      "contar": 4
+    },
+    {
+      "paso": 5,
+      "operacion": "Encolar P5",
+      "resultado": "ok",
+      "arreglo": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 0,
+      "final": 0,
+      "contar": 5
+    },
+    {
+      "paso": 6,
+      "operacion": "Desencolar",
+      "resultado": "P1",
+      "arreglo": [
+        null,
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 1,
+      "final": 0,
+      "contar": 4
+    },
+    {
+      "paso": 7,
+      "operacion": "Desencolar",
+      "resultado": "P2",
+      "arreglo": [
+        null,
+        null,
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 2,
+      "final": 0,
+      "contar": 3
+    },
+    {
+      "paso": 8,
+      "operacion": "Encolar P6",
+      "resultado": "ok",
+      "arreglo": [
+        "P6",
+        null,
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 2,
+      "final": 1,
+      "contar": 4
+    },
+    {
+      "paso": 9,
+      "operacion": "Encolar P7",
+      "resultado": "ok",
+      "arreglo": [
+        "P6",
+        "P7",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 2,
+      "final": 2,
+      "contar": 5
+    },
+    {
+      "paso": 10,
+      "operacion": "Encolar P8",
+      "resultado": "DesbordamientoException",
+      "arreglo": [
+        "P6",
+        "P7",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "frente": 2,
+      "final": 2,
+      "contar": 5
+    }
+  ]
+}

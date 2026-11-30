@@ -59,6 +59,8 @@
 | `EstaVacia` | Tiempo O(1), espacio O(1). |
 | `EstaLlena` | Tiempo O(1), espacio O(1). |
 | `IndiceFrente` | Tiempo O(1), espacio O(1). Sirve para dibujar el anillo; no cambia el comportamiento FIFO. |
+| `IndiceFinal` | Tiempo O(1), espacio O(1). |
+| `Casillas` | Tiempo O(capacidad), espacio O(capacidad). |
 | `Encolar` | Tiempo O(1), espacio O(1) (no reserva memoria). |
 | `Desencolar` | Tiempo O(1), espacio O(1). |
 | `IntentarDesencolar` | Tiempo O(1), espacio O(1). |

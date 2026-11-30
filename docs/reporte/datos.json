@@ -1,5 +1,5 @@
 {
-  "materia": "Estructura de Datos",
+  "materia": "Proyecto Integrador: Estructura de Datos (AED-1026) e Ingeniería de Software (IFE-1015)",
   "alumno": "Oscar Uriel Campos Soria",
   "matricula": "I22050324",
   "institucion": "Instituto Tecnológico Superior de Monclova (TecNM campus Monclova)",
@@ -7,5 +7,6 @@
   "profesor": "Rubén Miguel Riojas Rodríguez",
   "lugar": "Monclova, Coahuila",
   "fecha_entrega": "2 de diciembre de 2026",
-  "titulo": "Plataforma de administración de envíos, almacén, despacho priorizado y ruteo óptimo"
+  "titulo": "Plataforma de administración de envíos, almacén, despacho priorizado y ruteo óptimo",
+  "video_url": ""
 }

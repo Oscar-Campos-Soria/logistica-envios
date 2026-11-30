@@ -10,15 +10,16 @@ dos integrantes con roles complementarios; en este caso un solo alumno asumió a
 - **Rol B, ingeniería de software:** dominio, servicios, consola y web, pruebas de integración, CI y documentación.
 
 La @tbl:actividades reparte las actividades por fase y rol, y la @tbl:plan-real muestra las dependencias y el hito
-(entregable) de cada fase. Las dependencias siguen la arquitectura por capas: los servicios de las fases 3 a 5 requieren
+(entregable) de cada fase. Las dos columnas de responsabilidades de la @tbl:actividades están asignadas al mismo
+alumno. Las dependencias siguen la arquitectura por capas: los servicios de las fases 3 a 5 requieren
 las estructuras de la fase 2, la red (fase 5) requiere también el despacho (fase 3) y el cierre (fase 7) requiere todas.
 
 ## Ejecución real
 
 Las fechas reales se tomaron de `git log --date=iso`. Cada fase se asocia a sus commits y cada commit cubre el intervalo
 desde el commit anterior del repositorio hasta el propio; el primer commit no tiene anterior, así que su intervalo es
-solo el instante del commit. Los 16 commits van del 29 de noviembre de 2026 a las 17:37 al 30 de noviembre a las 12:56,
-es decir, 19.3 horas de calendario<!-- fuente: salida de scripts/reporte/gantt.py (git log) -->.
+solo el instante del commit. Los 17 commits van del 29 de noviembre de 2026 a las 17:37 al 30 de noviembre a las 17:03,
+es decir, 23.4 horas de calendario<!-- fuente: salida de scripts/reporte/gantt.py (git log) -->.
 
 <!-- incluir: generado/cronograma.md -->
 
@@ -40,9 +41,9 @@ El plan y la ejecución difieren de forma notable (@fig:gantt):
    capa. El reparto (fase 5) se terminó después, a las 00:07 del 30 de noviembre.
 4. **Fase no planeada.** La versión web (W1 y W2) se agregó al final, del 30 de noviembre a las 11:15 al mismo día a
    las 12:56, sin cambiar la lógica de los servicios<!-- fuente: salida de scripts/reporte/gantt.py -->.
-5. **Cierre en curso.** Este bloque de Ingeniería de Software se redactó después del último commit y
-   aún no tiene commit al generar este documento, de modo que la fase 7 real se extiende más allá de lo que muestra la
-   gráfica.
+5. **Cierre en curso.** El bloque de Ingeniería de Software quedó en el commit `1ce8045` (30 de noviembre a las 17:03).
+   La revisión final contra la guía oficial (pruebas de escritorio y Anexo A) se hizo después y aún no tiene commit al
+   generar este documento, de modo que la fase 7 real se extiende más allá de lo que muestra la gráfica.
 
 ## Presupuesto de tiempo
 

@@ -18,6 +18,7 @@ revirtió el cambio (las pruebas completas volvieron a pasar). Este archivo es l
 | 10 | W2 | `src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs`: la lista de relajaciones se creaba aunque no se pidiera la traza | `EstadosTrazaDijkstraTests.Calcular_SinTraza_NoAsignaMemoriaPorPaso` | `Con error Logistica.Tests.Estructuras.Grafos.EstadosTrazaDijkstraTests.Calcular_SinTraza_NoAsignaMemoriaPorPaso` |
 | 11 | W2 | `src/Logistica.Web/Api/ManejadorExcepciones.cs`: `CaminoInexistenteException` mapeada a 404 en lugar de 409 | `ApiRedFlotaTests.Calcular_ErroresComoProblemDetails` | `Con error! - Con error: 1, Superado: 30` |
 | 12 | W2 | `src/Logistica.Web/Red/DisposicionRed.cs`: ALM-02 movido a (600, 600) | `DisposicionRedTests.Todas_NingunaCalleSeCruzaConOtra` | `Collection: ["ALM-01-ALM-02 x ACO-02-DOM-04", "ALM-01-ALM-02 x ACO-03-DOM-05", ...]` |
+| 13 | 10c | `src/Logistica.Estructuras/Lineales/ColaCircular.cs`: en `Retirar` se comento `_elementos[_frente] = default!;` (la casilla liberada conserva el pedido) | `scripts/reporte/pruebas_escritorio.py` (prueba de escritorio de la cola circular) | `cola, paso 6 (Desencolar), arreglo: esperado [None, 'P2', 'P3', 'P4', 'P5'], obtenido ['P1', 'P2', 'P3', 'P4', 'P5']` (codigo de salida 1) |
 
 Pruebas rojas previas a una corrección (desarrollo guiado por pruebas, checkpoint 9b):
 

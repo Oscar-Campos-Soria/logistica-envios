@@ -105,6 +105,18 @@ def tabla_casos(casos, filas):
             "(docs/reporte/fuentes/resultados_pruebas.tsv). {#tbl:casos}\n")
 
 
+def tabla_anexo(elementos):
+    filas = ["| Fase o entregable | Qué se pide | Dónde se cumple (sección, archivo y prueba) | Estado |", separador(16, 28, 42, 14)]
+    for e in elementos:
+        donde = f"Secciones: {e['secciones']}. Archivos: {codigo(e['archivos'])}."
+        if e["pruebas"]:
+            donde += f" Pruebas: {codigo(e['pruebas'])}."
+        if e["commits"]:
+            donde += f" Commits: {codigo(e['commits'])}."
+        filas.append(f"| **{e['id']}.** {e['nombre']} | {celda(e['pide'])} | {donde} | {celda(e['estado'])} |")
+    return CABECERA + "\n".join(filas) + "\n\n: Cumplimiento de la guía: 7 fases, 3 entregables obligatorios y 5 criterios de la rúbrica. {#tbl:anexo-a}\n"
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--desde-trx":
         desde_trx(sys.argv[2])
@@ -117,6 +129,8 @@ def main():
     catalogo, traza = tablas_rf(req["funcionales"])
     salidas = {"requerimientos_rf.md": catalogo, "trazabilidad_rf.md": traza, "requerimientos_rnf.md": tabla_rnf(req["no_funcionales"]),
                "casos_prueba.md": tabla_casos(casos, filas)}
+    with open(os.path.join(R, "datos", "anexo_cumplimiento.json"), encoding="utf-8") as archivo:
+        salidas["anexo_cumplimiento.md"] = tabla_anexo(json.load(archivo)["elementos"])
     for nombre, texto in salidas.items():
         with open(os.path.join(R, "generado", nombre), "w", encoding="utf-8") as archivo:
             archivo.write(texto)

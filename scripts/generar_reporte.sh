@@ -49,6 +49,8 @@ dotnet build Logistica.slnx -c Release -v quiet -nologo | tail -3
 paso "Diagramas desde el codigo"
 dotnet run -c Release --no-build --project src/Logistica.Consola -- --exportar-diagramas "$R/diagramas" | sed 's#^#  #'
 python3 scripts/reporte/arquitectura.py "$R/diagramas/arquitectura.dot"
+python3 scripts/reporte/pruebas_escritorio.py \
+    || falla "las pruebas de escritorio: lo esperado a mano (datos/escritorio_esperado.json) y lo obtenido por el programa difieren"
 for fuente in "$R"/diagramas/*.dot; do
     dot -Tpng -Gdpi=200 "$fuente" -o "$R/img/generadas/$(basename "${fuente%.dot}").png"
 done
@@ -102,7 +104,8 @@ if [[ -e "${CAPTURAS[0]}" ]]; then
     { echo "<!-- Generado por scripts/generar_reporte.sh desde docs/reporte/img/capturas/. -->"; echo
       for captura in "${CAPTURAS[@]}"; do
           nombre="$(basename "${captura%.png}")"
-          echo "![Versión web: ${nombre//[-_]/ }.](img/capturas/$(basename "$captura")){#fig:captura-${nombre//[^A-Za-z0-9]/-} width=15cm}"; echo
+          descripcion="$(sed -E 's/^[0-9]+[-_ ]*//; s/[-_]+/ /g' <<< "$nombre")"
+          echo "![Versión web local, página ${descripcion}.](img/capturas/$(basename "$captura")){#fig:captura-${nombre//[^A-Za-z0-9]/-} width=15cm}"; echo
       done; } > "$R/generado/capturas.md"
     echo "  capturas de la web: ${#CAPTURAS[@]}"
 else
@@ -114,6 +117,17 @@ else
       echo "![Versión web local (página Red y rutas con Dijkstra animado). [Captura pendiente].](img/generadas/captura-pendiente.png){#fig:captura-web width=9cm}"
     } > "$R/generado/capturas.md"
 fi
+
+VIDEO="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("video_url", "").strip())' "$R/datos.json")"
+python3 - "$VIDEO" <<'PY'
+import re, sys
+url = sys.argv[1]
+texto = open("README.md", encoding="utf-8").read()
+nuevo = re.sub(r"^Video demostrativo: .*$", f"Video demostrativo: {url or '[enlace pendiente]'}", texto, count=1, flags=re.M)
+if nuevo != texto:
+    open("README.md", "w", encoding="utf-8").write(nuevo)
+PY
+[[ -n "$VIDEO" ]] || aviso "datos.json no tiene \"video_url\": el documento y el README dicen 'Video demostrativo: [enlace pendiente]'"
 
 LOGO="img/logo-tecnm.png"
 if [[ ! -f "$R/$LOGO" ]]; then

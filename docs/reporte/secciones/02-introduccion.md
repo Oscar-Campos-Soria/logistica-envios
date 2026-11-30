@@ -59,7 +59,7 @@ forma visual (montículo, Dijkstra y pilas animados) sin duplicar la lógica de 
 
 - **Alcance:** la plataforma completa con dos capas de presentación sobre los mismos servicios: la consola, con menús
   por módulo y una demostración guiada reproducible (`--demo`), y la versión web local (`src/Logistica.Web`, en
-  `http://localhost:5080`, sin internet). Incluye también el banco de pruebas empírico y 1057 pruebas automatizadas,
+  `http://localhost:5080`, sin internet). Incluye también el banco de pruebas empírico y 1063 pruebas automatizadas,
   todas correctas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->.
 - **Interfaces y persistencia:** la versión web es local, sin autenticación ni servidor público, y no hay persistencia
   en base de datos; el estado vive en memoria durante la sesión.
@@ -70,8 +70,7 @@ forma visual (montículo, Dijkstra y pilas animados) sin duplicar la lógica de 
   demostración y las mediciones son reproducibles.
 - **Escenario económico hipotético:** el análisis de costo y beneficio del bloque de Ingeniería de Software usa un
   escenario supuesto, no datos de una empresa real.
-- **Integrantes:** el proyecto está planteado para dos integrantes (roles A y B). En este caso lo desarrolló un solo
-  alumno, que asumió ambos roles.
+- **Integrantes:** La guía contempla equipos de dos integrantes; este proyecto se desarrolló de forma individual y el alumno asumió las responsabilidades de los roles A y B.
 
 ## Organización del documento
 

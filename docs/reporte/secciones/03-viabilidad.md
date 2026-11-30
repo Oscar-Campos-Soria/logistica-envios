@@ -1,5 +1,9 @@
 # Estudio de viabilidad
 
+> **Plan de Dirección de Proyecto.** Las secciones 3 a 7 (estudio de viabilidad, análisis costo/beneficio, matriz de
+> riesgos, planificación y requerimientos) constituyen el Plan de Dirección de Proyecto, el entregable de la Fase 1 de
+> la guía del proyecto integrador. Se conserva su numeración para no alterar las referencias del documento.
+
 El estudio evalúa si el sistema puede construirse y operarse con los recursos disponibles, en cuatro dimensiones:
 técnica, operativa, legal y económica. El sistema tiene dos capas de presentación sobre los mismos servicios: una
 aplicación de consola (`src/Logistica.Consola`) y una versión web local (`src/Logistica.Web`, API mínima de ASP.NET

@@ -13,7 +13,8 @@ namespace Logistica.Consola.Diagramas;
 /// Genera, desde los objetos reales del sistema, los diagramas DOT del reporte tecnico (opcion oculta
 /// <c>--exportar-diagramas &lt;dir&gt;</c>): la red de ejemplo con la ruta minima, el AVL y la tabla hash de las trazas,
 /// las maquinas de estados del pedido (leida de <see cref="TransicionesPedido"/>) y del vehiculo, y los diagramas de
-/// clases por capa generados por reflexion (<see cref="CatalogoDiagramasClases"/>).
+/// clases por capa generados por reflexion (<see cref="CatalogoDiagramasClases"/>). Ademas escribe lo que obtiene el
+/// programa en las pruebas de escritorio (<see cref="PruebasEscritorio"/>).
 /// </summary>
 public static class ExportadorDiagramas
 {
@@ -31,7 +32,7 @@ public static class ExportadorDiagramas
 
     /// <summary>Escribe los diagramas en <paramref name="directorio"/> (lo crea si no existe).</summary>
     /// <param name="directorio">Directorio de salida.</param>
-    /// <returns>Rutas escritas, en el orden de <see cref="Archivos"/>.</returns>
+    /// <returns>Rutas escritas, en el orden de <see cref="Archivos"/>, y al final la de <see cref="PruebasEscritorio.Archivo"/>.</returns>
     /// <exception cref="ArgumentException">Si el directorio esta vacio.</exception>
     /// <exception cref="IOException">Si no se puede escribir.</exception>
     public static string[] Exportar(string directorio)
@@ -47,13 +48,15 @@ public static class ExportadorDiagramas
             contenidos[propios.Length + i] = clases[i].Contenido;
         }
 
-        var rutas = new string[Archivos.Length];
+        var rutas = new string[Archivos.Length + 1];
         for (int i = 0; i < Archivos.Length; i++)
         {
             rutas[i] = Path.Combine(directorio, Archivos[i]);
             File.WriteAllText(rutas[i], contenidos[i]);
         }
 
+        rutas[^1] = Path.Combine(directorio, PruebasEscritorio.Archivo); // lo obtenido por el programa en las pruebas de escritorio
+        File.WriteAllText(rutas[^1], PruebasEscritorio.Json());
         return rutas;
     }
 

@@ -43,3 +43,11 @@ BenchmarkDotNet.Artifacts/
 # ===== Sistema operativo =====
 .DS_Store
 Thumbs.db
+
+# ===== Documento tecnico (LibreOffice y Python) =====
+# Archivos de bloqueo que LibreOffice crea mientras un documento esta abierto.
+.~lock.*#
+# Perfil temporal de LibreOffice/UNO: docx_a_pdf.py lo crea en el directorio temporal del sistema (lo-reporte-*) y lo
+# borra al terminar; se ignora por si alguna vez quedara dentro del repositorio.
+lo-reporte-*/
+__pycache__/

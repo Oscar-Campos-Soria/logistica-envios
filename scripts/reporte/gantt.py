@@ -23,6 +23,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R = os.path.join(RAIZ, "docs", "reporte")
 MINIMO = timedelta(minutes=12)
+with open(os.path.join(R, "datos.json"), encoding="utf-8") as _archivo:
+    ALUMNO = json.load(_archivo)["alumno"]
 
 
 def commits():
@@ -98,7 +100,7 @@ def tablas(fases, historia, horas):
         p = f"{dia(f['inicio']):%d/%m} a {dia(f['fin']):%d/%m}" if f["inicio"] else "No planeada"
         plan.append(f"| {f['id']} {f['nombre']} | {p} | {fmt(ini)} a {fmt(fin)} | {', '.join('`' + c + '`' for c in f['commits'])} | "
                     f"{f['entregable']} | {', '.join(f['depende']) or '—'} |")
-    actividades = ["| Fase | Rol A | Rol B |", "|------|------------------------------------------|------------------------------------------|"] + [f"| {f['id']} | {f['A']} | {f['B']} |" for f in fases]
+    actividades = [f"| Fase | Rol A (responsable: {ALUMNO}) | Rol B (responsable: {ALUMNO}) |", "|------|------------------------------------------|------------------------------------------|"] + [f"| {f['id']} | {f['A']} | {f['B']} |" for f in fases]
     filas = ["| Fase | Horas rol A | Horas rol B | Total |", "|---|---:|---:|---:|"]
     for h in horas:
         filas.append(f"| {h['fase']} | {h['A']} | {h['B']} | {h['A'] + h['B']} |")

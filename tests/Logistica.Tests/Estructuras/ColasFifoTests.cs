@@ -330,4 +330,34 @@ public class ColaCircularTests
             Assert.Equal(i, cola.Desencolar());
         }
     }
+
+    [Fact]
+    public void Casillas_TrasDarLaVuelta_MuestranLasPosicionesRealesFrenteYFinal()
+    {
+        var cola = new ColaCircular<string>(5);
+        foreach (string p in new[] { "P1", "P2", "P3", "P4", "P5" })
+        {
+            cola.Encolar(p);
+        }
+
+        Assert.Equal((0, 0), (cola.IndiceFrente, cola.IndiceFinal)); // llena: final dio la vuelta a 0
+        cola.Desencolar();
+        cola.Desencolar();
+        cola.Encolar("P6");
+
+        Assert.Equal(new[] { "P6", null, "P3", "P4", "P5" }, cola.Casillas()); // la casilla liberada queda en default
+        Assert.Equal((2, 1), (cola.IndiceFrente, cola.IndiceFinal));
+    }
+
+    [Fact]
+    public void Casillas_EsUnaCopia_ModificarlaNoAlteraLaCola()
+    {
+        var cola = new ColaCircular<int>(2);
+        cola.Encolar(7);
+
+        cola.Casillas()[0] = 99;
+
+        Assert.Equal(new[] { 7, 0 }, cola.Casillas());
+        Assert.Equal(7, cola.Desencolar());
+    }
 }

@@ -35,6 +35,8 @@ public class ExportadorDiagramasTests : IDisposable
 
         Assert.Equal(5 + CatalogoDiagramasClases.Archivos.Length, ExportadorDiagramas.Archivos.Length);
         Assert.Contains("clases_web.dot", ExportadorDiagramas.Archivos);
+        Assert.True(File.Exists(Path.Combine(_directorio, PruebasEscritorio.Archivo)));
+        Assert.Contains(PruebasEscritorio.Archivo, consola.Salida);
         Assert.Empty(consola.Errores);
     }
 

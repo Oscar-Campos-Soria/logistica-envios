@@ -8,12 +8,12 @@
 | F4 Catalogo e indexacion | 28/11 a 29/11 | 29/11/2026 17:52 a 29/11/2026 18:13 | `d38e44f`, `1cd33aa` | Busqueda exacta, listado ordenado y rangos de guias | F2 |
 | F5 Red logistica y ruteo | 29/11 a 29/11 | 29/11/2026 18:13 a 30/11/2026 00:07 | `5fbfccf`, `ff15476`, `ad7a8ed` | Rutas minimas, carga de la flota y ciclo de reparto | F2, F3 |
 | F6 Ordenamiento masivo y benchmark | 29/11 a 30/11 | 29/11/2026 18:23 a 29/11/2026 22:25 | `eff94a7`, `02ab79d` | CSV del banco y graficas | F2 |
-| F7 Pruebas, refactorizacion y cierre | 30/11 a 02/12 | 29/11/2026 19:26 a 30/11/2026 11:15 | `bc842b0`, `10870a0`, `ccf117f`, `8b835b0` | Documento tecnico y entrega final | F3, F4, F5, F6 |
+| F7 Pruebas, refactorizacion y cierre | 30/11 a 02/12 | 29/11/2026 19:26 a 30/11/2026 17:03 | `bc842b0`, `10870a0`, `ccf117f`, `8b835b0`, `1ce8045` | Documento tecnico y entrega final | F3, F4, F5, F6 |
 | W Version web (W1, W2) | No planeada | 30/11/2026 11:15 a 30/11/2026 12:56 | `dc111d4`, `3a27340` | Version web local animada | F3, F5 |
 
 : Plan contra ejecución real por fase (fechas reales de git log). {#tbl:plan-real}
 
-| Fase | Rol A | Rol B |
+| Fase | Rol A (responsable: Oscar Uriel Campos Soria) | Rol B (responsable: Oscar Uriel Campos Soria) |
 |------|------------------------------------------|------------------------------------------|
 | F1 | Contratos de los TDAs | Esqueleto de la solucion, analizador anti-colecciones, Directory.Build.props |
 | F2 | Arreglo dinamico, lista doble, pila, colas, monticulo, busquedas | Pruebas de contrato y de propiedad |

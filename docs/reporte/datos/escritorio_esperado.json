@@ -1,0 +1,36 @@
+{
+  "_descripcion": "Resultados ESPERADOS de las pruebas de escritorio, calculados a mano ANTES de ejecutar el programa (seccion 10). scripts/reporte/pruebas_escritorio.py los compara con lo OBTENIDO por el codigo real (docs/reporte/diagramas/pruebas_escritorio.json, escrito por --exportar-diagramas) y el generador se detiene si difieren. Monticulo: [tipo, i, j, arreglo de folios despues del paso]. Prioridad: Express antes que Estandar; a igual prioridad, la hora mas temprana.",
+  "monticulo": [
+    {"operacion": "Encolar", "folio": 1, "pasos": [], "final": [1]},
+    {"operacion": "Encolar", "folio": 2, "pasos": [["Comparar", 1, 0, [1, 2]], ["Intercambiar", 1, 0, [2, 1]]], "final": [2, 1]},
+    {"operacion": "Encolar", "folio": 3, "pasos": [["Comparar", 2, 0, [2, 1, 3]]], "final": [2, 1, 3]},
+    {"operacion": "Encolar", "folio": 4, "pasos": [["Comparar", 3, 1, [2, 1, 3, 4]], ["Intercambiar", 3, 1, [2, 4, 3, 1]], ["Comparar", 1, 0, [2, 4, 3, 1]]], "final": [2, 4, 3, 1]},
+    {"operacion": "Encolar", "folio": 5, "pasos": [["Comparar", 4, 1, [2, 4, 3, 1, 5]]], "final": [2, 4, 3, 1, 5]},
+    {"operacion": "Encolar", "folio": 6, "pasos": [["Comparar", 5, 2, [2, 4, 3, 1, 5, 6]], ["Intercambiar", 5, 2, [2, 4, 6, 1, 5, 3]], ["Comparar", 2, 0, [2, 4, 6, 1, 5, 3]]], "final": [2, 4, 6, 1, 5, 3]},
+    {"operacion": "Desencolar", "folio": 2, "pasos": [["Intercambiar", 0, 5, [3, 4, 6, 1, 5]], ["Comparar", 2, 1, [3, 4, 6, 1, 5]], ["Comparar", 0, 1, [3, 4, 6, 1, 5]], ["Intercambiar", 0, 1, [4, 3, 6, 1, 5]], ["Comparar", 4, 3, [4, 3, 6, 1, 5]], ["Comparar", 1, 3, [4, 3, 6, 1, 5]], ["Intercambiar", 1, 3, [4, 1, 6, 3, 5]]], "final": [4, 1, 6, 3, 5]},
+    {"operacion": "Desencolar", "folio": 4, "pasos": [["Intercambiar", 0, 4, [5, 1, 6, 3]], ["Comparar", 2, 1, [5, 1, 6, 3]], ["Comparar", 0, 2, [5, 1, 6, 3]], ["Intercambiar", 0, 2, [6, 1, 5, 3]]], "final": [6, 1, 5, 3]},
+    {"operacion": "Desencolar", "folio": 6, "pasos": [["Intercambiar", 0, 3, [3, 1, 5]], ["Comparar", 2, 1, [3, 1, 5]], ["Comparar", 0, 1, [3, 1, 5]], ["Intercambiar", 0, 1, [1, 3, 5]]], "final": [1, 3, 5]}
+  ],
+  "pila": [
+    {"paso": 1, "operacion": "Ejecutar A", "resultado": "", "cima": "A", "deshacer": ["A"], "rehacer": []},
+    {"paso": 2, "operacion": "Ejecutar B", "resultado": "", "cima": "B", "deshacer": ["B", "A"], "rehacer": []},
+    {"paso": 3, "operacion": "Ejecutar C", "resultado": "", "cima": "C", "deshacer": ["C", "B", "A"], "rehacer": []},
+    {"paso": 4, "operacion": "Ejecutar D", "resultado": "", "cima": "D", "deshacer": ["D", "C", "B", "A"], "rehacer": []},
+    {"paso": 5, "operacion": "Deshacer", "resultado": "D", "cima": "C", "deshacer": ["C", "B", "A"], "rehacer": ["D"]},
+    {"paso": 6, "operacion": "Deshacer", "resultado": "C", "cima": "B", "deshacer": ["B", "A"], "rehacer": ["C", "D"]},
+    {"paso": 7, "operacion": "Rehacer", "resultado": "C", "cima": "C", "deshacer": ["C", "B", "A"], "rehacer": ["D"]},
+    {"paso": 8, "operacion": "Ejecutar E (nueva)", "resultado": "", "cima": "E", "deshacer": ["E", "C", "B", "A"], "rehacer": []}
+  ],
+  "cola": [
+    {"paso": 1, "operacion": "Encolar P1", "resultado": "ok", "arreglo": ["P1", null, null, null, null], "frente": 0, "final": 1, "contar": 1},
+    {"paso": 2, "operacion": "Encolar P2", "resultado": "ok", "arreglo": ["P1", "P2", null, null, null], "frente": 0, "final": 2, "contar": 2},
+    {"paso": 3, "operacion": "Encolar P3", "resultado": "ok", "arreglo": ["P1", "P2", "P3", null, null], "frente": 0, "final": 3, "contar": 3},
+    {"paso": 4, "operacion": "Encolar P4", "resultado": "ok", "arreglo": ["P1", "P2", "P3", "P4", null], "frente": 0, "final": 4, "contar": 4},
+    {"paso": 5, "operacion": "Encolar P5", "resultado": "ok", "arreglo": ["P1", "P2", "P3", "P4", "P5"], "frente": 0, "final": 0, "contar": 5},
+    {"paso": 6, "operacion": "Desencolar", "resultado": "P1", "arreglo": [null, "P2", "P3", "P4", "P5"], "frente": 1, "final": 0, "contar": 4},
+    {"paso": 7, "operacion": "Desencolar", "resultado": "P2", "arreglo": [null, null, "P3", "P4", "P5"], "frente": 2, "final": 0, "contar": 3},
+    {"paso": 8, "operacion": "Encolar P6", "resultado": "ok", "arreglo": ["P6", null, "P3", "P4", "P5"], "frente": 2, "final": 1, "contar": 4},
+    {"paso": 9, "operacion": "Encolar P7", "resultado": "ok", "arreglo": ["P6", "P7", "P3", "P4", "P5"], "frente": 2, "final": 2, "contar": 5},
+    {"paso": 10, "operacion": "Encolar P8", "resultado": "DesbordamientoException", "arreglo": ["P6", "P7", "P3", "P4", "P5"], "frente": 2, "final": 2, "contar": 5}
+  ]
+}

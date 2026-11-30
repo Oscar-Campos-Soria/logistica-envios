@@ -416,3 +416,7 @@ Fases del proyecto integrador:
 ## Autor
 
 Oscar Campos Soria — Tecnologico Nacional de Mexico (TecNM).
+
+La guía contempla equipos de dos integrantes; este proyecto se desarrolló de forma individual y el alumno asumió las responsabilidades de los roles A y B.
+
+Video demostrativo: [enlace pendiente]
