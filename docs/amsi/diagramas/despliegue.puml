@@ -1,0 +1,29 @@
+@startuml
+!include estilo.iuml
+' Despliegue: todo corre en el equipo del usuario; la web escucha solo en localhost (Program.cs) y el estado vive en memoria.
+' @texto src/Logistica.Web/Program.cs http://localhost:5080
+' @clase SesionDemo
+skinparam nodesep 20
+skinparam ranksep 25
+node "<<device>> Equipo del usuario (.NET 10)" {
+  node "<<execution environment>>\nNavegador" as NAV {
+    artifact "wwwroot\n(HTML, CSS, JS)" as WWW
+  }
+  node "<<execution environment>>\nKestrel, localhost:5080" as K {
+    artifact "Logistica.Web.dll" as WEB
+    artifact "Logistica.Servicios.dll" as SER
+    artifact "Logistica.Dominio.dll" as DOM
+    artifact "Logistica.Estructuras.dll" as EST
+    rectangle "estado en memoria\n(SesionDemo)" as MEM
+  }
+  node "<<execution environment>>\nTerminal (alternativa)" as TER {
+    artifact "Logistica.Consola.dll" as CON
+  }
+}
+WWW -right-> WEB : HTTP/JSON
+WEB -down-> SER
+SER -right-> DOM
+DOM -right-> EST
+WEB -right-> MEM
+CON -up-> SER : <<use>>
+@enduml

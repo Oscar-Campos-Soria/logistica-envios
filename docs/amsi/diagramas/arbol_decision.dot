@@ -1,0 +1,31 @@
+digraph "Arbol de decision" {
+  rankdir=TB;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.2, ranksep=0.3];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "q0" [shape=diamond, style=filled, fillcolor=white, fontsize=9, margin="0.02,0.02", label="¿Hay un pedido\nsiguiente?"];
+  "q1" [shape=diamond, style=filled, fillcolor=white, fontsize=9, margin="0.02,0.02", label="¿Hay pendientes\nde carga?"];
+  "o1" [shape=box, fontsize=9, label="origen:\npendientes de carga"];
+  "o2" [shape=box, fontsize=9, label="origen:\ncola de despacho"];
+  "q2" [shape=diamond, style=filled, fillcolor=white, fontsize=9, margin="0.02,0.02", label="¿Hay vehículos\nen la flota?"];
+  "q3" [shape=diamond, style=filled, fillcolor=white, fontsize=9, margin="0.02,0.02", label="¿Su peso excede al\nvehículo más grande?"];
+  "q4" [shape=diamond, style=filled, fillcolor=white, fontsize=9, margin="0.02,0.02", label="¿Cabe en algún\nvehículo en base?"];
+  "a0" [shape=box, style="filled,rounded", fontsize=9, fillcolor="#CCEBE2", label="Terminar: se procesó\ntoda la cola"];
+  "a1" [shape=box, style="filled,rounded", fontsize=9, fillcolor="#F7D7C4", label="Detener: sin vehículos"];
+  "a2" [shape=box, style="filled,rounded", fontsize=9, fillcolor="#FBE7BD", label="Cancelar por peso (auditoría)\ny seguir con el siguiente"];
+  "a3" [shape=box, style="filled,rounded", fontsize=9, fillcolor="#F7D7C4", label="Detener sin adelantar:\nel pedido queda al frente"];
+  "a4" [shape=box, style="filled,rounded", fontsize=9, fillcolor="#D6E8F5", label="Asignar al vehículo en base con\nmenor capacidad sobrante (best-fit;\nlos vehículos en ruta se ignoran)\ny seguir con el siguiente"];
+  "q0" -> "a0" [label="no"];
+  "q0" -> "q1" [label="sí"];
+  "q1" -> "o1" [label="sí"];
+  "q1" -> "o2" [label="no"];
+  "o1" -> "q2" [label=""];
+  "o2" -> "q2" [label=""];
+  "q2" -> "a1" [label="no"];
+  "q2" -> "q3" [label="sí"];
+  "q3" -> "a2" [label="sí"];
+  "q3" -> "q4" [label="no"];
+  "q4" -> "a3" [label="no"];
+  "q4" -> "a4" [label="sí"];
+}

@@ -42,6 +42,7 @@ Logistica.Tests.Consola.DiagramaClasesTests.Generar_Enumeracion_MuestraSusValore
 Logistica.Tests.Consola.DiagramaClasesTests.Generar_Excepciones_HerenciaConTrianguloHueco	Passed
 Logistica.Tests.Consola.DiagramaClasesTests.Generar_MuchosMetodos_SeRecortanConUnaLineaDeResumen	Passed
 Logistica.Tests.Consola.DiagramaClasesTests.Generar_PilaYListas_ImplementacionYComposicionConSusNodos	Passed
+Logistica.Tests.Consola.DiagramaClasesTests.Generar_SinTituloDentroDeLaImagen_YLineasDeMiembroAcotadas	Passed
 Logistica.Tests.Consola.DiagramaClasesTests.Generar_TiposInternos_NodosDelAvlYLaTablaHash	Passed
 Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(Logistica.Estructuras.Lineales.ArregloDinamico<string>), esperado: "ArregloDinamico<string>")	Passed
 Logistica.Tests.Consola.DiagramaClasesTests.Nombre_TiposDeCSharp_NotacionLegible(tipo: typeof(Logistica.Estructuras.NoLineales.ColaPrioridad<,>), esperado: "ColaPrioridad<TElemento, TPrioridad>")	Passed

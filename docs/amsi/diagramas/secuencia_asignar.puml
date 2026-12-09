@@ -1,0 +1,26 @@
+@startuml
+!include estilo.iuml
+' Asignar la carga (RF-09): best-fit sin adelantar a un pedido mas urgente.
+' @endpoint POST /api/flota/asignar
+autonumber
+actor Supervisor as S
+participant ":ServicioAsignacion\nCarga" as AC
+participant ":Servicio\nDespacho" as DE
+participant ":Servicio\nAuditoria" as AU
+participant ":OperacionAsignar\nAVehiculo" as OA
+participant ":Vehiculo" as V
+S -> AC : POST /api/flota/asignar
+loop mientras haya un pedido siguiente
+  AC -> DE : IntentarVerSiguienteDeCarga(out pedido)
+  AC -> AC : ExcedeLaFlota(pedido, flota, ...)
+  AC -> AC : MejorAjuste(flota, pesoKg)
+  break no cabe en ningún vehículo
+    AC --> S : se detiene sin adelantar
+  end
+  AC -> AU : Ejecutar(operacion)
+  AU -> OA : Ejecutar()
+  OA -> DE : TomarSiguienteDeCarga()
+  OA -> V : Cargar(pedido)
+end
+AC --> S : ResultadoAsignacion
+@enduml

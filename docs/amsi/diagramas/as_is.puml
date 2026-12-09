@@ -1,0 +1,23 @@
+@startuml
+!include estilo.iuml
+skinparam swimlaneWidth 120
+skinparam wrapWidth 110
+' Proceso ACTUAL (AS-IS) de la paqueteria del caso simulado: todo es manual y en papel.
+|Cliente|
+start
+:Solicita el envío;
+|Recepcionista|
+:Anota pedido y guía a mano;
+|Despachador|
+:Ordena y reparte la carga de memoria;
+|Transportista|
+:Elige la ruta por costumbre;
+if (¿Se entregó?) then (sí)
+  :Recoge la firma en papel;
+else (no)
+  :Regresa sin anotar el motivo;
+endif
+|Recepcionista|
+:Busca la guía hoja por hoja;
+stop
+@enduml

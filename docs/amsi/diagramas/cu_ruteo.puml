@@ -1,0 +1,32 @@
+@startuml
+!include estilo.iuml
+
+top to bottom direction
+' generado por scripts/amsi/uml.py desde docs/reporte/datos/casos_uso.json
+actor "Transportista" as transportista
+actor "Supervisor / auditor" as supervisor
+rectangle "Ruteo y reparto" {
+  usecase "UC3\nAsignar carga a la flota" as UC3
+  usecase "UC4\nCalcular ruta mínima" as UC4
+  usecase "UC4b\nPlanificar recorrido" as UC4b
+  usecase "UC5\nSalir a ruta" as UC5
+  usecase "UC5b\nConfirmar entrega" as UC5b
+  usecase "UC5c\nRegistrar entrega fallida" as UC5c
+  usecase "UC5d\nFinalizar ruta" as UC5d
+  usecase "UCA2\nRegistrar en la auditoría" as UCA2
+}
+supervisor -- UC3
+supervisor -- UC4
+transportista -- UC4
+supervisor -- UC4b
+transportista -- UC5
+transportista -- UC5b
+transportista -- UC5c
+transportista -- UC5d
+UC3 ..> UCA2 : <<include>>
+UC5 ..> UC4b : <<include>>
+UC4b ..> UC4 : <<include>>
+UC5 ..> UCA2 : <<include>>
+UC5b ..> UCA2 : <<include>>
+UC5c ..> UC5b : <<extend>>
+@enduml

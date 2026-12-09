@@ -1,0 +1,36 @@
+{
+ "metodos": [
+  "ServicioRuteo.CalcularRuta",
+  "ServicioRuteo.PlanificarRecorrido",
+  "Dijkstra.Calcular"
+ ],
+ "campos": [
+  [
+   "ServicioRuteo",
+   "_cache"
+  ]
+ ],
+ "frontera": [
+  [
+   "6.0",
+   "entra",
+   "paradas"
+  ],
+  [
+   "6.0",
+   "sale",
+   "recorrido"
+  ],
+  [
+   "D4",
+   "entra",
+   "calles (km)"
+  ],
+  [
+   "Transportista",
+   "sale",
+   "hoja de ruta"
+  ]
+ ],
+ "proceso_padre": "5.0"
+}

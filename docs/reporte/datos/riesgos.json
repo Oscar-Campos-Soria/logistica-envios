@@ -36,7 +36,7 @@
    "p": 3,
    "i": 5,
    "estrategia": "Mitigar",
-   "accion": "QuickSort recursa solo sobre la zona menor (profundidad O(log n)); búsqueda binaria iterativa; la reconstrucción recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vértices.",
+   "accion": "QuickSort aplica la recursión solo a la zona menor (profundidad O(log n)); búsqueda binaria iterativa; la reconstrucción recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vértices.",
    "archivos": [
     "src/Logistica.Estructuras/Ordenamiento/QuickSort.cs"
    ],

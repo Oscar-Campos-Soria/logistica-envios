@@ -1,0 +1,32 @@
+{
+ "textos": [
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "dashboard"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "pedidos"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "clientes"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "despacho"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "red"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "flota"
+  ],
+  [
+   "src/Logistica.Web/wwwroot/js/app.js",
+   "auditoria"
+  ]
+ ]
+}

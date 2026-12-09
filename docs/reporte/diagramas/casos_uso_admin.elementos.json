@@ -8,7 +8,8 @@
   "ServicioAuditoria.Deshacer",
   "ServicioAuditoria.Rehacer",
   "ServicioAuditoria.Bitacora",
-  "GuionDemostracion.Ejecutar"
+  "GuionDemostracion.Ejecutar",
+  "GeneradorDatos.GenerarPedidos"
  ],
  "endpoints": [
   "GET /api/clientes",
@@ -21,6 +22,7 @@
   "POST /api/auditoria/rehacer",
   "GET /api/auditoria",
   "GET /api/dashboard",
-  "POST /api/sesion/reiniciar"
+  "POST /api/sesion/reiniciar",
+  "POST /api/despacho/generar"
  ]
 }

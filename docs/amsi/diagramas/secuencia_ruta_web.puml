@@ -1,0 +1,22 @@
+@startuml
+!include estilo.iuml
+' Calcular la ruta minima (RF-10), parte 1: de la pagina Red y rutas al servicio de ruteo.
+' @endpoint POST /api/rutas/calcular
+autonumber
+actor Supervisor as S
+participant ":EndpointsRed" as ER
+participant ":SesionDemo" as SD
+participant ":ServicioRuteo" as RU
+S -> ER : POST /api/rutas/calcular
+ER -> SD : EjecutarAsync(e => Calcular(e, solicitud))
+SD -> RU : CalcularRuta(origen, destino, conTraza)
+ref over RU : Ruta mínima con caché y Dijkstra\n(figura siguiente)
+alt destino inalcanzable
+  RU --> ER : CaminoInexistenteException
+  ER --> S : 409 ProblemDetails
+else hay camino
+  RU --> SD : RutaEntrega
+  SD --> ER : ResultadoRutaDto
+  ER --> S : 200 OK con la ruta y su traza
+end
+@enduml

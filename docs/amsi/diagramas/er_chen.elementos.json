@@ -1,0 +1,10 @@
+{
+ "clases": [
+  "Cliente",
+  "Pedido",
+  "Paquete",
+  "Vehiculo",
+  "NodoDistribucion",
+  "ConexionVial"
+ ]
+}

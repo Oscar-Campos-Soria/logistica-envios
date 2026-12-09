@@ -93,8 +93,11 @@ def nota_por_defecto(ruta):
     nombre = os.path.splitext(os.path.basename(ruta))[0]
     if ruta.startswith("img/benchmark/"):
         return "Elaboración propia con los datos medidos en `benchmark/resultados/` (`scripts/graficar.py`)."
+    carpeta = os.path.relpath(os.path.join(RAIZ_REPORTE, "diagramas"), os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    if os.path.exists(os.path.join(RAIZ_REPORTE, "diagramas", nombre + ".puml")):
+        return f"Elaboración propia; generada con PlantUML desde `{carpeta}/{nombre}.puml`."
     if os.path.exists(os.path.join(RAIZ_REPORTE, "diagramas", nombre + ".dot")):
-        return f"Elaboración propia; generada con Graphviz desde `docs/reporte/diagramas/{nombre}.dot`."
+        return f"Elaboración propia; generada con Graphviz desde `{carpeta}/{nombre}.dot`."
     return "Elaboración propia."
 
 

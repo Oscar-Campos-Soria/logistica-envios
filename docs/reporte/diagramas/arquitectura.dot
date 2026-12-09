@@ -2,12 +2,12 @@ digraph "Arquitectura" {
   rankdir=BT;
   node [shape=box, style=rounded, fontname="Liberation Sans"];
   edge [fontname="Liberation Sans"];
-  "Logistica.Benchmark" [label="Logistica.Benchmark\nbanco empirico -> CSV"];
-  "Logistica.Consola" [label="Logistica.Consola\nmenus, demostracion, E/S"];
-  "Logistica.Dominio" [label="Logistica.Dominio\nentidades y maquina de estados"];
-  "Logistica.Estructuras" [label="Logistica.Estructuras\nTDAs genericos desde cero"];
-  "Logistica.Servicios" [label="Logistica.Servicios\ndespacho, catalogo, ruteo,\ncarga, reparto, auditoria"];
-  "Logistica.Web" [label="Logistica.Web\nAPI minima ASP.NET Core\n+ HTML/CSS/JS (localhost)"];
+  "Logistica.Benchmark" [label="Logistica.Benchmark\nbanco empírico → CSV"];
+  "Logistica.Consola" [label="Logistica.Consola\nmenús, demostración, E/S"];
+  "Logistica.Dominio" [label="Logistica.Dominio\nentidades y máquina de estados"];
+  "Logistica.Estructuras" [label="Logistica.Estructuras\nTDAs genéricos desde cero"];
+  "Logistica.Servicios" [label="Logistica.Servicios\ndespacho, catálogo, ruteo,\ncarga, reparto, auditoría"];
+  "Logistica.Web" [label="Logistica.Web\nAPI mínima ASP.NET Core\n+ HTML/CSS/JS (localhost)"];
   "Logistica.Tests" [label="Logistica.Tests\npruebas xUnit", style="rounded,dashed"];
   "Logistica.Benchmark" -> "Logistica.Estructuras";
   "Logistica.Benchmark" -> "Logistica.Dominio";

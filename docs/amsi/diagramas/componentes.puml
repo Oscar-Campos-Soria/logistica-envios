@@ -1,0 +1,39 @@
+@startuml
+!include estilo.iuml
+' Los 6 proyectos del sistema como componentes: interfaces provistas (circulo) y requeridas (dependencia punteada),
+' leidas del codigo; las flechas de uso salen de los ProjectReference de cada .csproj (verificar_modelos.py).
+' Logistica.Tests depende de todos los proyectos; se omite para no cruzar el diagrama (lo dice la nota de la figura).
+' Las interfaces cuelgan a los lados de su componente para que las dependencias verticales no crucen sus rotulos.
+skinparam nodesep 40
+skinparam ranksep 45
+component "Logistica.Consola" as C
+component "Logistica.Benchmark" as B
+component "Logistica.Web" as W
+component "Logistica.Servicios" as S
+component "Logistica.Dominio" as D
+component "Logistica.Estructuras" as E
+' I5 e I6 llevan el nombre en el enlace: bajo el circulo, su propia linea lo cruzaria
+interface " " as I6
+interface " " as I5
+interface "IBufferRecepcion,\nIOperacionRevertible,\nIReloj" as I4
+interface "ICola, IPila,\nIColaPrioridad" as I1
+interface "IDiccionario,\nIFuncionDispersion" as I2
+interface "IGrafo,\nIGrafoLectura" as I3
+W -up- I6 : API HTTP /api/*
+C -up- I5 : IConsola, IMenu
+S -right- I4
+E -left- I1
+E -down- I2
+E -right- I3
+W ..> S : <<use>>
+C ..> S : <<use>>
+W ..> I4 : requiere
+C ..> I4 : requiere
+B ..> S : <<use>>
+B ..> D : <<use>>
+B ..> E : <<use>>
+S ..> D : <<use>>
+S ..> E : <<use>>
+S ..> I3 : requiere
+D ..> E : <<use>>
+@enduml

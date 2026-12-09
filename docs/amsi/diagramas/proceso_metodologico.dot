@@ -1,0 +1,37 @@
+digraph "Proceso metodologico" {
+  rankdir=TB;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.12, ranksep=0.3];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "e0" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=2.1, label="Fundamentación", height=0.8];
+  "t0" [shape=note, fontsize=9, style=filled, fillcolor=white, label="Árbol de problemas\lIshikawa y FODA\lInstrumentos de recolección\lMarcos teórico y legal\l"];
+  "e0" -> "t0" [arrowhead=none, style=dotted];
+  { rank=same; "e0"; "t0"; }
+  "e1" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=2.1, label="Planeación", height=0.8];
+  "t1" [shape=note, fontsize=9, style=filled, fillcolor=white, label="Objetivos SMART\lFactibilidad (VPN, B/C)\lEDT, PERT/CPM y Gantt\lRegistro de riesgos\l"];
+  "e1" -> "t1" [arrowhead=none, style=dotted];
+  "e0" -> "e1" [weight=10];
+  { rank=same; "e1"; "t1"; }
+  "e2" [shape=box, style="filled,rounded", fillcolor="#CCEBE2", color="#009E73", fontsize=10, width=2.1, label="Ejecución: análisis\nestructurado", height=0.8];
+  "t2" [shape=note, fontsize=9, style=filled, fillcolor=white, label="Actividades AS-IS y TO-BE\lERS IEEE 830\lDFD niveles 0, 1 y 2\lDiccionario de datos\lEspañol estructurado y tablas de decisión\l"];
+  "e2" -> "t2" [arrowhead=none, style=dotted];
+  "e1" -> "e2" [weight=10];
+  { rank=same; "e2"; "t2"; }
+  "e3" [shape=box, style="filled,rounded", fillcolor="#CCEBE2", color="#009E73", fontsize=10, width=2.1, label="Ejecución: datos", height=0.8];
+  "t3" [shape=note, fontsize=9, style=filled, fillcolor=white, label="ER de Chen\lPata de gallo\lNormalización 1FN-3FN\lEsquema relacional\l"];
+  "e3" -> "t3" [arrowhead=none, style=dotted];
+  "e2" -> "e3" [weight=10];
+  { rank=same; "e3"; "t3"; }
+  "e4" [shape=box, style="filled,rounded", fillcolor="#CCEBE2", color="#009E73", fontsize=10, width=2.1, label="Ejecución: diseño\norientado a objetos", height=0.8];
+  "t4" [shape=note, fontsize=9, style=filled, fillcolor=white, label="Casos de uso\lClases\lSecuencia y estados\lComponentes y despliegue\l"];
+  "e4" -> "t4" [arrowhead=none, style=dotted];
+  "e3" -> "e4" [weight=10];
+  { rank=same; "e4"; "t4"; }
+  "e5" [shape=box, style="filled,rounded", fillcolor="#FBE7BD", color="#E69F00", fontsize=10, width=2.1, label="Evaluación", height=0.8];
+  "t5" [shape=note, fontsize=9, style=filled, fillcolor=white, label="Consistencia modelo-código\lTrazabilidad\lISO/IEC 25010\lPDCA\l"];
+  "e5" -> "t5" [arrowhead=none, style=dotted];
+  "e4" -> "e5" [weight=10];
+  { rank=same; "e5"; "t5"; }
+  "e5" -> "e2" [label="iteración", style=dashed, color="#8a3f00", fontcolor="#8a3f00", constraint=false];
+}

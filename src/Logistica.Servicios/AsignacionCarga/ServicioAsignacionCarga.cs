@@ -135,10 +135,6 @@ public sealed class ServicioAsignacionCarga
     }
 
     /// <summary>
-    /// Cancela (con auditoria) un pedido que pesa mas que el vehiculo mas grande y lo anota en <paramref name="rechazados"/>.
-    /// <c>false</c> si el historial de la auditoria esta lleno (no se cancelo).
-    /// </summary>
-    /// <summary>
     /// Si el pedido pesa mas que el vehiculo mas grande, lo rechaza (cancelacion por la auditoria) y devuelve <c>true</c>;
     /// <paramref name="historialLleno"/> indica que el rechazo no se pudo registrar.
     /// </summary>
@@ -155,6 +151,8 @@ public sealed class ServicioAsignacionCarga
         return true;
     }
 
+    /// <summary>Cancela (con auditoria) un pedido que pesa mas que el vehiculo mas grande y lo anota en <paramref name="rechazados"/>;
+    /// <c>false</c> si el historial de la auditoria esta lleno (no se cancelo).</summary>
     private bool IntentarRechazarPorPeso(Pedido pedido, double capacidadMaxima, ArregloDinamico<PedidoRechazado> rechazados)
     {
         string motivo = $"Pesa {Kg(pedido.PesoTotalKg)} kg y el vehiculo mas grande carga {Kg(capacidadMaxima)} kg: nunca cabra.";
@@ -167,11 +165,6 @@ public sealed class ServicioAsignacionCarga
         return true;
     }
 
-    /// <summary>
-    /// Best-fit: vehiculo EN BASE con menor capacidad disponible donde el peso todavia cabe; <c>null</c> si en ninguno.
-    /// Los vehiculos en ruta no aceptan carga y se ignoran.
-    /// </summary>
-    /// <remarks>Tiempo O(f), espacio O(1).</remarks>
     private static double CapacidadMaxima(Vehiculo[] flota)
     {
         double maxima = 0;
@@ -183,6 +176,11 @@ public sealed class ServicioAsignacionCarga
         return maxima;
     }
 
+    /// <summary>
+    /// Best-fit: vehiculo EN BASE con menor capacidad disponible donde el peso todavia cabe; <c>null</c> si en ninguno.
+    /// Los vehiculos en ruta no aceptan carga y se ignoran.
+    /// </summary>
+    /// <remarks>Tiempo O(f), espacio O(1).</remarks>
     private static Vehiculo? MejorAjuste(Vehiculo[] flota, double pesoKg)
     {
         Vehiculo? mejor = null;

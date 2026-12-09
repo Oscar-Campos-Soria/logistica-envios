@@ -1,0 +1,28 @@
+@startuml
+!include estilo.iuml
+' Ciclo de vida del pedido; entre corchetes, el estado (EstadoPedido) en que queda.
+' @estado Registrado
+' @estado EnColaDespacho
+' @estado Despachado
+' @estado AsignadoAVehiculo
+' @estado EnRuta
+' @estado Entregado
+' @estado Cancelado
+start
+:Registrar [Registrado];
+:Procesar recepción [EnColaDespacho];
+if (¿Se cancela?) then (sí)
+  :Cancelar [Cancelado];
+  stop
+else (no)
+endif
+:Despachar [Despachado];
+repeat
+  :Esperar un vehículo con lugar;
+  :Cargar [AsignadoAVehiculo];
+  :Salir a ruta [EnRuta];
+  backward :Registrar entrega fallida [Despachado];
+repeat while (¿Entrega fallida?) is (sí) not (no)
+:Confirmar [Entregado];
+stop
+@enduml

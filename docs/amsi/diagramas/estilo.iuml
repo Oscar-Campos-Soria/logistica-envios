@@ -1,0 +1,64 @@
+' Estilo comun de todos los diagramas UML del documento (se incluye con !include estilo.iuml).
+' PlantUML mide la letra en px a 96 dpi: impresa al tamano natural de 300 dpi, 11 px = 8.25 pt y 14 px = 10.5 pt.
+' Paleta Okabe-Ito: azul = sistema, naranja = alerta/Express, verde = completado, rojo = error, gris = inactivo.
+skinparam dpi 300
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 11
+skinparam defaultFontColor #000000
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 11
+skinparam ArrowThickness 1
+skinparam ActorBorderColor #000000
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontSize 12
+skinparam UsecaseBackgroundColor #D6E8F5
+skinparam UsecaseBorderColor #0072B2
+skinparam UsecaseFontSize 11
+skinparam RectangleBorderColor #0072B2
+skinparam RectangleFontSize 12
+skinparam PackageBorderColor #0072B2
+skinparam PackageFontSize 12
+skinparam ClassBackgroundColor #D6E8F5
+skinparam ClassBorderColor #0072B2
+skinparam ClassFontSize 13
+skinparam ClassAttributeFontSize 11
+skinparam ClassStereotypeFontSize 11
+skinparam StateBackgroundColor #D6E8F5
+skinparam StateBorderColor #0072B2
+skinparam StateFontSize 12
+skinparam StateAttributeFontSize 11
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityFontSize 11
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondFontSize 11
+skinparam SwimlaneTitleFontSize 12
+skinparam SwimlaneTitleFontStyle bold
+skinparam SequenceParticipantBackgroundColor #D6E8F5
+skinparam SequenceParticipantBorderColor #0072B2
+skinparam SequenceParticipantFontSize 11
+skinparam SequenceLifeLineBorderColor #999999
+skinparam SequenceGroupHeaderFontSize 11
+skinparam SequenceGroupFontSize 11
+skinparam ComponentBackgroundColor #D6E8F5
+skinparam ComponentBorderColor #0072B2
+skinparam ComponentFontSize 12
+skinparam ComponentStereotypeFontSize 11
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam InterfaceBorderColor #0072B2
+skinparam NodeBackgroundColor #EBEBEB
+skinparam NodeBorderColor #555555
+skinparam NodeFontSize 12
+skinparam ArtifactBackgroundColor #FBF7C8
+skinparam ArtifactFontSize 11
+skinparam NoteBackgroundColor #FBF7C8
+skinparam NoteBorderColor #999999
+skinparam NoteFontSize 11
+skinparam LegendFontSize 11
+hide empty members
+' Ajuste de linea: los rotulos largos se parten para que los diagramas quepan al ancho de la pagina con letra legible.
+skinparam wrapWidth 150
+skinparam maxMessageSize 115
+skinparam SequenceMessageAlignment left

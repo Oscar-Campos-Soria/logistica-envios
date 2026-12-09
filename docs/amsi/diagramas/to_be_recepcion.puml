@@ -1,0 +1,34 @@
+@startuml
+!include estilo.iuml
+skinparam swimlaneWidth 120
+skinparam wrapWidth 110
+' Proceso PROPUESTO (TO-BE), parte 1: recepcion y despacho. Las acciones del Sistema nombran su metodo.
+' @metodo ServicioRegistroPedidos.RegistrarManual
+' @metodo ServicioRegistroPedidos.Registrar
+' @metodo ServicioDespacho.ProcesarRecepcion
+' @metodo ServicioDespacho.DespacharSiguiente
+' @metodo ServicioAuditoria.Ejecutar
+|Recepcionista|
+start
+:Captura cliente y paquetes;
+|Sistema|
+:Valida (RegistrarManual);
+if (¿Datos válidos?) then (no)
+  |Recepcionista|
+  :Corrige el campo indicado;
+  stop
+else (sí)
+  |Sistema|
+  :Indexa guías y encola\n(Registrar);
+endif
+|Despachador|
+:Procesa la recepción;
+|Sistema|
+:Inserta en el montículo\n(ProcesarRecepcion);
+|Despachador|
+:Despacha el más urgente;
+|Sistema|
+:Extrae la raíz\n(DespacharSiguiente);
+:Anota en la auditoría\n(Ejecutar);
+stop
+@enduml

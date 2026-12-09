@@ -1,0 +1,41 @@
+{
+ "metodos": [
+  "ServicioDespacho.ProcesarRecepcion",
+  "ServicioDespacho.DespacharSiguiente",
+  "ServicioDespacho.Cancelar",
+  "ServicioAuditoria.Ejecutar"
+ ],
+ "frontera": [
+  [
+   "7.0",
+   "sale",
+   "operación"
+  ],
+  [
+   "D1",
+   "entra",
+   "pedido recibido"
+  ],
+  [
+   "D2",
+   "entra",
+   "raíz del montículo"
+  ],
+  [
+   "D2",
+   "sale",
+   "pedido en cola"
+  ],
+  [
+   "Despachador",
+   "entra",
+   "orden de despacho o cancelación"
+  ],
+  [
+   "Despachador",
+   "sale",
+   "pedido más urgente"
+  ]
+ ],
+ "proceso_padre": "2.0"
+}

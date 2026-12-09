@@ -1,0 +1,26 @@
+@startuml
+!include estilo.iuml
+' Registrar pedido (RF-27), parte 2: validacion, creacion del pedido, catalogo y buffer, con su compensacion.
+autonumber
+participant ":ServicioRegistro\nPedidos" as RP
+participant ":Servicio\nClientes" as CL
+participant ":Generador\nDatos" as GD
+participant ":Servicio\nCatalogo" as CA
+participant ":Servicio\nDespacho" as DE
+RP -> RP : Validado(paquete, i)
+RP -> CL : Obtener(clienteId)
+CL --> RP : cliente
+RP -> GD : CrearPedido(cliente, pesos, prioridades)
+GD --> RP : pedido Registrado
+loop por cada paquete
+  RP -> CA : IntentarObtenerPorGuia(guia, out _)
+  RP -> CA : Registrar(paquete)
+end
+RP -> DE : RecibirPedido(pedido)
+alt buffer lleno
+  DE --> RP : DesbordamientoException
+  RP -> CA : Eliminar(guia)
+else hay lugar
+  DE --> RP : pedido en el buffer
+end
+@enduml

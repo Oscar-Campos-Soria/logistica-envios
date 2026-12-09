@@ -1,0 +1,19 @@
+{
+  "materia": "Análisis y Modelado de Sistemas de Información",
+  "alumno": "Oscar Uriel Campos Soria",
+  "matricula": "I22050324",
+  "institucion": "Instituto Tecnológico Superior de Monclova (TecNM campus Monclova)",
+  "carrera": "Informática",
+  "profesor": "POR CONFIRMAR",
+  "lugar": "Monclova, Coahuila",
+  "fecha_entrega": "POR CONFIRMAR",
+  "titulo": "Análisis y modelado de un sistema de gestión logística para una paquetería local",
+  "asunto_pdf": "Análisis y Modelado de Sistemas de Información",
+  "palabras_clave": [
+    "análisis de sistemas",
+    "DFD",
+    "UML",
+    "modelo entidad-relación",
+    "logística"
+  ]
+}

@@ -1,0 +1,26 @@
+digraph "Sistema segun la TGS" {
+  rankdir=TB;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.2, ranksep=0.4, compound=true];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  subgraph cluster_entorno { label="Entorno: clientes, comercio electrónico, red vial de Monclova, marco legal"; fontsize=10; style="rounded,dashed"; color="#555555";
+  "ent" [shape=box, style="filled,rounded", fillcolor="#EBEBEB", color="#555555", fontsize=10, label="Entradas\npedidos y paquetes\ncatálogo de clientes\nred de calles y flota\nórdenes de los operadores"];
+    subgraph cluster_sistema { label="Sistema de gestión logística (subsistemas)"; fontsize=10; style=rounded; color="#0072B2";
+  "s0" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Recepción"];
+  "s1" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Despacho priorizado"];
+  "s2" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Catálogo de guías"];
+  "s3" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Asignación de carga"];
+  "s4" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Rutas y reparto"];
+  "s5" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, width=1.9, label="Auditoría"];
+      "s0" -> "s1"; "s0" -> "s2"; "s1" -> "s3"; "s3" -> "s4"; "s1" -> "s5" [style=dashed]; "s3" -> "s5" [style=dashed]; "s4" -> "s5" [style=dashed];
+    }
+  "sal" [shape=box, style="filled,rounded", fillcolor="#CCEBE2", color="#009E73", fontsize=10, label="Salidas\nguías y folios\npedido más urgente\nhojas de ruta\nentregas y reportes"];
+  "retro" [shape=plaintext, label="retroalimentación:\nindicadores, bitácora,\nentregas fallidas", fontsize=10, fontcolor="#8a3f00"];
+  { rank=same; "ent"; "retro"; }
+  "ent" -> "retro" [style=invis];
+  }
+  "ent" -> "s0" [lhead=cluster_sistema];
+  "s4" -> "sal";
+  "sal" -> "ent" [color="#E69F00", style=bold, constraint=false];
+}

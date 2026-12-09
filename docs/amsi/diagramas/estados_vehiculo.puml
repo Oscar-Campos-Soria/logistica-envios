@@ -1,0 +1,15 @@
+@startuml
+!include estilo.iuml
+' Estados del vehiculo (EstadoVehiculo) con sus guardas: Vehiculo.IniciarRuta y Vehiculo.RegresarABase.
+' @metodo Vehiculo.IniciarRuta
+' @metodo Vehiculo.RegresarABase
+' @metodo Vehiculo.Cargar
+' @metodo ServicioReparto.IniciarRuta
+' @metodo ServicioReparto.FinalizarRuta
+hide empty description
+skinparam nodesep 40
+[*] --> EnBase
+EnBase --> EnRuta : iniciar ruta\n[con al menos un pedido]
+EnRuta --> EnBase : finalizar ruta\n[sin pedidos a bordo]
+EnBase --> EnBase : cargar pedido\n[cabe en la capacidad]
+@enduml

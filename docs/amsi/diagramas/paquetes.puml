@@ -1,0 +1,35 @@
+@startuml
+!include estilo.iuml
+
+' generado por scripts/amsi/uml.py desde las carpetas y los .csproj de src/
+skinparam packageStyle folder
+left to right direction
+skinparam nodesep 20
+skinparam ranksep 30
+package "Logistica.Benchmark" as P0 {
+  rectangle "Escenarios\nInfraestructura\nLineasBase" as N0
+}
+package "Logistica.Consola" as P1 {
+  rectangle "Arranque\nDemo\nDiagramas\nEntradaSalida\nMenus" as N1
+}
+package "Logistica.Dominio" as P2 {
+  rectangle "Entidades\nEnumeraciones\nExcepciones" as N2
+}
+package "Logistica.Estructuras" as P3 {
+  rectangle "Busqueda\nContratos\nExcepciones\nLineales\nNoLineales\nOrdenamiento" as N3
+}
+package "Logistica.Servicios" as P4 {
+  rectangle "AsignacionCarga\nAuditoria\nCatalogo\nClientes\nComposicion\nComun\nDespacho\nFlota\nLotes\nReparto\nRuteo\nSimulacion" as N4
+}
+package "Logistica.Web" as P5 {
+  rectangle "Api\nDtos\nRed\nSesion" as N5
+}
+P0 ..> P3 : <<import>>
+P0 ..> P2 : <<import>>
+P0 ..> P4 : <<import>>
+P1 ..> P4 : <<import>>
+P2 ..> P3 : <<import>>
+P4 ..> P2 : <<import>>
+P4 ..> P3 : <<import>>
+P5 ..> P4 : <<import>>
+@enduml

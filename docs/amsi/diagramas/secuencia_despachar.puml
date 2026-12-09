@@ -1,0 +1,22 @@
+@startuml
+!include estilo.iuml
+' Despachar el pedido mas urgente (RF-05), operacion revertible de la auditoria.
+' @endpoint POST /api/despacho/despachar
+autonumber
+actor Despachador as D
+participant ":SesionDemo" as SD
+participant ":Servicio\nAuditoria" as AU
+participant ":Operacion\nDespachar" as OD
+participant ":Servicio\nDespacho" as DE
+participant ":Cola\nPrioridad" as CP
+D -> SD : POST /api/despacho/despachar
+SD -> AU : Ejecutar(operacion)
+AU -> OD : Ejecutar()
+OD -> DE : DespacharSiguiente()
+DE -> CP : Desencolar()
+CP --> DE : raíz del montículo
+DE --> OD : pedido Despachado
+AU -> AU : Registrar(ahora, tipo, descripcion)
+AU --> SD : operación en la pila de deshacer
+SD --> D : 200 OK con la traza del montículo
+@enduml

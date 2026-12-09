@@ -1,0 +1,36 @@
+@startuml
+!include estilo.iuml
+skinparam swimlaneWidth 120
+skinparam wrapWidth 110
+' Proceso PROPUESTO (TO-BE), parte 2: asignacion de carga y reparto.
+' @metodo ServicioAsignacionCarga.AsignarPendientes
+' @metodo ServicioRuteo.PlanificarRecorrido
+' @metodo ServicioReparto.IniciarRuta
+' @metodo ServicioReparto.ConfirmarEntrega
+' @metodo ServicioReparto.RegistrarEntregaFallida
+' @metodo ServicioReparto.FinalizarRuta
+|Supervisor|
+start
+:Solicita la asignación;
+|Sistema|
+:Elige vehículo best-fit\n(AsignarPendientes);
+if (¿Cabe en un vehículo?) then (no)
+  :Queda al frente\nsin ser adelantado;
+  stop
+else (sí)
+endif
+|Sistema|
+:Inicia la ruta y calcula el recorrido (IniciarRuta, PlanificarRecorrido);
+|Transportista|
+:Visita cada parada del recorrido;
+if (¿Se entregó?) then (sí)
+  |Sistema|
+  :Marca Entregado (ConfirmarEntrega);
+else (no)
+  |Sistema|
+  :Vuelve a Despachado (RegistrarEntregaFallida);
+endif
+|Transportista|
+:Finaliza la ruta sin pedidos a bordo;
+stop
+@enduml

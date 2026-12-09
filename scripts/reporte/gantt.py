@@ -153,8 +153,10 @@ def gantt(fases, historia, datos, ruta):
                            Patch(facecolor=e.AZUL_CLARO, edgecolor=e.ROJO, linewidth=1.8, label="Planeado, ruta crítica"),
                            Patch(color=e.NARANJA, label="Real (git log)"),
                            Line2D([], [], marker="D", color="#8a3f00", linestyle="none", label="Hito (fin real)")],
-                  loc="upper right", ncol=2, fontsize=8)
-    abajo.set_xlim(historia[0][1] - timedelta(minutes=30), historia[-1][1] + timedelta(minutes=30))
+                  loc="lower left", ncol=1, fontsize=8)
+    # el acercamiento cubre solo los commits de las fases (un commit posterior de trabajo en curso no alarga el eje)
+    ultimo = max(t[1] for f in fases for t in intervalos(f, historia))
+    abajo.set_xlim(historia[0][1] - timedelta(minutes=30), ultimo + timedelta(minutes=30))
     abajo.xaxis.set_major_locator(mdates.HourLocator(interval=3))
     abajo.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m\n%H:%M"))
     abajo.set_xlabel("Ejecución real (cada barra va del commit anterior al commit de la fase)")
@@ -245,8 +247,12 @@ def main():
     with open(os.path.join(R, "generado", "cronograma.md"), "w", encoding="utf-8") as archivo:
         archivo.write("<!-- Generado por scripts/reporte/gantt.py (plan: supuestos/cronograma.json; real: git log). No editar a mano. -->\n\n"
                       + tablas(fases, historia, horas, datos, total, cronograma["participantes_raci"]))
-    calendario = historia[-1][1] - historia[0][1]
-    print(f"  commits: {len(historia)}, del {fmt(historia[0][1])} al {fmt(historia[-1][1])} ({calendario.total_seconds() / 3600:.1f} h de calendario)")
+    # solo los commits de las fases: los posteriores (trabajo en curso) no son parte del plan
+    de_fases = sorted({c for f in fases for c in f["commits"]}, key=lambda c: next(i for i, h in enumerate(historia) if h[0] == c))
+    primero = next(h for h in historia if h[0] == de_fases[0])[1]
+    ultimo = max(t[1] for f in fases for t in intervalos(f, historia))
+    calendario = ultimo - historia[0][1]
+    print(f"  commits: {len(de_fases)}, del {fmt(primero)} al {fmt(ultimo)} ({calendario.total_seconds() / 3600:.1f} h de calendario)")
     print(f"  ruta critica: {' -> '.join(critica(fases, datos))} ({total} h estimadas)")
     for f in fases:
         tramos = intervalos(f, historia)

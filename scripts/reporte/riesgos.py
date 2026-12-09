@@ -34,10 +34,10 @@ def evidencia(r):
 def tabla(riesgos):
     """El registro de riesgos en cuatro tablas (una sola seria ilegible al ancho de pagina): identificacion, analisis,
     respuesta y evidencia con riesgo residual."""
-    ident = ["| ID | Riesgo | Categoría | Causa | Evento | Consecuencia |", "|---|---|---|---|---|---|"]
-    analisis = ["| ID | P | I | Exposición | Nivel | Disparador |", "|---|---:|---:|---:|---|---|"]
-    respuesta = ["| ID | Estrategia | Plan de mitigación | Plan de contingencia | Responsable |", "|---|---|---|---|---|"]
-    residual = ["| ID | Evidencia en el repositorio | Residual (P × I) |", "|---|---|---|"]
+    ident = ["| ID | Riesgo | Categoría | Causa | Evento | Consecuencia |", "|----|--------------|-----------|------------|------------|--------------|"]
+    analisis = ["| ID | P | I | Exposición | Nivel | Disparador |", "|----|---:|---:|-----------:|--------|------------------------------|"]
+    respuesta = ["| ID | Estrategia | Plan de mitigación | Plan de contingencia | Responsable |", "|----|-----------|------------------------|------------------|-------------|"]
+    residual = ["| ID | Evidencia en el repositorio | Residual (P × I) |", "|----|------------------------------|--------------------|"]
     for r in riesgos:
         n, s = nivel(r["p"], r["i"])
         rn, rs = nivel(r["residual"]["p"], r["residual"]["i"])

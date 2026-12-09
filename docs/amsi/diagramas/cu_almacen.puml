@@ -1,0 +1,31 @@
+@startuml
+!include estilo.iuml
+
+left to right direction
+' generado por scripts/amsi/uml.py desde docs/reporte/datos/casos_uso.json
+actor "Recepcionista de almacén" as recepcionista
+actor "Despachador" as despachador
+rectangle "Almacén y despacho" {
+  usecase "UC1\nRegistrar pedido" as UC1
+  usecase "UC1a\nIndexar guías en el catálogo" as UC1a
+  usecase "UC7\nBuscar guía" as UC7
+  usecase "UC8\nConsultar pedidos" as UC8
+  usecase "UC2\nProcesar recepción" as UC2
+  usecase "UC2b\nDespachar pedido" as UC2b
+  usecase "UC2c\nCancelar pedido" as UC2c
+  usecase "UC9\nOrdenar lote de paquetes" as UC9
+  usecase "UCA\nRegistrar en la auditoría" as UCA
+}
+recepcionista -- UC1
+recepcionista -- UC7
+recepcionista -- UC8
+despachador -- UC8
+despachador -- UC2
+despachador -- UC2b
+despachador -- UC2c
+despachador -- UC9
+UC1 ..> UC1a : <<include>>
+UC2b ..> UCA : <<include>>
+UC2c ..> UCA : <<include>>
+UC2c ..> UC2 : <<extend>>
+@enduml

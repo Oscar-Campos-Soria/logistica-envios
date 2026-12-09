@@ -58,11 +58,11 @@
 
 : Flujo mensual del escenario base (MXN). {#tbl:cb-flujo}
 
-| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación | Recuperación descontada |
-|-----------|---------:|---------------:|------------:|------:|-----:|------:|------------:|------------:|
-| Pesimista | 3 % | ×2 (12,320) | 20,733 | 20.3 % | 2.33 | 145 % | 4.4 meses | 4.5 meses |
-| Base | 8 % | ×1 (6,160) | 43,076 | 63.2 % | 5.54 | 479 % | 1.6 meses | 1.6 meses |
-| Optimista | 12 % | ×0.8 (4,928) | 57,255 | 96.7 % | 7.94 | 728 % | 1.0 meses | 1.0 meses |
+| Escenario | Reducción de km | Costo de desarrollo (MXN) | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación descontada (meses) |
+|------------|-----------:|-------------:|--------:|---------:|-----:|------:|-------------:|
+| Pesimista | 3 % | ×2 (12,320) | 20,733 | 20.3 % | 2.33 | 145 % | 4.5 |
+| Base | 8 % | ×1 (6,160) | 43,076 | 63.2 % | 5.54 | 479 % | 1.6 |
+| Optimista | 12 % | ×0.8 (4,928) | 57,255 | 96.7 % | 7.94 | 728 % | 1.0 |
 
 : Indicadores a 12 meses por escenario. {#tbl:cb-sensibilidad}
 

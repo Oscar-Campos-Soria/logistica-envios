@@ -100,8 +100,11 @@ def main():
             propiedades = documento.getDocumentProperties()
             propiedades.Title = datos["titulo"]
             propiedades.Author = datos["alumno"]
-            propiedades.Subject = f"{datos['materia']}. {datos['alumno']}, matrícula {datos['matricula']}. {datos['institucion']}."
-            propiedades.Keywords = ("estructuras de datos", "ingeniería de software", "logística", "Dijkstra", "C#")
+            # asunto_pdf y palabras_clave son opcionales: el documento de AMSI pide como asunto solo la asignatura
+            propiedades.Subject = datos.get("asunto_pdf",
+                                            f"{datos['materia']}. {datos['alumno']}, matrícula {datos['matricula']}. {datos['institucion']}.")
+            propiedades.Keywords = tuple(datos.get("palabras_clave",
+                                                   ("estructuras de datos", "ingeniería de software", "logística", "Dijkstra", "C#")))
         # Sin recomprimir las imagenes: los diagramas y graficas conservan su nitidez.
         opciones_pdf = uno.Any("[]com.sun.star.beans.PropertyValue", (
             propiedad("UseLosslessCompression", True),

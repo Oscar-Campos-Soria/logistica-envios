@@ -1,0 +1,98 @@
+@startuml
+!include estilo.iuml
+' Modelo de clases del dominio (conceptual): atributos y operaciones clave de Logistica.Dominio, con multiplicidades.
+' verificar_modelos.py comprueba cada clase, propiedad y operacion contra src/.
+skinparam nodesep 30
+skinparam ranksep 40
+class Cliente {
+  +Id : int
+  +Nombre : string
+  +CodigoPostal : string
+  +NodoDomicilio : string
+}
+class Pedido {
+  +Folio : long
+  +FechaRegistro : DateTime
+  +Prioridad : Prioridad
+  +PesoTotalKg : double
+  +Estado : EstadoPedido
+  +Paquetes() : Paquete[]
+  +CambiarEstado(nuevo : EstadoPedido) : EstadoPedido
+}
+class Paquete {
+  +NumeroGuia : string
+  +PesoKg : double
+  +CodigoPostal : string
+  +Prioridad : Prioridad
+  +ClienteId : int
+}
+class Vehiculo {
+  +Placa : string
+  +CapacidadKg : double
+  +CargaActualKg : double
+  +CapacidadDisponibleKg : double
+  +Estado : EstadoVehiculo
+  +Cargar(pedido : Pedido)
+  +Descargar(folio : long) : bool
+  +Cabe(pesoKg : double) : bool
+  +IniciarRuta()
+  +RegresarABase()
+}
+class NodoDistribucion {
+  +Codigo : string
+  +Nombre : string
+  +Tipo : TipoNodo
+  +CodigoPostal : string
+}
+class ConexionVial {
+  +CodigoOrigen : string
+  +CodigoDestino : string
+  +DistanciaKm : double
+  +DobleSentido : bool
+}
+class TransicionesPedido <<static>> {
+  +EsValida(desde, hacia) : bool
+  +DestinosPermitidos(desde) : EstadoPedido[]
+  +EsTerminal(estado) : bool
+}
+class ClavePrioridadDespacho <<record struct>> {
+  +Prioridad : Prioridad
+  +FechaRegistro : DateTime
+  +Folio : long
+  +CompareTo(other) : int
+}
+enum Prioridad {
+  Express
+  Estandar
+}
+enum EstadoPedido {
+  Registrado
+  EnColaDespacho
+  Despachado
+  AsignadoAVehiculo
+  EnRuta
+  Entregado
+  Cancelado
+}
+enum EstadoVehiculo {
+  EnBase
+  EnRuta
+}
+enum TipoNodo {
+  AlmacenCentral
+  CentroAcopio
+  Domicilio
+}
+Cliente "1" -- "0..*" Pedido : registra >
+Pedido "1" *-- "1..*" Paquete : contiene >
+Vehiculo "0..1" o-- "0..*" Pedido : carga >
+Cliente "0..*" --> "1" NodoDistribucion : vive en >
+Vehiculo "0..*" --> "1" NodoDistribucion : tiene base en >
+ConexionVial "0..*" --> "2" NodoDistribucion : une >
+Pedido ..> TransicionesPedido : valida cada cambio
+Pedido ..> ClavePrioridadDespacho : se ordena por
+Pedido --> EstadoPedido
+Pedido --> Prioridad
+Vehiculo --> EstadoVehiculo
+NodoDistribucion --> TipoNodo
+@enduml

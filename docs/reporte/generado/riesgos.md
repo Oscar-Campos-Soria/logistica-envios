@@ -1,7 +1,7 @@
 <!-- Generado por scripts/reporte/riesgos.py desde docs/reporte/datos/riesgos.json. No editar a mano. -->
 
 | ID | Riesgo | Categoría | Causa | Evento | Consecuencia |
-|---|---|---|---|---|---|
+|----|--------------|-----------|------------|------------|--------------|
 | R01 | Degradación de QuickSort a tiempo cuadrático con datos repetidos u ordenados | Tecnológico | Pivote mal elegido ante datos repetidos u ordenados | QuickSort degrada a tiempo cuadrático | El ordenamiento de lotes se vuelve lento y se incumple la meta de rendimiento |
 | R02 | Desbordamiento de la pila de llamadas por recursión profunda | Tecnológico | Recursión sin cota de profundidad | Se agota la pila de llamadas (StackOverflowException) | El proceso termina sin posibilidad de capturar el error |
 | R03 | Fugas de memoria por referencias retenidas en estructuras (ranuras o enlaces sin limpiar) | Tecnológico | Ranuras o enlaces que no se limpian al eliminar | Las estructuras retienen objetos ya eliminados | La memoria crece durante una ejecución larga |
@@ -19,7 +19,7 @@
 : Registro de riesgos, identificación (fuente: docs/reporte/datos/riesgos.json). {#tbl:riesgos}
 
 | ID | P | I | Exposición | Nivel | Disparador |
-|---|---:|---:|---:|---|---|
+|----|---:|---:|-----------:|--------|------------------------------|
 | R01 | 3 | 4 | 12 | Medio | Las comparaciones medidas superan 3 n log₂ n en la prueba de 100,000 elementos o en el banco |
 | R02 | 3 | 5 | 15 | Alto | Falla la prueba de QuickSort con un millón de elementos o un grafo lineal muy grande |
 | R03 | 3 | 3 | 9 | Medio | Una prueba con WeakReference falla o el residual supera 64 B por ciclo |
@@ -37,9 +37,9 @@
 : Registro de riesgos, análisis cualitativo y cuantitativo (exposición = P × I; bajo de 1 a 6, medio de 8 a 12, alto de 15 a 25). {#tbl:riesgos-analisis}
 
 | ID | Estrategia | Plan de mitigación | Plan de contingencia | Responsable |
-|---|---|---|---|---|
+|----|-----------|------------------------|------------------|-------------|
 | R01 | Mitigar | Partición de 3 vías (Bentley-McIlroy), pivote por mediana de tres y corte a inserción en subarreglos de 16 o menos. | Ordenar el lote con MergeSort o HeapSort, ya implementados y probados | Alumno (rol A) |
-| R02 | Mitigar | QuickSort recursa solo sobre la zona menor (profundidad O(log n)); búsqueda binaria iterativa; la reconstrucción recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vértices. | Sustituir la reconstrucción recursiva del camino por la versión iterativa con pila propia | Alumno (rol A) |
+| R02 | Mitigar | QuickSort aplica la recursión solo a la zona menor (profundidad O(log n)); búsqueda binaria iterativa; la reconstrucción recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vértices. | Sustituir la reconstrucción recursiva del camino por la versión iterativa con pila propia | Alumno (rol A) |
 | R03 | Mitigar | Limpiar con default cada ranura liberada y desenlazar los nodos; pruebas con WeakReference y de estabilidad con 2,000 ciclos de vida. | Localizar la referencia con la prueba de estabilidad y limpiarla | Alumno (rol A) |
 | R04 | Mitigar | Pruebas contra el ejemplo de Cormen y prueba de propiedad contra Floyd-Warshall en 50 grafos aleatorios; validación de pesos no negativos. | Vaciar la caché de rutas y recalcular; corregir con ayuda de la traza | Alumno (rol A) |
 | R05 | Mitigar | Dispersión FNV-1a con mezcla final, número de cubetas potencia de 2 y rehash al superar el factor de carga 0.75. | Cambiar la función de dispersión a través de IFuncionDispersion | Alumno (rol A) |
@@ -55,7 +55,7 @@
 : Registro de riesgos, respuesta planificada. {#tbl:riesgos-respuesta}
 
 | ID | Evidencia en el repositorio | Residual (P × I) |
-|---|---|---|
+|----|------------------------------|--------------------|
 | R01 | `src/Logistica.Estructuras/Ordenamiento/QuickSort.cs`; prueba `QuickSort_TresValoresDistintos_CasiLineal`; prueba `QuickSort_100000Elementos_MenosDe3NLog2NComparaciones` | 1 × 3 = 3 Bajo. Una entrada adversaria (McIlroy) aún provoca el peor caso cuadrático; esta documentado y probado. |
 | R02 | `src/Logistica.Estructuras/Ordenamiento/QuickSort.cs`; prueba `Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica`; prueba `Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica`; prueba `CaminoHacia_CaminoLinealDe5000Vertices_SeReconstruyeCompleto` | 1 × 5 = 5 Bajo. Un grafo lineal de cientos de miles de vértices podría agotar la pila en ReconstruirRecursivo. |
 | R03 | `tests/Logistica.Tests/Estructuras/LiberacionMemoriaTests.cs`; `tests/Logistica.Tests/Servicios/EstabilidadMemoriaTests.cs`; prueba `ArregloDinamico_EliminarEn_NoRetieneReferencias`; prueba `CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno`; commit `10870a0` | 1 × 3 = 3 Bajo. Mutaciones 1 y 4 de docs/reporte/fuentes/mutaciones.md: las pruebas las detectan. |

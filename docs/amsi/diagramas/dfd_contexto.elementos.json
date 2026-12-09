@@ -1,0 +1,73 @@
+{
+ "clases": [
+  "ServicioRegistroPedidos",
+  "ServicioDespacho",
+  "ServicioCatalogo",
+  "ServicioAsignacionCarga",
+  "ServicioRuteo",
+  "ServicioReparto",
+  "ServicioAuditoria"
+ ],
+ "flujos_externos": [
+  [
+   "Cliente",
+   "entra",
+   "pedido (paquetes, domicilio)"
+  ],
+  [
+   "Cliente",
+   "sale",
+   "confirmación de entrega"
+  ],
+  [
+   "Cliente",
+   "sale",
+   "guía de rastreo"
+  ],
+  [
+   "Despachador",
+   "entra",
+   "orden de despacho o cancelación"
+  ],
+  [
+   "Despachador",
+   "sale",
+   "pedido más urgente"
+  ],
+  [
+   "Recepcionista de almacén",
+   "entra",
+   "consulta de guía"
+  ],
+  [
+   "Recepcionista de almacén",
+   "sale",
+   "folio y guías"
+  ],
+  [
+   "Supervisor / auditor",
+   "entra",
+   "deshacer / rehacer"
+  ],
+  [
+   "Supervisor / auditor",
+   "entra",
+   "solicitud de asignación"
+  ],
+  [
+   "Supervisor / auditor",
+   "sale",
+   "reporte de auditoría"
+  ],
+  [
+   "Transportista",
+   "entra",
+   "entrega confirmada o fallida"
+  ],
+  [
+   "Transportista",
+   "sale",
+   "hoja de ruta"
+  ]
+ ]
+}

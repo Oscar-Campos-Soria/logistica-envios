@@ -1,1 +1,1 @@
-Correctas! - Con error:     0, Superado:  1087, Omitido:     0, Total:  1087, Duración: 17 s - Logistica.Tests.dll (net10.0)
+Correctas! - Con error:     0, Superado:  1088, Omitido:     0, Total:  1088, Duración: 17 s - Logistica.Tests.dll (net10.0)

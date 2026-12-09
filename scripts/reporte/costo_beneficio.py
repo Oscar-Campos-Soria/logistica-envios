@@ -183,12 +183,12 @@ def meses_texto(x):
 
 
 def tabla_escenarios(resultados):
-    filas = ["| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación | Recuperación descontada |",
-             "|-----------|---------:|---------------:|------------:|------:|-----:|------:|------------:|------------:|"]
+    filas = ["| Escenario | Reducción de km | Costo de desarrollo (MXN) | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación descontada (meses) |",
+             "|------------|-----------:|-------------:|--------:|---------:|-----:|------:|-------------:|"]
     for nombre, red, factor, r in resultados:
+        recuperacion = "no se recupera" if r["prd"] is None else f"{r['prd']:.1f}"
         filas.append(f"| {nombre} | {red * 100:.0f} % | ×{factor:g} ({pesos(r['costos']['desarrollo'])}) | {pesos(r['vpn'])} | "
-                     f"{tir_corta(r)} | {r['bc']:.2f} | "
-                     f"{r['roi'] * 100:.0f} % | {meses_texto(r['pr'])} | {meses_texto(r['prd'])} |")
+                     f"{tir_corta(r)} | {r['bc']:.2f} | {r['roi'] * 100:.0f} % | {recuperacion} |")
     return "\n".join(filas) + "\n\n: Indicadores a 12 meses por escenario. {#tbl:cb-sensibilidad}\n"
 
 

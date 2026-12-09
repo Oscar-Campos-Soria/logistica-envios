@@ -1,0 +1,23 @@
+@startuml
+!include estilo.iuml
+' Registrar pedido (RF-27), parte 1: de la pagina web al servicio de registro, dentro de la seccion critica.
+' @endpoint POST /api/pedidos
+autonumber
+participant "Navegador\n(api.js)" as N
+participant ":Endpoints\nPedidos" as EP
+participant ":SesionDemo" as SD
+participant ":EstadoSesion" as ES
+participant ":ServicioRegistro\nPedidos" as RP
+N -> EP : POST /api/pedidos
+EP -> SD : EjecutarAsync(e => Alta(e, solicitud))
+critical una petición a la vez
+  SD -> ES : RegistrarManual(clienteId, paquetes)
+  ES -> RP : RegistrarManual(clienteId, paquetes)
+  ref over RP : Registrar en el catálogo y el buffer\n(figura siguiente)
+  RP --> ES : pedido
+  ES -> ES : Indexar(pedido)
+  ES --> SD : pedido
+end
+SD --> EP : ResultadoPedidoDto
+EP --> N : 201 Created
+@enduml

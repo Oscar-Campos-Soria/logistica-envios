@@ -1,0 +1,21 @@
+@startuml
+!include estilo.iuml
+
+' generado por scripts/amsi/uml.py: transiciones de TransicionesPedido con evento [guarda] de --exportar-diagramas
+hide empty description
+skinparam nodesep 15
+skinparam ranksep 15
+[*] --> Registrado : registrar pedido
+Registrado --> EnColaDespacho : procesar recepción\n[frente del buffer]
+Registrado --> Cancelado : cancelar\n[sin despachar]
+EnColaDespacho --> Despachado : despachar\n[raíz del montículo]
+EnColaDespacho --> Cancelado : cancelar\n[sin despachar]
+Despachado --> EnColaDespacho : deshacer despacho\n[pendiente de carga]
+Despachado --> AsignadoAVehiculo : asignar best-fit\n[cabe en un vehículo]
+AsignadoAVehiculo --> Despachado : deshacer asignación\n[a bordo]
+AsignadoAVehiculo --> EnRuta : iniciar ruta\n[vehículo con carga]
+EnRuta --> Despachado : entrega fallida\n[con motivo]
+EnRuta --> Entregado : confirmar entrega\n[a bordo]
+Entregado --> [*]
+Cancelado --> [*]
+@enduml

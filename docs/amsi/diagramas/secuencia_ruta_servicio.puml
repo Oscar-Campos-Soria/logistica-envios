@@ -1,0 +1,24 @@
+@startuml
+!include estilo.iuml
+' Calcular la ruta minima (RF-10), parte 2: cache por origen, Dijkstra con monticulo y reconstruccion del camino.
+' @campo ServicioRuteo._cache
+autonumber
+participant ":ServicioRuteo" as RU
+participant ":RedLogistica" as RL
+participant ":TablaHash" as TH
+participant ":Dijkstra" as DJ
+participant ":Resultado\nDijkstra" as RD
+RU -> RL : ObtenerNodo(codigoOrigen)
+RU -> RL : ObtenerNodo(codigoDestino)
+RU -> TH : IntentarObtener(origen, out guardado)
+alt sin resultado en la caché
+  RU -> DJ : Calcular(grafo, origen, conTraza)
+  DJ --> RU : resultado
+else con resultado guardado
+  TH --> RU : guardado
+end
+RU -> RD : ExisteCamino(codigoDestino)
+RU -> RD : CaminoHacia(codigoDestino)
+RU -> RD : DistanciaA(codigoDestino)
+RD --> RU : camino y km
+@enduml

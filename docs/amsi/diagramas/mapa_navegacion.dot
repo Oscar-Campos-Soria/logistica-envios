@@ -1,0 +1,30 @@
+digraph "Mapa de navegacion" {
+  rankdir=LR;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.12, ranksep=0.6];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "inicio" [shape=box, style="filled,rounded", fillcolor="#EBEBEB", color="#555555", fontsize=10, label="index.html\n(menú lateral, siempre visible)"];
+  "dashboard" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/dashboard\nIndicadores y flota"];
+  "inicio" -> "dashboard";
+  "pedidos" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/pedidos\nAlta, consulta, filtros\ny búsqueda de guía"];
+  "inicio" -> "pedidos";
+  "clientes" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/clientes\nAltas, cambios y bajas\nde clientes"];
+  "inicio" -> "clientes";
+  "despacho" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/despacho\nBuffer y montículo\nanimados"];
+  "inicio" -> "despacho";
+  "red" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/red\nMapa y Dijkstra\nanimado"];
+  "inicio" -> "red";
+  "flota" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/flota\nVehículos, asignación\ny reparto"];
+  "inicio" -> "flota";
+  "auditoria" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=9, label="#/auditoria\nPilas y bitácora"];
+  "inicio" -> "auditoria";
+  "api" [shape=box, style="filled,rounded", fillcolor="#FBF7C8", color="#555555", fontsize=9, label="API HTTP /api/* (JSON)\nmisma sesión compartida"];
+  "dashboard" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "pedidos" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "clientes" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "despacho" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "red" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "flota" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+  "auditoria" -> "api" [style=dashed, arrowhead=vee, color="#777777"];
+}

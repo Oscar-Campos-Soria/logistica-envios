@@ -1,0 +1,37 @@
+digraph "Arbol de problemas" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.18, ranksep=0.4];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "P" [shape=box, style="filled,rounded", fillcolor="#F7D7C4", color="#D55E00", fontsize=11, label="Gestión manual e ineficiente de los envíos\nen la paquetería local (caso simulado)", penwidth=1.6];
+  "E0" [shape=box, style="filled,rounded", fillcolor="#FBE7BD", color="#E69F00", fontsize=10, label="Clientes\ninsatisfechos"];
+  "P" -> "E0";
+  "E1" [shape=box, style="filled,rounded", fillcolor="#FBE7BD", color="#E69F00", fontsize=10, label="Más costo de\ncombustible y\nreentregas"];
+  "P" -> "E1";
+  "E2" [shape=box, style="filled,rounded", fillcolor="#FBE7BD", color="#E69F00", fontsize=10, label="Errores sin\nrevertir ni\nrastrear"];
+  "P" -> "E2";
+  "E3" [shape=box, style="filled,rounded", fillcolor="#FBE7BD", color="#E69F00", fontsize=10, label="Vehículos\nsubutilizados o\nsobrecargados"];
+  "P" -> "E3";
+  "C0" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, label="Priorización\nmanual de\nlos pedidos"];
+  "C0" -> "P";
+  "R00" [shape=box, style="filled,rounded", fillcolor="white", color="#555555", fontsize=9, label="El orden de\nsalida depende\nde la memoria\ndel despachador"];
+  "R00" -> "C0";
+  "C1" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, label="Búsqueda\nlenta de guías"];
+  "C1" -> "P";
+  "R10" [shape=box, style="filled,rounded", fillcolor="white", color="#555555", fontsize=9, label="Registro en\nhojas y listas\nsin índice"];
+  "R10" -> "C1";
+  "C2" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, label="Rutas sin\noptimizar"];
+  "C2" -> "P";
+  "R20" [shape=box, style="filled,rounded", fillcolor="white", color="#555555", fontsize=9, label="La ruta se\nelige por\ncostumbre"];
+  "R20" -> "C2";
+  "C3" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, label="Falta de\ntrazabilidad y\nreversibilidad"];
+  "C3" -> "P";
+  "R30" [shape=box, style="filled,rounded", fillcolor="white", color="#555555", fontsize=9, label="Sin bitácora\nni forma de\ndeshacer"];
+  "R30" -> "C3";
+  "C4" [shape=box, style="filled,rounded", fillcolor="#D6E8F5", color="#0072B2", fontsize=10, label="Mala\nasignación\nde la carga"];
+  "C4" -> "P";
+  "R40" [shape=box, style="filled,rounded", fillcolor="white", color="#555555", fontsize=9, label="Carga\nrepartida a ojo,\nsin capacidades"];
+  "R40" -> "C4";
+  { rank=same; "E0"; "E1"; "E2"; "E3"; }
+}

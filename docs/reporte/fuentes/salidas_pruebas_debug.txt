@@ -40,7 +40,7 @@
  Entradas obsoletas descartadas (eliminacion perezosa): 3
   Correctas Logistica.Tests.Servicios.EstabilidadMemoriaTests.CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno
   Mensajes de salida estándar:
- memoria viva: ciclo 200 = 8,268,608 B, ciclo 2000 = 9,842,072 B, crecimiento = 1,573,464 B
- por diseno: catalogo 1800 paquetes = 408,504 B; bitacora 7200 entradas = 1,151,232 B
- residual = 13,728 B (7.6 B/ciclo); un pedido retenido cuesta 128 B -> umbral = 115,200 B
-[xUnit.net 00:00:04.39]   Finished:    Logistica.Tests
+ memoria viva: ciclo 200 = 8,418,496 B, ciclo 2000 = 9,991,960 B, crecimiento = 1,573,464 B
+ por diseno: catalogo 1800 paquetes = 409,040 B; bitacora 7200 entradas = 1,151,232 B
+ residual = 13,192 B (7.3 B/ciclo); un pedido retenido cuesta 128 B -> umbral = 115,200 B
+[xUnit.net 00:00:04.33]   Finished:    Logistica.Tests

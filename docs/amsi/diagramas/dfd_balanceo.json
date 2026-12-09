@@ -1,0 +1,304 @@
+{
+ "flujos_nivel1": [
+  [
+   "1.0",
+   "Cliente",
+   "entra",
+   "pedido (paquetes, domicilio)"
+  ],
+  [
+   "3.0",
+   "Cliente",
+   "sale",
+   "guía de rastreo"
+  ],
+  [
+   "6.0",
+   "Cliente",
+   "sale",
+   "confirmación de entrega"
+  ],
+  [
+   "3.0",
+   "Recepcionista de almacén",
+   "entra",
+   "consulta de guía"
+  ],
+  [
+   "1.0",
+   "Recepcionista de almacén",
+   "sale",
+   "folio y guías"
+  ],
+  [
+   "2.0",
+   "Despachador",
+   "entra",
+   "orden de despacho o cancelación"
+  ],
+  [
+   "2.0",
+   "Despachador",
+   "sale",
+   "pedido más urgente"
+  ],
+  [
+   "6.0",
+   "Transportista",
+   "entra",
+   "entrega confirmada o fallida"
+  ],
+  [
+   "5.0",
+   "Transportista",
+   "sale",
+   "hoja de ruta"
+  ],
+  [
+   "4.0",
+   "Supervisor / auditor",
+   "entra",
+   "solicitud de asignación"
+  ],
+  [
+   "7.0",
+   "Supervisor / auditor",
+   "entra",
+   "deshacer / rehacer"
+  ],
+  [
+   "7.0",
+   "Supervisor / auditor",
+   "sale",
+   "reporte de auditoría"
+  ],
+  [
+   "1.0",
+   "D1",
+   "sale",
+   "pedido registrado"
+  ],
+  [
+   "D1",
+   "1.0",
+   "entra",
+   "pedido registrado"
+  ],
+  [
+   "1.0",
+   "3.0",
+   "sale",
+   "paquetes"
+  ],
+  [
+   "3.0",
+   "1.0",
+   "entra",
+   "paquetes"
+  ],
+  [
+   "3.0",
+   "D3",
+   "sale",
+   "guía indexada"
+  ],
+  [
+   "D3",
+   "3.0",
+   "entra",
+   "guía indexada"
+  ],
+  [
+   "D3",
+   "3.0",
+   "sale",
+   "paquete"
+  ],
+  [
+   "3.0",
+   "D3",
+   "entra",
+   "paquete"
+  ],
+  [
+   "D1",
+   "2.0",
+   "sale",
+   "pedido recibido"
+  ],
+  [
+   "2.0",
+   "D1",
+   "entra",
+   "pedido recibido"
+  ],
+  [
+   "2.0",
+   "D2",
+   "sale",
+   "pedido en cola"
+  ],
+  [
+   "D2",
+   "2.0",
+   "entra",
+   "pedido en cola"
+  ],
+  [
+   "D2",
+   "2.0",
+   "sale",
+   "raíz del montículo"
+  ],
+  [
+   "2.0",
+   "D2",
+   "entra",
+   "raíz del montículo"
+  ],
+  [
+   "D2",
+   "4.0",
+   "sale",
+   "siguiente por urgencia"
+  ],
+  [
+   "4.0",
+   "D2",
+   "entra",
+   "siguiente por urgencia"
+  ],
+  [
+   "D5",
+   "4.0",
+   "sale",
+   "capacidad disponible"
+  ],
+  [
+   "4.0",
+   "D5",
+   "entra",
+   "capacidad disponible"
+  ],
+  [
+   "4.0",
+   "D5",
+   "sale",
+   "pedido cargado"
+  ],
+  [
+   "D5",
+   "4.0",
+   "entra",
+   "pedido cargado"
+  ],
+  [
+   "D4",
+   "5.0",
+   "sale",
+   "calles (km)"
+  ],
+  [
+   "5.0",
+   "D4",
+   "entra",
+   "calles (km)"
+  ],
+  [
+   "D5",
+   "6.0",
+   "sale",
+   "carga del vehículo"
+  ],
+  [
+   "6.0",
+   "D5",
+   "entra",
+   "carga del vehículo"
+  ],
+  [
+   "6.0",
+   "5.0",
+   "sale",
+   "paradas"
+  ],
+  [
+   "5.0",
+   "6.0",
+   "entra",
+   "paradas"
+  ],
+  [
+   "5.0",
+   "6.0",
+   "sale",
+   "recorrido"
+  ],
+  [
+   "6.0",
+   "5.0",
+   "entra",
+   "recorrido"
+  ],
+  [
+   "2.0",
+   "7.0",
+   "sale",
+   "operación"
+  ],
+  [
+   "7.0",
+   "2.0",
+   "entra",
+   "operación"
+  ],
+  [
+   "4.0",
+   "7.0",
+   "sale",
+   "operación"
+  ],
+  [
+   "7.0",
+   "4.0",
+   "entra",
+   "operación"
+  ],
+  [
+   "6.0",
+   "7.0",
+   "sale",
+   "operación"
+  ],
+  [
+   "7.0",
+   "6.0",
+   "entra",
+   "operación"
+  ],
+  [
+   "7.0",
+   "D6",
+   "sale",
+   "registro"
+  ],
+  [
+   "D6",
+   "7.0",
+   "entra",
+   "registro"
+  ],
+  [
+   "D6",
+   "7.0",
+   "sale",
+   "cima de la pila"
+  ],
+  [
+   "7.0",
+   "D6",
+   "entra",
+   "cima de la pila"
+  ]
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "metodos": [
+  "ServicioAsignacionCarga.AsignarPendientes",
+  "ServicioAsignacionCarga.IntentarVerSiguiente",
+  "ServicioAsignacionCarga.ExcedeLaFlota",
+  "ServicioAsignacionCarga.MejorAjuste",
+  "ServicioAsignacionCarga.IntentarRechazarPorPeso",
+  "ServicioDespacho.IntentarVerSiguienteDeCarga"
+ ],
+ "textos": [
+  [
+   "src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs",
+   "MotivoDetencion.SinVehiculos"
+  ],
+  [
+   "src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs",
+   "MotivoDetencion.NoCabeEnNingunVehiculo"
+  ],
+  [
+   "src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs",
+   "MotivoDetencion.ColaVacia"
+  ],
+  [
+   "src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs",
+   "vehiculo.Estado == EstadoVehiculo.EnBase"
+  ]
+ ]
+}
