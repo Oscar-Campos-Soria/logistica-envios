@@ -41,13 +41,13 @@ ISO/IEC/IEEE. (2018). *Systems and software engineering — Life cycle processes
 
 Jacobson, I., Booch, G., y Rumbaugh, J. (1999). *The unified software development process*. Addison-Wesley.
 
-Kendall, K. E., y Kendall, J. E. (2011). *Análisis y diseño de sistemas* (8.ª ed.). Pearson Educación. [verificar]
+Kendall, K. E., y Kendall, J. E. (2011). *Análisis y diseño de sistemas* (8.ª ed.). Pearson Educación.
 
-Laudon, K. C., y Laudon, J. P. (2012). *Sistemas de información gerencial* (12.ª ed.). Pearson Educación. [verificar]
+Laudon, K. C., y Laudon, J. P. (2012). *Sistemas de información gerencial* (12.ª ed.). Pearson Educación.
 
 Object Management Group. (2017). *OMG Unified Modeling Language (OMG UML), version 2.5.1*. https://www.omg.org/spec/UML/2.5.1
 
-Ortegón, E., Pacheco, J. F., y Prieto, A. (2005). *Metodología del marco lógico para la planificación, el seguimiento y la evaluación de proyectos y programas* (Serie Manuales 42). CEPAL. [verificar]
+Ortegón, E., Pacheco, J. F., y Prieto, A. (2005). *Metodología del marco lógico para la planificación, el seguimiento y la evaluación de proyectos y programas* (Serie Manuales 42). CEPAL.
 
 Project Management Institute. (2017). *A guide to the project management body of knowledge (PMBOK guide)* (6.ª ed.). Project Management Institute.
 

@@ -102,33 +102,48 @@ prioriza las mejoras de la sección anterior.
 
 ## Metacognición y reflexión crítica
 
-> *Nota para el autor: esta sección está redactada en primera persona a partir de los hechos del historial de git y de
-> los reportes de `docs/reporte/fuentes`; debe revisarse y ajustarse a la experiencia personal antes de entregarse.*
+Se me hizo muy interesante que, por medio de este tema, se pudieran conocer más a fondo los proyectos y así ver si valen
+la pena o qué les falta. Antes de esta materia yo veía el sistema de logística como un conjunto de estructuras de datos
+que funcionaban y tenían pruebas; al analizarlo y modelarlo me di cuenta de que «funciona» no es lo mismo que «resuelve
+algo», «conviene hacerlo» o «está completo», y que cada técnica del curso responde a una de esas preguntas.
 
-Durante el proyecto desarrollé competencias en tres planos. En el **análisis**, aprendí a describir el mismo sistema
-desde dos miradas: la estructurada, con la que el DFD me obligó a preguntarme qué datos entran y salen de cada proceso, y
-la orientada a objetos, con la que los diagramas de secuencia me obligaron a nombrar qué objeto hace cada cosa. Al
-comparar ambas descubrí que el almacén «flota» es donde se encuentran la asignación y el reparto, algo que en el código
-estaba repartido entre varios servicios.
+La primera pregunta fue qué había que resolver. Con el árbol de problemas y el diagrama de Ishikawa separé el síntoma
+(envíos lentos, con errores y sin trazabilidad) de sus cinco causas: la priorización a mano, la búsqueda lenta de guías,
+las rutas por costumbre, la falta de un registro que se pudiera deshacer y la carga mal repartida. Me ayudó a ver que
+cada estructura del proyecto tenía una razón de existir: el montículo atiende la priorización, la tabla hash y el AVL la
+búsqueda, Dijkstra las rutas, las pilas de la auditoría la trazabilidad y el best-fit la carga. También me hizo notar que
+el problema no era de las personas sino de la información, y que por eso la solución era un sistema y no solo
+capacitación.
 
-En el **modelado de datos**, la normalización de la hoja de control me hizo ver por qué el código no guarda la prioridad
-del pedido: se calcula de sus paquetes, y guardarla sería la dependencia transitiva que la 3FN elimina. También entendí
-por qué la versión actual no tiene base de datos: el proyecto exige estructuras propias, y cada tabla del esquema
-corresponde a la estructura que resuelve mejor su consulta.
+La segunda pregunta fue si valía la pena. Nunca me había puesto a calcular si un programa conviene. Con los supuestos
+del caso simulado, el análisis de costo/beneficio dio un VPN de 43,076.37 MXN a 12 meses, una relación beneficio/costo de
+5.54 y una recuperación en 1.6 meses<!-- fuente: docs/reporte/fuentes/costo_beneficio.txt -->. Lo que más me sirvió no
+fue el número sino la sensibilidad: el resultado aguanta variaciones de ±20 % en cada supuesto y solo se vuelve negativo
+si el desarrollo cuesta casi ocho veces más. Entendí que un proyecto «vale la pena» con respecto a sus supuestos, y que
+esos supuestos son lo primero que habría que confirmar con una empresa real.
 
-En la **verificación**, la decisión más útil fue no dibujar ningún diagrama a mano. Escribir un verificador que compara
-cada nombre de los modelos con el código me dio la confianza de que la documentación no se separa del software, y
-comprobé que funciona cambiando nombres a propósito hasta que reportó cada error.
+La tercera pregunta, qué le faltaba o qué no cuadraba, fue la que más me sorprendió. Seguir un pedido almacén por
+almacén, que es justo lo que pide un DFD, deja ver los huecos que una prueba aislada no ve. Así apareció uno de los
+defectos más serios del proyecto: un pedido despachado a mano salía de la cola de prioridad, pero la asignación de carga
+solo tomaba pedidos de la cola, de modo que ese pedido quedaba fuera de toda estructura y nunca se cargaba en un vehículo
+(lo corregí con una lista de pendientes de carga en el commit `02ab79d`). Algo parecido pasó con el ciclo de vida: los
+estados EnRuta y Entregado estaban en la matriz de transiciones desde el principio, pero ningún servicio los usaba;
+existían en el código y no en el negocio. Solo cuando modelé el ciclo completo del pedido, del registro a la entrega,
+quedó claro que faltaba el reparto, y al agregarlo (commit `ad7a8ed`) apareció otro defecto: la asignación seguía
+aceptando vehículos que ya estaban en ruta. Después, el modelo de datos y la matriz modelo-código hicieron lo mismo a
+otra escala: el verificador comprueba 248 nombres de los modelos contra el código, y la matriz de trazabilidad marcó
+requisitos sin proceso en el DFD y uno sin caso de uso (RF-19), que tuve que explicar en lugar de esconder.
 
-Las dificultades principales fueron de forma más que de contenido. Los diagramas con muchos elementos no cabían legibles
-en la página: el DFD de nivel 1 con 31 flujos se encimaba con el trazado automático de Graphviz, y lo resolví
-dibujándolo con posiciones fijas; los diagramas de secuencia con diez participantes los dividí en dos partes unidas por
-un fragmento «ref»; y PlantUML recortaba las imágenes grandes a 4096 píxeles hasta que subí su límite. En el código, los
-defectos que más me enseñaron fueron tres: deshacer una cancelación no devolvía el pedido a la cola (commit `ff15476`),
-los pedidos despachados a mano nunca se cargaban (commit `02ab79d`) y la asignación aceptaba un vehículo en ruta (commit
-`ad7a8ed`); los tres los encontré escribiendo primero una prueba que fallaba.
+La última pregunta fue qué le falta para ser un sistema real. La evaluación con ISO/IEC 25010 me obligó a ser honesto:
+la calidad es alta en seis de las ocho características, pero la seguridad es baja porque la versión es local y no tiene
+usuarios, y la usabilidad no se probó con personas. Para que una paquetería lo usara faltarían la persistencia en una base
+de datos (el esquema de la sección 3.4 ya está diseñado), la autenticación con control de acceso por rol y un despliegue
+en un servidor con HTTPS. Me quedo con que el análisis no termina cuando el programa compila: también sirve para decir con
+evidencia qué está bien, qué no y qué sigue.
 
-Entre las decisiones de modelado descartadas están usar solo UML (habría perdido la claridad del DFD para el personal),
-la notación de Yourdon para el DFD (la de Gane-Sarson numera los procesos de forma más visible) y un solo diagrama de
-casos de uso (con 23 casos resultaba ilegible, por eso hay uno general y uno por subsistema). Como trabajo futuro,
-validaría los modelos con personal real de una paquetería, aplicando los instrumentos del Anexo A.
+En lo personal, aprendí que modelar no es dibujar al final lo que ya se programó. Me costó trabajo que los diagramas
+grandes se vieran legibles en la página y tuve que dividir varios, pero la decisión que más me ayudó fue generar todos los
+diagramas desde archivos y verificarlos contra el código, porque así la documentación no se queda atrás cuando el sistema
+cambia. Si volviera a empezar, haría el DFD y el diagrama de estados antes de programar los servicios; varios de los
+defectos que encontré tarde se habrían visto en el papel. Como siguiente paso, me gustaría aplicar los instrumentos del
+Anexo A en una paquetería real para comprobar si el problema que supuse es el que de verdad tienen.

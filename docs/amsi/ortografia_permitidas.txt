@@ -399,3 +399,6 @@ wwwroot
 xUnit
 xx
 Yourdon
+Estandar
+kmnullnull
+modelarlo
