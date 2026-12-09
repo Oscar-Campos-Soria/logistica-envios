@@ -1,0 +1,40 @@
+{
+ "metodos": [
+  "SesionDemo.EjecutarAsync",
+  "ServicioAsignacionCarga.AsignarPendientes",
+  "ServicioDespacho.IntentarVerSiguienteDeCarga",
+  "ServicioDespacho.IntentarVerSiguiente",
+  "ServicioAsignacionCarga.ExcedeLaFlota",
+  "ServicioAsignacionCarga.MejorAjuste",
+  "ServicioAsignacionCarga.IntentarVerSiguiente",
+  "ServicioAuditoria.Ejecutar",
+  "OperacionAsignarAVehiculo.Ejecutar",
+  "ServicioDespacho.DespacharParaCarga",
+  "ServicioDespacho.TomarSiguienteDeCarga",
+  "Vehiculo.Cargar",
+  "Pedido.CambiarEstado",
+  "ConvertidorRed.Asignacion"
+ ],
+ "campos": [
+  [
+   "SesionDemo",
+   "_candado"
+  ],
+  [
+   "ServicioAuditoria",
+   "_deshacer"
+  ],
+  [
+   "ServicioAuditoria",
+   "_rehacer"
+  ]
+ ],
+ "clases": [
+  "EndpointsFlota",
+  "ResultadoAsignacion",
+  "ResultadoAsignarDto"
+ ],
+ "endpoints": [
+  "POST /api/flota/asignar"
+ ]
+}

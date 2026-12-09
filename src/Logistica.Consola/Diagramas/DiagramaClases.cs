@@ -14,10 +14,14 @@ namespace Logistica.Consola.Diagramas;
 public static class DiagramaClases
 {
     /// <summary>Maximo de atributos por clase; el resto se resume en una linea.</summary>
-    public const int MaximoAtributos = 6;
+    public const int MaximoAtributos = 4;
+
+    /// <summary>Longitud maxima de una linea de miembro; las mas largas se recortan con "…" para que el diagrama quepa
+    /// al ancho de la pagina con letra legible.</summary>
+    public const int LongitudMaximaLinea = 34;
 
     /// <summary>Maximo de metodos por clase; el resto se resume en una linea.</summary>
-    public const int MaximoMetodos = 7;
+    public const int MaximoMetodos = 4;
 
     private const BindingFlags Declarados = BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
 
@@ -57,8 +61,7 @@ public static class DiagramaClases
         var dot = new StringBuilder();
         dot.Append("digraph ").Append(ExportacionDot.Texto(titulo)).AppendLine(" {");
         dot.Append("  rankdir=").Append(horizontal ? "RL" : "BT").AppendLine(";");
-        dot.Append("  graph [fontname=\"Liberation Sans\", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label=")
-            .Append(ExportacionDot.Texto(titulo)).AppendLine("];");
+        dot.AppendLine("  graph [fontname=\"Liberation Sans\", nodesep=0.15, ranksep=0.4, pad=0.05];"); // sin titulo: lo da el documento
         dot.AppendLine("  node [shape=record, fontname=\"Liberation Sans\", fontsize=9];");
         dot.AppendLine("  edge [fontname=\"Liberation Sans\", fontsize=8];");
         foreach (Type tipo in tipos)
@@ -199,7 +202,8 @@ public static class DiagramaClases
         int mostradas = Math.Min(lineas.Length, maximo);
         for (int i = 0; i < mostradas; i++)
         {
-            texto.Append(FormatoUml.Escapar(lineas[i])).Append("\\l");
+            string linea = lineas[i].Length > LongitudMaximaLinea ? lineas[i][..(LongitudMaximaLinea - 1)] + "…" : lineas[i];
+            texto.Append(FormatoUml.Escapar(linea)).Append("\\l");
         }
 
         if (lineas.Length > maximo)

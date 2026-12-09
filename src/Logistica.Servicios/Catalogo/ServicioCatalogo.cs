@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using Logistica.Dominio.Entidades;
 using Logistica.Estructuras.Excepciones;
@@ -117,6 +118,39 @@ public sealed class ServicioCatalogo
         }
 
         throw new ClaveNoEncontradaException($"La guia '{guia}' no esta registrada en el catalogo.");
+    }
+
+    /// <summary>
+    /// Busca una guia con la tabla hash y con <see cref="BuscarSecuencial"/>, midiendo ambos tiempos con
+    /// <see cref="Stopwatch"/>. Antes de medir hace una llamada de calentamiento de cada busqueda (la primera incluye la
+    /// compilacion JIT y sesgaria la comparacion). Es UNA medicion orientativa; las rigurosas estan en el banco de pruebas.
+    /// </summary>
+    /// <remarks>Tiempo O(n) por la busqueda secuencial; espacio O(1).</remarks>
+    /// <param name="guia">Guia a buscar.</param>
+    /// <returns>El paquete (o <c>null</c>) y los dos tiempos en microsegundos.</returns>
+    /// <exception cref="ArgumentNullException">Si la guia es <c>null</c>.</exception>
+    public ComparacionBusqueda CompararBusquedas(string guia)
+    {
+        ArgumentNullException.ThrowIfNull(guia);
+        bool existe = IntentarObtenerPorGuia(guia, out _);
+        if (existe)
+        {
+            BuscarSecuencial(guia);
+        }
+
+        long t0 = Stopwatch.GetTimestamp();
+        bool encontrada = IntentarObtenerPorGuia(guia, out Paquete? paquete);
+        long t1 = Stopwatch.GetTimestamp();
+        double hash = Stopwatch.GetElapsedTime(t0, t1).TotalMicroseconds;
+        if (!encontrada)
+        {
+            return new ComparacionBusqueda(guia, null, hash, null);
+        }
+
+        long t2 = Stopwatch.GetTimestamp();
+        BuscarSecuencial(guia);
+        long t3 = Stopwatch.GetTimestamp();
+        return new ComparacionBusqueda(guia, paquete, hash, Stopwatch.GetElapsedTime(t2, t3).TotalMicroseconds);
     }
 
     /// <summary>Elimina el paquete de los tres indices.</summary>

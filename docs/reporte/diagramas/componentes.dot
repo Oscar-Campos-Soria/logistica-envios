@@ -1,0 +1,29 @@
+digraph "Componentes" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.2, ranksep=0.5];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "Logistica.Estructuras" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Estructuras</b></td></tr><tr><td align="left" balign="left"><i>«provided interfaces»</i><br/>ICola, IColaPrioridad<br/>IDiccionario, IFuncionDispersion<br/>IGrafo, IGrafoLectura<br/>IPila</td></tr></table>>];
+  "Logistica.Dominio" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Dominio</b></td></tr></table>>];
+  "Logistica.Servicios" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Servicios</b></td></tr><tr><td align="left" balign="left"><i>«provided interfaces»</i><br/>IBufferRecepcion, IOperacionRevertible<br/>IReloj</td></tr><tr><td align="left" balign="left" border="1" sides="T"><i>«required interfaces»</i><br/>IGrafoLectura</td></tr></table>>];
+  "Logistica.Consola" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Consola</b></td></tr><tr><td align="left" balign="left"><i>«provided interfaces»</i><br/>IConsola, IMenu<br/>CLI: --demo, --exportar-diagramas</td></tr><tr><td align="left" balign="left" border="1" sides="T"><i>«required interfaces»</i><br/>IBufferRecepcion, IOperacionRevertible<br/>IReloj</td></tr></table>>];
+  "Logistica.Web" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Web</b></td></tr><tr><td align="left" balign="left"><i>«provided interfaces»</i><br/>API HTTP /api/* (localhost:5080)</td></tr><tr><td align="left" balign="left" border="1" sides="T"><i>«required interfaces»</i><br/>IBufferRecepcion, IOperacionRevertible</td></tr></table>>];
+  "Logistica.Benchmark" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Benchmark</b></td></tr><tr><td align="left" balign="left"><i>«provided interfaces»</i><br/>CSV de resultados</td></tr></table>>];
+  "Logistica.Tests" [shape=none, margin=0, fontsize=9, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0072B2"><tr><td bgcolor="#D6E8F5" border="1" sides="B">«component»<br/><b>Logistica.Tests</b></td></tr><tr><td align="left" balign="left" border="1" sides="T"><i>«required interfaces»</i><br/>IBufferRecepcion, ICola<br/>IConsola, IDiccionario<br/>IFuncionDispersion, IGrafo<br/>IMenu, IOperacionRevertible<br/>IPila, IReloj</td></tr></table>>];
+  "Logistica.Dominio" -> "Logistica.Estructuras" [style=dashed, arrowhead=vee];
+  "Logistica.Servicios" -> "Logistica.Dominio" [style=dashed, arrowhead=vee];
+  "Logistica.Servicios" -> "Logistica.Estructuras" [style=dashed, arrowhead=vee];
+  "Logistica.Consola" -> "Logistica.Servicios" [style=dashed, arrowhead=vee];
+  "Logistica.Web" -> "Logistica.Servicios" [style=dashed, arrowhead=vee];
+  "Logistica.Benchmark" -> "Logistica.Estructuras" [style=dashed, arrowhead=vee];
+  "Logistica.Benchmark" -> "Logistica.Dominio" [style=dashed, arrowhead=vee];
+  "Logistica.Benchmark" -> "Logistica.Servicios" [style=dashed, arrowhead=vee];
+  "Logistica.Tests" -> "Logistica.Estructuras" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  "Logistica.Tests" -> "Logistica.Dominio" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  "Logistica.Tests" -> "Logistica.Servicios" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  "Logistica.Tests" -> "Logistica.Consola" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  "Logistica.Tests" -> "Logistica.Benchmark" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  "Logistica.Tests" -> "Logistica.Web" [style=dashed, arrowhead=vee, color="#9a9a9a"];
+  { rank=same; "Logistica.Consola"; "Logistica.Web"; "Logistica.Benchmark"; "Logistica.Tests"; }
+}

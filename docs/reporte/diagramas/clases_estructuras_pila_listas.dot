@@ -1,0 +1,14 @@
+digraph "Estructuras: pila, arreglo dinamico y lista doble" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "IPila" [label="«interface»\nIPila\<T\>|+ Contar : int\l+ EstaVacia : bool\l|+ Apilar(T) : void\l+ Desapilar() : T\l+ VerCima() : T\l+ Limpiar() : void\l"];
+  "Pila" [label="Pila\<T\>|+ Contar : int\l+ EstaVacia : bool\l+ CapacidadMaxima : int?\l- _capacidadMaxima : int?\l… (+3 más)\l|+ Apilar(T) : void\l+ Desapilar() : T\l+ VerCima() : T\l+ Limpiar() : void\l… (+1 más)\l"];
+  "ArregloDinamico" [label="ArregloDinamico\<T\>|+ Contar : int\l+ Capacidad : int\l+ EstaVacia : bool\l- _elementos : T[]\l… (+3 más)\l|+ Agregar(T) : void\l+ InsertarEn(int, T) : void\l+ EliminarEn(int) : T\l+ Limpiar() : void\l… (+2 más)\l"];
+  "ListaEnlazada" [label="ListaEnlazada\<T\>|+ Cabeza : NodoLista\<T\>\l+ Cola : NodoLista\<T\>\l+ Contar : int\l+ EstaVacia : bool\l… (+2 más)\l|+ AgregarAlInicio(T) : void\l+ AgregarAlFinal(T) : void\l+ VerPrimero() : T\l+ VerUltimo() : T\l… (+9 más)\l"];
+  "NodoLista" [label="NodoLista\<T\>|+ Valor : T\l+ Siguiente : NodoLista\<T\>\l+ Anterior : NodoLista\<T\>\l|"];
+  "Pila" -> "IPila" [style=dashed, arrowhead=empty];
+  "ListaEnlazada" -> "NodoLista" [dir=both, arrowtail=diamond, arrowhead=vee, label="Cabeza, Cola"];
+  "NodoLista" -> "NodoLista" [arrowhead=vee, label="Siguiente, Anterior"];
+}

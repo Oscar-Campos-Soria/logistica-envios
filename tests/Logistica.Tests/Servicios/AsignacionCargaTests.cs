@@ -269,7 +269,8 @@ public class AsignacionCargaTests
         Assert.Throws<ArgumentException>(() => new ServicioAsignacionCarga(despacho, new[] { V("A", 1), V("A", 2) }, auditoria));
         Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(despacho, new Vehiculo[] { null! }, auditoria));
         Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(null!, Array.Empty<Vehiculo>(), auditoria));
-        Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(despacho, null!, auditoria));
+        Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(despacho, (Vehiculo[])null!, auditoria));
+        Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(despacho, (Logistica.Servicios.Flota.ServicioFlota)null!, auditoria));
         Assert.Throws<ArgumentNullException>(() => new ServicioAsignacionCarga(despacho, Array.Empty<Vehiculo>(), null!));
     }
 

@@ -1,0 +1,11 @@
+{
+ "metodos": [
+  "ServicioRegistroPedidos.RegistrarManual",
+  "ServicioRegistroPedidos.Registrar",
+  "ServicioDespacho.ProcesarRecepcion",
+  "ServicioDespacho.Cancelar",
+  "ServicioAsignacionCarga.AsignarPendientes",
+  "ServicioRuteo.PlanificarRecorrido",
+  "ServicioReparto.RegistrarEntregaFallida"
+ ]
+}

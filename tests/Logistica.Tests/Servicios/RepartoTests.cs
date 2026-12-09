@@ -76,7 +76,8 @@ public class ServicioRepartoTests
         Assert.Throws<ArgumentNullException>(() => new ServicioReparto(null!, e.Ruteo, e.Auditoria, e.Flota));
         Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, null!, e.Auditoria, e.Flota));
         Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, e.Ruteo, null!, e.Flota));
-        Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, e.Ruteo, e.Auditoria, null!));
+        Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, e.Ruteo, e.Auditoria, (Vehiculo[])null!));
+        Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, e.Ruteo, e.Auditoria, (Logistica.Servicios.Flota.ServicioFlota)null!));
         Assert.Throws<ArgumentNullException>(() => new ServicioReparto(e.Despacho, e.Ruteo, e.Auditoria, new Vehiculo[] { null! }));
         Assert.Throws<ArgumentException>(() => new ServicioReparto(e.Despacho, e.Ruteo, e.Auditoria, new[] { e.Van, e.Van }));
     }

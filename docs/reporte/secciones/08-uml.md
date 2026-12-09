@@ -12,7 +12,8 @@ guiada de la consola (`--demo`) y las páginas animadas de la web.
 ## Especificación de casos de uso
 
 Las excepciones citadas en los flujos son las que lanza el código. En la web, el manejador de excepciones las traduce
-a ProblemDetails (400, 404 o 409) y la página las muestra como aviso rojo con el tipo y la clase que la lanzó.
+a ProblemDetails (400 si un campo es inválido, 404 si no existe, 409 si choca con una regla de negocio o con el
+estado de una estructura) y la página las muestra como aviso rojo con el tipo y la clase que la lanzó.
 
 | Elemento | UC1 Registrar pedido |
 |-------------|-----------------------------------------------------------|
@@ -68,7 +69,7 @@ a ProblemDetails (400, 404 o 409) y la página las muestra como aviso rojo con e
 | Interfaz | Consola: Flota y carga > Iniciar ruta, Confirmar entrega, Entrega fallida y Finalizar ruta. Web: tarjetas de Flota y reparto (`POST /api/flota/{placa}/iniciar-ruta`, `/finalizar-ruta`, `POST /api/reparto/entregar/{folio:long}`, `/fallida/{folio:long}`) |
 | Precondiciones | El vehículo está en base con carga asignada |
 | Flujo principal | 1. El actor inicia la ruta. 2. El sistema planifica el recorrido (incluye UC4), pasa los pedidos a EnRuta y el vehículo a EnRuta. 3. En cada parada, el actor confirma la entrega (Entregado) o registra una entrega fallida con su motivo (el pedido vuelve al frente de pendientes de carga). 4. Sin pedidos a bordo, el actor finaliza la ruta y el vehículo regresa a su base. |
-| Flujos alternos y de excepción | 1a. Vehículo sin carga o ya en ruta: `ReglaDeNegocioException` (400). 3a. Folio que no está en ningún vehículo: `ClaveNoEncontradaException` (404); pedido que no está EnRuta: `ReglaDeNegocioException`; motivo vacío: `ArgumentException` (400). 4a. Finalizar con pedidos a bordo: `ReglaDeNegocioException` (400). |
+| Flujos alternos y de excepción | 1a. Vehículo sin carga o ya en ruta: `ReglaDeNegocioException` (409). 3a. Folio que no está en ningún vehículo: `ClaveNoEncontradaException` (404); pedido que no está EnRuta: `ReglaDeNegocioException`; motivo vacío: `ArgumentException` (400). 4a. Finalizar con pedidos a bordo: `ReglaDeNegocioException` (409). |
 | Postcondiciones | Contadores de entregados y de entregas fallidas actualizados; cada paso se puede deshacer |
 | Requerimientos | RF-12, RF-24 |
 

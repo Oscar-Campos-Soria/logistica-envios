@@ -1,0 +1,35 @@
+{
+ "metodos": [
+  "SesionDemo.EjecutarAsync",
+  "EstadoSesion.RegistrarManual",
+  "ServicioRegistroPedidos.RegistrarManual",
+  "ServicioRegistroPedidos.Validado",
+  "ServicioClientes.Obtener",
+  "GeneradorDatos.CrearPedido",
+  "ServicioCatalogo.IntentarObtenerPorGuia",
+  "ServicioCatalogo.Registrar",
+  "ServicioCatalogo.Eliminar",
+  "ServicioDespacho.RecibirPedido",
+  "IBufferRecepcion.Recibir",
+  "EstadoSesion.Indexar"
+ ],
+ "campos": [
+  [
+   "SesionDemo",
+   "_candado"
+  ],
+  [
+   "ServicioDespacho",
+   "_activos"
+  ]
+ ],
+ "clases": [
+  "EndpointsPedidos",
+  "ResultadoPedidoDto",
+  "ClaveDuplicadaException",
+  "DesbordamientoException"
+ ],
+ "endpoints": [
+  "POST /api/pedidos"
+ ]
+}

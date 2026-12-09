@@ -1,0 +1,7 @@
+Ejecuciones del flujo CI en GitHub Actions (consulta: https://api.github.com/repos/Oscar-Campos-Soria/logistica-envios/actions/runs, 2026-12-08)
+run_number: 1
+commit: 99103e02af59aa075d5301fab69f81a18aee5018 (99103e0)
+evento: push a main
+inicio: 2026-11-30T23:57:50Z
+fin: 2026-11-30T23:58:47Z
+resultado: success

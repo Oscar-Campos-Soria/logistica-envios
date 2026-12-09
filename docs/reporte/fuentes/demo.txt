@@ -34,8 +34,8 @@ Pila de deshacer: 2 operacion(es); para rehacer: 1.
 --- 4. Buscar una guia: tabla hash contra busqueda secuencial ---
 Se busca GUIA-000063 (la ultima registrada: peor caso para la busqueda secuencial).
 Encontrada: GUIA-000063 (20.9 kg, Estandar, CP 25742)
-  Tabla hash (O(1) promedio):   7.9 us
-  Busqueda secuencial (O(n)):   17.2 us
+  Tabla hash (O(1) promedio):   4.1 us
+  Busqueda secuencial (O(n)):   10.8 us
   Paquetes: 63 | cubetas: 128 (ocupadas 59) | factor de carga: 0.49
   Cadena mas larga: 2 | rehashes: 3 | altura del AVL: 6
 
@@ -187,7 +187,7 @@ Estado de los 3 pedidos:
 Entregados: 2 | entregas fallidas: 0 | despachados pendientes de carga: 0
 
 --- 10. Ordenar un lote de 10,000 paquetes por peso (QuickSort) ---
-10,000 paquetes ordenados por peso con QuickSort en 14.76 ms. Los primeros 15:
+10,000 paquetes ordenados por peso con QuickSort en 15.79 ms. Los primeros 15:
    1. GUIA-003174 (0.5 kg, Estandar, CP 25721)
    2. GUIA-003967 (0.5 kg, Estandar, CP 25711)
    3. GUIA-000782 (0.5 kg, Estandar, CP 25742)

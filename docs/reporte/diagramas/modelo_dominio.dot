@@ -1,0 +1,23 @@
+digraph "Modelo de dominio" {
+  rankdir=TB;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.35, ranksep=0.55];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "Cliente" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Cliente</b></td></tr><tr><td align="left">Id</td></tr><tr><td align="left">Nombre</td></tr><tr><td align="left">CodigoPostal</td></tr><tr><td align="left">NodoDomicilio</td></tr></table>>, fontsize=9];
+  "Pedido" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Pedido</b></td></tr><tr><td align="left">Folio</td></tr><tr><td align="left">Prioridad</td></tr><tr><td align="left">Estado</td></tr><tr><td align="left">FechaRegistro</td></tr><tr><td align="left">PesoTotalKg</td></tr></table>>, fontsize=9];
+  "Paquete" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Paquete</b></td></tr><tr><td align="left">NumeroGuia</td></tr><tr><td align="left">PesoKg</td></tr><tr><td align="left">Prioridad</td></tr><tr><td align="left">CodigoPostal</td></tr></table>>, fontsize=9];
+  "Vehiculo" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Vehiculo</b></td></tr><tr><td align="left">Placa</td></tr><tr><td align="left">CapacidadKg</td></tr><tr><td align="left">CargaActualKg</td></tr><tr><td align="left">Estado</td></tr><tr><td align="left">CodigoNodoBase</td></tr></table>>, fontsize=9];
+  "NodoDistribucion" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>NodoDistribucion</b></td></tr><tr><td align="left">Codigo</td></tr><tr><td align="left">Nombre</td></tr><tr><td align="left">Tipo</td></tr><tr><td align="left">CodigoPostal</td></tr></table>>, fontsize=9];
+  "ConexionVial" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>ConexionVial</b></td></tr><tr><td align="left">CodigoOrigen</td></tr><tr><td align="left">CodigoDestino</td></tr><tr><td align="left">DistanciaKm</td></tr><tr><td align="left">DobleSentido</td></tr></table>>, fontsize=9];
+  "RegistroAuditoria" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Operación de auditoría</b></td></tr><tr><td align="left">Numero</td></tr><tr><td align="left">Fecha</td></tr><tr><td align="left">Tipo</td></tr><tr><td align="left">Descripcion</td></tr></table>>, fontsize=9];
+  "Guía" [shape=none, margin=0, label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="2" bgcolor="#D6E8F5"><tr><td border="1" sides="B"><b>Guía</b></td></tr><tr><td align="left">número (GUIA-nnnnnn)</td></tr></table>>, fontsize=9];
+  "Cliente" -> "Pedido" [arrowhead=none, taillabel="1", headlabel="0..*", label="registra", fontsize=9, labelfontsize=9];
+  "Pedido" -> "Paquete" [arrowhead=none, taillabel="1", headlabel="1..*", label="contiene", fontsize=9, labelfontsize=9];
+  "Paquete" -> "Guía" [arrowhead=none, taillabel="1", headlabel="1", label="se rastrea con", fontsize=9, labelfontsize=9];
+  "Vehiculo" -> "Pedido" [arrowhead=none, taillabel="0..1", headlabel="0..*", label="carga", fontsize=9, labelfontsize=9];
+  "Cliente" -> "NodoDistribucion" [arrowhead=none, taillabel="0..*", headlabel="1", label="vive en", fontsize=9, labelfontsize=9];
+  "Vehiculo" -> "NodoDistribucion" [arrowhead=none, taillabel="0..*", headlabel="1", label="tiene base en", fontsize=9, labelfontsize=9];
+  "NodoDistribucion" -> "ConexionVial" [arrowhead=none, taillabel="1", headlabel="0..*", label="origen de", fontsize=9, labelfontsize=9];
+  "RegistroAuditoria" -> "Pedido" [arrowhead=none, taillabel="0..*", headlabel="0..1", label="menciona", fontsize=9, labelfontsize=9];
+}

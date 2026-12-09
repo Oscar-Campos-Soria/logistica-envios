@@ -6,8 +6,10 @@ import * as despacho from './paginas/despacho.js';
 import * as auditoria from './paginas/auditoria.js';
 import * as red from './paginas/red.js';
 import * as flota from './paginas/flota.js';
+import * as pedidos from './paginas/pedidos.js';
+import * as clientes from './paginas/clientes.js';
 
-const paginas = { dashboard, despacho, red, flota, auditoria };
+const paginas = { dashboard, pedidos, clientes, despacho, red, flota, auditoria };
 const contenido = document.getElementById('contenido');
 let paginaActual = null;
 

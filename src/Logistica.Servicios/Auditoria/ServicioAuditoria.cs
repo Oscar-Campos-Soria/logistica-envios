@@ -1,3 +1,4 @@
+using System.Globalization;
 using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.Lineales;
 using Logistica.Servicios.Comun;
@@ -163,6 +164,42 @@ public sealed class ServicioAuditoria
     /// <remarks>Tiempo O(b), espacio O(b).</remarks>
     /// <returns>Arreglo nuevo con todos los registros.</returns>
     public RegistroAuditoria[] Bitacora() => _bitacora.ACopiaArreglo();
+
+    /// <summary>
+    /// Historial de un pedido: los registros de la bitacora cuya descripcion lo menciona ("pedido N" sin mas digitos
+    /// despues, asi el 1 no se confunde con el 10), en orden cronologico.
+    /// </summary>
+    /// <remarks>Tiempo O(b · d), con d = longitud de la descripcion; espacio O(r) del resultado.</remarks>
+    /// <param name="folio">Folio del pedido.</param>
+    /// <returns>Arreglo nuevo (vacio si nunca se audito una operacion sobre el pedido).</returns>
+    public RegistroAuditoria[] RegistrosDePedido(long folio)
+    {
+        string buscado = $"pedido {folio.ToString(CultureInfo.InvariantCulture)}";
+        var registros = new ArregloDinamico<RegistroAuditoria>();
+        foreach (RegistroAuditoria registro in _bitacora)
+        {
+            if (Menciona(registro.Descripcion, buscado))
+            {
+                registros.Agregar(registro);
+            }
+        }
+
+        return registros.ACopiaArreglo();
+    }
+
+    private static bool Menciona(string texto, string buscado)
+    {
+        for (int i = texto.IndexOf(buscado, StringComparison.Ordinal); i >= 0; i = texto.IndexOf(buscado, i + 1, StringComparison.Ordinal))
+        {
+            int despues = i + buscado.Length;
+            if (despues == texto.Length || !char.IsAsciiDigit(texto[despues]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static string[] Descripciones(Pila<RegistroOperacion> pila)
     {

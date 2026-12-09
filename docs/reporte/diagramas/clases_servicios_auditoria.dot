@@ -1,0 +1,17 @@
+digraph "Servicios: auditoria" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "ServicioAuditoria" [label="ServicioAuditoria|+ CapacidadHistorial : int\l+ PuedeDeshacer : bool\l+ PuedeRehacer : bool\l+ CantidadDeshacer : int\l… (+6 más)\l|+ Ejecutar(IOperacionRevertible) …\l+ Deshacer() : IOperacionRevertib…\l+ Rehacer() : IOperacionRevertible\l+ VaciarHistorial() : int\l… (+4 más)\l"];
+  "IOperacionRevertible" [label="«interface»\nIOperacionRevertible|+ Descripcion : string\l|+ Ejecutar() : void\l+ Revertir() : void\l"];
+  "OperacionDespachar" [label="OperacionDespachar|+ PedidoDespachado : Pedido\l+ Descripcion : string\l- _despacho : ServicioDespacho\l|+ Ejecutar() : void\l+ Revertir() : void\l"];
+  "OperacionCancelarPedido" [label="OperacionCancelarPedido|+ Descripcion : string\l- _despacho : ServicioDespacho\l- _folio : long\l- _pedido : Pedido\l… (+1 más)\l|+ Ejecutar() : void\l+ Revertir() : void\l"];
+  "OperacionCambiarEstado" [label="OperacionCambiarEstado|+ Descripcion : string\l- _pedido : Pedido\l- _nuevoEstado : EstadoPedido\l- _estadoAnterior : EstadoPedido?\l|+ Ejecutar() : void\l+ Revertir() : void\l"];
+  "RegistroAuditoria" [label="«record struct»\nRegistroAuditoria|+ Numero : int\l+ Fecha : DateTime\l+ Tipo : TipoRegistroAuditoria\l+ Descripcion : string\l|"];
+  "ServicioAuditoria" -> "RegistroAuditoria" [dir=both, arrowtail=diamond, arrowhead=vee, label="_bitacora", headlabel="*"];
+  "ServicioAuditoria" -> "IOperacionRevertible" [style=dashed, arrowhead=vee, label="«usa»"];
+  "OperacionDespachar" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionCancelarPedido" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionCambiarEstado" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+}

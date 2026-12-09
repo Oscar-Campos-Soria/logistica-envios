@@ -1,0 +1,11 @@
+{
+ "clases": [
+  "ServicioRegistroPedidos",
+  "ServicioDespacho",
+  "ServicioCatalogo",
+  "ServicioAsignacionCarga",
+  "ServicioRuteo",
+  "ServicioReparto",
+  "ServicioAuditoria"
+ ]
+}

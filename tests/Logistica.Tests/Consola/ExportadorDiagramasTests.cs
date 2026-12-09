@@ -34,6 +34,7 @@ public class ExportadorDiagramasTests : IDisposable
         }
 
         Assert.Equal(5 + CatalogoDiagramasClases.Archivos.Length, ExportadorDiagramas.Archivos.Length);
+        Assert.True(CatalogoDiagramasClases.Archivos.Length >= 15, "Cada paquete se divide en diagramas pequenos");
         Assert.Contains("clases_web.dot", ExportadorDiagramas.Archivos);
         Assert.True(File.Exists(Path.Combine(_directorio, PruebasEscritorio.Archivo)));
         Assert.Contains(PruebasEscritorio.Archivo, consola.Salida);
@@ -58,9 +59,13 @@ public class ExportadorDiagramasTests : IDisposable
     {
         string dot = ExportadorDiagramas.EstadosPedido();
 
-        Assert.Equal(10, dot.Split(" -> ").Length - 1 - 1); // 10 transiciones + la flecha del estado inicial
-        Assert.Contains("\"EnRuta\" -> \"Despachado\" [label=\"entrega fallida\"];", dot);
-        Assert.Contains("\"Entregado\" [shape=doublecircle];", dot);
+        Assert.Equal(10, dot.Split(" -> ").Length - 1 - 1 - 2); // 10 transiciones + la inicial + las 2 hacia el estado final
+        Assert.Contains("\"EnRuta\" -> \"Despachado\" [label=\"entrega fallida\\n[con motivo]\"];", dot);
+        Assert.Contains("\"EnColaDespacho\" -> \"Despachado\" [label=\"despachar\\n[raíz del montículo]\"];", dot);
+        Assert.Equal(10, dot.Split("\\n[").Length - 1); // cada transicion lleva su guarda UML
+        Assert.Contains("\"Entregado\" -> fin;", dot); // notacion UML: los estados terminales llevan al pseudoestado final
+        Assert.Contains("\"Cancelado\" -> fin;", dot);
+        Assert.Contains("fin [shape=point, width=0.16, peripheries=2", dot);
     }
 
     [Fact]

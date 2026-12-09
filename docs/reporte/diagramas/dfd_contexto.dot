@@ -1,0 +1,26 @@
+digraph "Contexto" {
+  rankdir=LR;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, ranksep=1.4, nodesep=0.25];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  "sistema" [shape=circle, width=1.8, fixedsize=true, style=filled, fillcolor="#D6E8F5", color="#0072B2", penwidth=1.8, label="0\nPlataforma\nde logística", fontsize=11];
+  "Cliente" [shape=box, style=filled, fillcolor="#EBEBEB", label="Cliente"];
+  "Recepcionista de almacén" [shape=box, style=filled, fillcolor="#EBEBEB", label="Recepcionista de almacén"];
+  "Despachador" [shape=box, style=filled, fillcolor="#EBEBEB", label="Despachador"];
+  "Transportista" [shape=box, style=filled, fillcolor="#EBEBEB", label="Transportista"];
+  "Supervisor / auditor" [shape=box, style=filled, fillcolor="#EBEBEB", label="Supervisor / auditor"];
+  "Cliente" -> "sistema" [label="pedido (paquetes, domicilio)"];
+  "sistema" -> "Cliente" [label="guía de rastreo"];
+  "sistema" -> "Cliente" [label="confirmación de entrega"];
+  "Recepcionista de almacén" -> "sistema" [label="consulta de guía"];
+  "sistema" -> "Recepcionista de almacén" [label="folio y guías"];
+  "Despachador" -> "sistema" [label="orden de despacho o cancelación"];
+  "sistema" -> "Despachador" [label="pedido más urgente"];
+  "Transportista" -> "sistema" [label="entrega confirmada o fallida"];
+  "sistema" -> "Transportista" [label="hoja de ruta"];
+  "Supervisor / auditor" -> "sistema" [label="solicitud de asignación"];
+  "Supervisor / auditor" -> "sistema" [label="deshacer / rehacer"];
+  "sistema" -> "Supervisor / auditor" [label="reporte de auditoría"];
+  { rank=same; "Cliente"; "Recepcionista de almacén"; "Despachador"; }
+}

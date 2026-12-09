@@ -1,28 +1,20 @@
-digraph "Dominio" {
+digraph "Dominio: pedidos" {
   rankdir=BT;
-  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Dominio"];
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
   node [shape=record, fontname="Liberation Sans", fontsize=9];
   edge [fontname="Liberation Sans", fontsize=8];
-  "Pedido" [label="{Pedido|+ Folio : long\l+ Cliente : Cliente\l+ FechaRegistro : DateTime\l+ Prioridad : Prioridad\l+ PesoTotalKg : double\l+ CantidadPaquetes : int\l… (+2 más)\l|+ Paquetes() : Paquete[]\l+ CambiarEstado(EstadoPedido) : EstadoPedido\l}"];
-  "Paquete" [label="{Paquete|+ NumeroGuia : string\l+ PesoKg : double\l+ CodigoPostal : string\l+ Prioridad : Prioridad\l+ ClienteId : int\l+ const PesoMaximoKg : double\l|}"];
-  "Cliente" [label="{Cliente|+ Id : int\l+ Nombre : string\l+ CodigoPostal : string\l+ NodoDomicilio : string\l+ const LongitudMaximaNombre : int\l|}"];
-  "Vehiculo" [label="{Vehiculo|+ Placa : string\l+ CapacidadKg : double\l+ CodigoNodoBase : string\l+ Estado : EstadoVehiculo\l+ CargaActualKg : double\l+ CapacidadDisponibleKg : double\l… (+3 más)\l|+ IniciarRuta() : void\l+ RegresarABase() : void\l+ Cargar(Pedido) : void\l+ Descargar(long) : bool\l+ IntentarObtenerPedido(long, Pedido) : bool\l+ Contiene(long) : bool\l+ Cabe(double) : bool\l… (+1 más)\l}"];
-  "NodoDistribucion" [label="{NodoDistribucion|+ Codigo : string\l+ Nombre : string\l+ Tipo : TipoNodo\l+ CodigoPostal : string\l|}"];
-  "ConexionVial" [label="{ConexionVial|+ CodigoOrigen : string\l+ CodigoDestino : string\l+ DistanciaKm : double\l+ DobleSentido : bool\l|}"];
-  "ClavePrioridadDespacho" [label="{«record struct»\nClavePrioridadDespacho|+ Prioridad : Prioridad\l+ FechaRegistro : DateTime\l+ Folio : long\l|+ static De(Pedido) : ClavePrioridadDespacho\l+ CompareTo(ClavePrioridadDespacho) : int\l}"];
-  "TransicionesPedido" [label="{«static»\nTransicionesPedido|- static Permitidas : bool[,]\l+ const CantidadEstados : int\l|+ static EsValida(EstadoPedido, EstadoPedido) : bool\l+ static DestinosPermitidos(EstadoPedido) : EstadoPedido[]\l+ static EsTerminal(EstadoPedido) : bool\l}"];
-  "EstadoPedido" [label="{«enumeration»\nEstadoPedido|Registrado\lEnColaDespacho\lDespachado\lAsignadoAVehiculo\lEnRuta\lEntregado\lCancelado\l}"];
-  "EstadoVehiculo" [label="{«enumeration»\nEstadoVehiculo|EnBase\lEnRuta\l}"];
+  "Pedido" [label="{Pedido|+ Folio : long\l+ Cliente : Cliente\l+ FechaRegistro : DateTime\l+ Prioridad : Prioridad\l… (+4 más)\l|+ Paquetes() : Paquete[]\l+ CambiarEstado(EstadoPedido) : E…\l}"];
+  "Paquete" [label="{Paquete|+ NumeroGuia : string\l+ PesoKg : double\l+ CodigoPostal : string\l+ Prioridad : Prioridad\l… (+2 más)\l|}"];
+  "Cliente" [label="{Cliente|+ Id : int\l+ Nombre : string\l+ CodigoPostal : string\l+ NodoDomicilio : string\l… (+1 más)\l|}"];
+  "ClavePrioridadDespacho" [label="{«record struct»\nClavePrioridadDespacho|+ Prioridad : Prioridad\l+ FechaRegistro : DateTime\l+ Folio : long\l|+ static De(Pedido) : ClavePriori…\l+ CompareTo(ClavePrioridadDespach…\l}"];
   "Prioridad" [label="{«enumeration»\nPrioridad|Express\lEstandar\l}"];
-  "TipoNodo" [label="{«enumeration»\nTipoNodo|AlmacenCentral\lCentroAcopio\lDomicilio\l}"];
+  "EstadoPedido" [label="{«enumeration»\nEstadoPedido|Registrado\lEnColaDespacho\lDespachado\lAsignadoAVehiculo\lEnRuta\lEntregado\lCancelado\l}"];
+  "TransicionesPedido" [label="{«static»\nTransicionesPedido|- static Permitidas : bool[,]\l+ const CantidadEstados : int\l|+ static EsValida(EstadoPedido, E…\l+ static DestinosPermitidos(Estad…\l+ static EsTerminal(EstadoPedido)…\l}"];
   "Pedido" -> "Paquete" [dir=both, arrowtail=diamond, arrowhead=vee, label="_paquetes", headlabel="*"];
   "Pedido" -> "Cliente" [dir=both, arrowtail=odiamond, arrowhead=vee, label="Cliente"];
   "Pedido" -> "Prioridad" [dir=both, arrowtail=diamond, arrowhead=vee, label="Prioridad"];
   "Pedido" -> "EstadoPedido" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estado"];
   "Paquete" -> "Prioridad" [dir=both, arrowtail=diamond, arrowhead=vee, label="Prioridad"];
-  "Vehiculo" -> "Pedido" [dir=both, arrowtail=diamond, arrowhead=vee, label="_carga", headlabel="*"];
-  "Vehiculo" -> "EstadoVehiculo" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estado"];
-  "NodoDistribucion" -> "TipoNodo" [dir=both, arrowtail=diamond, arrowhead=vee, label="Tipo"];
   "ClavePrioridadDespacho" -> "Prioridad" [dir=both, arrowtail=diamond, arrowhead=vee, label="Prioridad"];
   "ClavePrioridadDespacho" -> "Pedido" [style=dashed, arrowhead=vee, label="«usa»"];
   "TransicionesPedido" -> "EstadoPedido" [style=dashed, arrowhead=vee, label="«usa»"];

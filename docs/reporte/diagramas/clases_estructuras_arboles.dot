@@ -1,0 +1,17 @@
+digraph "Estructuras: arboles de busqueda" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "IDiccionario" [label="«interface»\nIDiccionario\<TClave, TValor\>|+ Contar : int\l+ EstaVacia : bool\l|+ Agregar(TClave, TValor) : void\l+ Obtener(TClave) : TValor\l+ IntentarObtener(TClave, TValor)…\l+ Contiene(TClave) : bool\l… (+4 más)\l"];
+  "ArbolAvl" [label="ArbolAvl\<TClave, TValor\>|+ Contar : int\l+ EstaVacia : bool\l+ Altura : int\l- _comparador : IComparer\<TClave\>\l… (+3 más)\l|+ Agregar(TClave, TValor) : void\l+ Obtener(TClave) : TValor\l+ IntentarObtener(TClave, TValor)…\l+ Contiene(TClave) : bool\l… (+12 más)\l"];
+  "NodoAvl" [label="«internal»\nNodoAvl\<TClave, TValor\>|+ Clave : TClave\l+ Valor : TValor\l+ Izquierdo : NodoAvl\<TClave, TVa…\l+ Derecho : NodoAvl\<TClave, TValo…\l… (+1 más)\l|"];
+  "ArbolBinarioBusqueda" [label="ArbolBinarioBusqueda\<TClave, TValor\>|+ Contar : int\l+ EstaVacia : bool\l+ Altura : int\l- _comparador : IComparer\<TClave\>\l… (+3 más)\l|+ Agregar(TClave, TValor) : void\l+ Obtener(TClave) : TValor\l+ IntentarObtener(TClave, TValor)…\l+ Contiene(TClave) : bool\l… (+8 más)\l"];
+  "NodoAbb" [label="«internal»\nNodoAbb\<TClave, TValor\>|+ Clave : TClave\l+ Valor : TValor\l+ Izquierdo : NodoAbb\<TClave, TVa…\l+ Derecho : NodoAbb\<TClave, TValo…\l|+ Desenlazar() : void\l+ static AlturaSubarbol(NodoAbb\<T…\l"];
+  "ArbolAvl" -> "IDiccionario" [style=dashed, arrowhead=empty];
+  "ArbolAvl" -> "NodoAvl" [dir=both, arrowtail=diamond, arrowhead=vee, label="_raiz"];
+  "NodoAvl" -> "NodoAvl" [arrowhead=vee, label="Izquierdo, Derecho"];
+  "ArbolBinarioBusqueda" -> "IDiccionario" [style=dashed, arrowhead=empty];
+  "ArbolBinarioBusqueda" -> "NodoAbb" [dir=both, arrowtail=diamond, arrowhead=vee, label="_raiz"];
+  "NodoAbb" -> "NodoAbb" [arrowhead=vee, label="Izquierdo, Derecho"];
+}

@@ -1,0 +1,12 @@
+digraph "Servicios: clientes y catalogo" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "ServicioClientes" [label="{ServicioClientes|+ Contar : int\l- _porId : TablaHash\<int, Cliente\>\l- _orden : ArregloDinamico\<Client…\l- _red : RedLogistica\l… (+2 más)\l|+ Registrar(Cliente) : void\l+ Agregar(string, string) : Clien…\l+ Actualizar(int, string, string)…\l+ Eliminar(int) : void\l… (+4 más)\l}"];
+  "ServicioCatalogo" [label="{ServicioCatalogo|+ Contar : int\l- _porGuia : TablaHash\<string, Pa…\l- _ordenado : ArbolAvl\<string, Pa…\l- _registro : ArregloDinamico\<Paq…\l|+ Registrar(Paquete) : void\l+ ObtenerPorGuia(string) : Paquete\l+ IntentarObtenerPorGuia(string, …\l+ BuscarSecuencial(string) : Paqu…\l… (+6 más)\l}"];
+  "ComparacionBusqueda" [label="{«record»\nComparacionBusqueda|+ Guia : string\l+ Paquete : Paquete\l+ MicrosegundosHash : double\l+ MicrosegundosSecuencial : doubl…\l|}"];
+  "MetricasCatalogo" [label="{«record struct»\nMetricasCatalogo|+ Paquetes : int\l+ Cubetas : int\l+ CubetasOcupadas : int\l+ FactorCarga : double\l… (+3 más)\l|}"];
+  "ServicioCatalogo" -> "ComparacionBusqueda" [style=dashed, arrowhead=vee, label="«usa»"];
+  "ServicioCatalogo" -> "MetricasCatalogo" [style=dashed, arrowhead=vee, label="«usa»"];
+}

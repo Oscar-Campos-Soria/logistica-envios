@@ -1,0 +1,27 @@
+{
+ "metodos": [
+  "ServicioRegistroPedidos.RegistrarManual",
+  "ServicioRegistroPedidos.Registrar",
+  "ServicioCatalogo.Registrar",
+  "ServicioCatalogo.CompararBusquedas",
+  "ServicioCatalogo.ObtenerPorGuia",
+  "ServicioAuditoria.RegistrosDePedido",
+  "ServicioDespacho.ProcesarRecepcion",
+  "OperacionDespachar.Ejecutar",
+  "ServicioDespacho.DespacharSiguiente",
+  "OperacionCancelarPedido.Ejecutar",
+  "ServicioDespacho.Cancelar",
+  "ServicioOrdenamientoLotes.Ordenar",
+  "ServicioAuditoria.Ejecutar"
+ ],
+ "endpoints": [
+  "POST /api/pedidos",
+  "GET /api/guias/{guia}",
+  "GET /api/pedidos",
+  "GET /api/pedidos/{folio:long}",
+  "POST /api/despacho/procesar",
+  "POST /api/despacho/despachar",
+  "POST /api/despacho/cancelar/{folio:long}",
+  "POST /api/pedidos/{folio:long}/cancelar"
+ ]
+}

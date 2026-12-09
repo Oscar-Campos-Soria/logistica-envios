@@ -132,15 +132,15 @@ public sealed class ApiRedFlotaTests
     }
 
     [Fact]
-    public async Task FinalizarRuta_ConPedidos400YSinPedidosVuelveABase()
+    public async Task FinalizarRuta_ConPedidos409YSinPedidosVuelveABase()
     {
         using var fabrica = new WebApplicationFactory<Program>();
         using HttpClient cliente = fabrica.CreateClient();
         string placa = (await Leer<ResultadoAsignarDto>(await cliente.PostAsync("/api/flota/asignar", null))).Asignaciones[0].Placa;
-        await Problema(await cliente.PostAsync($"/api/flota/{placa}/finalizar-ruta", null), HttpStatusCode.BadRequest, "ReglaDeNegocioException"); // aun en base
+        await Problema(await cliente.PostAsync($"/api/flota/{placa}/finalizar-ruta", null), HttpStatusCode.Conflict, "ReglaDeNegocioException"); // aun en base
         FlotaDto flota = (await Leer<ResultadoFlotaDto>(await cliente.PostAsync($"/api/flota/{placa}/iniciar-ruta", null))).Estado;
 
-        JsonElement conPedidos = await Problema(await cliente.PostAsync($"/api/flota/{placa}/finalizar-ruta", null), HttpStatusCode.BadRequest, "ReglaDeNegocioException");
+        JsonElement conPedidos = await Problema(await cliente.PostAsync($"/api/flota/{placa}/finalizar-ruta", null), HttpStatusCode.Conflict, "ReglaDeNegocioException");
         Assert.Contains("todavia lleva", conPedidos.GetProperty("detail").GetString());
 
         foreach (PedidoDto p in Array.Find(flota.Vehiculos, v => v.Placa == placa)!.Pedidos)
@@ -164,7 +164,7 @@ public sealed class ApiRedFlotaTests
         await Problema(await cliente.PostAsync("/api/flota/ZZZ-000/finalizar-ruta", null), HttpStatusCode.NotFound, "ClaveNoEncontradaException");
         await Problema(await cliente.PostAsync("/api/reparto/entregar/999", null), HttpStatusCode.NotFound, "ClaveNoEncontradaException");
         await Problema(await cliente.PostAsJsonAsync("/api/reparto/fallida/999", new SolicitudEntregaFallida(" ")), HttpStatusCode.BadRequest, "ArgumentException");
-        await Problema(await cliente.PostAsync("/api/flota/VAN-150/iniciar-ruta", null), HttpStatusCode.BadRequest, "ReglaDeNegocioException"); // sin carga
+        await Problema(await cliente.PostAsync("/api/flota/VAN-150/iniciar-ruta", null), HttpStatusCode.Conflict, "ReglaDeNegocioException"); // sin carga
 
         FlotaDto flota = await Leer<FlotaDto>(await cliente.GetAsync("/api/flota"));
         Assert.Equal(new[] { "VAN-150", "CAM-200", "CAM-300" }, Array.ConvertAll(flota.Vehiculos, v => v.Placa));

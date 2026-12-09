@@ -1,28 +1,28 @@
 <!-- Generado por scripts/reporte/costo_beneficio.py desde docs/reporte/supuestos/costo_beneficio.json. No editar a mano. -->
 
-| Parámetro | Valor | Nota |
+| Parámetro | Valor | Justificación |
 |--------------------------|----------:|------------------------------------------------|
-| vehiculos | 3 | Igual que la flota de la demostracion (VAN-150, CAM-200 y CAM-300). |
-| envios por dia | 300 | Volumen supuesto de una empresa local pequena. |
-| dias habiles por mes | 26 | Lunes a sabado. |
+| vehiculos | 3 | Igual que la flota de la demostración (VAN-150, CAM-200 y CAM-300). |
+| envios por dia | 300 | Volumen supuesto de una empresa local pequeña. |
+| dias habiles por mes | 26 | Lunes a sábado. |
 | personas | 4 | Recepcionista, despachador, un transportista y el supervisor. |
-| horas por persona | 3 | Una sesion practica con la demostracion guiada y la version web. |
+| horas por persona | 3 | Una sesión práctica con la demostración guiada y la versión web. |
 | costo hora operativo | 70 | Supuesto: salario por hora del personal operativo. |
 | km por dia por vehiculo | 120 | SUPUESTO: recorrido diario de una unidad de reparto urbano. |
-| reduccion km por rutas minimas | 0.08 | SUPUESTO: fraccion de km que se ahorran al seguir rutas minimas y recorridos planificados en lugar de rutas empiricas. |
+| reduccion km por rutas minimas | 0.08 | SUPUESTO: fracción de km que se ahorran al seguir rutas mínimas y recorridos planificados en lugar de rutas empíricas. |
 | rendimiento km por litro | 8 | SUPUESTO: rendimiento de una camioneta de reparto. |
 | precio litro | 24.5 | SUPUESTO: precio de referencia de la gasolina; no es un dato oficial. |
 | minutos ahorrados despacho por dia | 20 | SUPUESTO: tiempo que el despachador deja de dedicar a decidir a mano el orden de salida. |
 | costo hora despachador | 70 | SUPUESTO. |
-| tasa entregas fallidas | 0.05 | SUPUESTO: fraccion de envios con entrega fallida antes del sistema. |
-| reduccion relativa fallidas | 0.1 | SUPUESTO: fraccion de esas fallas que se evita con la ruta planificada y el seguimiento por estados. |
+| tasa entregas fallidas | 0.05 | SUPUESTO: fracción de envíos con entrega fallida antes del sistema. |
+| reduccion relativa fallidas | 0.1 | SUPUESTO: fracción de esas fallas que se evita con la ruta planificada y el seguimiento por estados. |
 | costo por reentrega | 45 | SUPUESTO: costo operativo de volver a salir con un pedido. |
-| horizonte meses | 12 | Un ano de operacion. |
+| horizonte meses | 12 | Un año de operación. |
 | tasa descuento anual | 0.12 | SUPUESTO: costo de oportunidad del dinero; se convierte a tasa mensual equivalente. |
-| tarifa practicante por hora | 55 | Supuesto: apoyo economico de un practicante de licenciatura (unos 8,800 MXN al mes por 160 h). |
+| tarifa practicante por hora | 55 | Supuesto: apoyo económico de un practicante de licenciatura (unos 8,800 MXN al mes por 160 h). |
 | equipo de computo | 0 | Se usa el equipo existente (el de entorno.txt); no hay compra. |
-| licencias | 0 | Todas las dependencias son de codigo abierto (seccion 03, viabilidad legal). |
-| hospedaje mensual | 0 | La version web corre en la red local (localhost); no hay servidor publico. |
+| licencias | 0 | Todas las dependencias son de código abierto (sección 03, viabilidad legal). |
+| hospedaje mensual | 0 | La versión web corre en la red local (localhost); no hay servidor público. |
 | mantenimiento mensual (horas) | 4 | Correcciones y ajustes menores, a la tarifa del practicante. |
 
 : Supuestos del escenario hipotético (docs/reporte/supuestos/costo_beneficio.json). {#tbl:cb-supuestos}
@@ -58,11 +58,11 @@
 
 : Flujo mensual del escenario base (MXN). {#tbl:cb-flujo}
 
-| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | B/C | ROI | Recuperación | Recuperación descontada |
-|-----------|---------:|---------------:|------------:|-----:|------:|------------:|------------:|
-| Pesimista | 3% | ×2 (12,320) | 20,733 | 2.33 | 145% | 4.4 meses | 4.5 meses |
-| Base | 8% | ×1 (6,160) | 43,076 | 5.54 | 479% | 1.6 meses | 1.6 meses |
-| Optimista | 12% | ×0.8 (4,928) | 57,255 | 7.94 | 728% | 1.0 meses | 1.0 meses |
+| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación | Recuperación descontada |
+|-----------|---------:|---------------:|------------:|------:|-----:|------:|------------:|------------:|
+| Pesimista | 3 % | ×2 (12,320) | 20,733 | 20.3 % | 2.33 | 145 % | 4.4 meses | 4.5 meses |
+| Base | 8 % | ×1 (6,160) | 43,076 | 63.2 % | 5.54 | 479 % | 1.6 meses | 1.6 meses |
+| Optimista | 12 % | ×0.8 (4,928) | 57,255 | 96.7 % | 7.94 | 728 % | 1.0 meses | 1.0 meses |
 
 : Indicadores a 12 meses por escenario. {#tbl:cb-sensibilidad}
 

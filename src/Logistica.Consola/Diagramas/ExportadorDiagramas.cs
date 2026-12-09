@@ -19,12 +19,9 @@ namespace Logistica.Consola.Diagramas;
 public static class ExportadorDiagramas
 {
     /// <summary>Archivos que escribe <see cref="Exportar"/>, en orden.</summary>
-    public static readonly string[] Archivos =
-    {
-        "red_logistica.dot", "avl_10_20_30_40_50_25.dot", "hash_12_guias.dot", "estados_pedido.dot", "estados_vehiculo.dot",
-        "clases_estructuras_lineales.dot", "clases_estructuras_no_lineales.dot", "clases_excepciones.dot", "clases_dominio.dot",
-        "clases_servicios_despacho.dot", "clases_servicios_flota.dot", "clases_web.dot", "clases_web_dtos.dot",
-    };
+    public static readonly string[] Archivos = Unir(
+        new[] { "red_logistica.dot", "avl_10_20_30_40_50_25.dot", "hash_12_guias.dot", "estados_pedido.dot", "estados_vehiculo.dot" },
+        CatalogoDiagramasClases.Archivos);
 
     private const string Origen = "ALM-01";
     private const string Destino = "DOM-07";
@@ -118,15 +115,17 @@ public static class ExportadorDiagramas
         var dot = new StringBuilder();
         dot.AppendLine("digraph \"Estados del pedido\" {");
         dot.AppendLine("  rankdir=TB;");
-        dot.AppendLine("  node [shape=box, style=rounded, fontname=\"Liberation Sans\"];");
+        dot.AppendLine("  graph [nodesep=0.25, ranksep=0.35];");
+        dot.AppendLine("  node [shape=box, style=\"rounded,filled\", fillcolor=\"#D6E8F5\", color=\"#0072B2\", fontname=\"Liberation Sans\", fontsize=10];");
         dot.AppendLine("  edge [fontname=\"Liberation Sans\", fontsize=9];");
-        dot.AppendLine("  inicio [shape=point];");
-        dot.AppendLine("  inicio -> \"Registrado\" [label=\"recibir\"];");
+        dot.AppendLine("  inicio [shape=point, width=0.16, color=black];");
+        dot.AppendLine("  fin [shape=point, width=0.16, peripheries=2, color=black];");
+        dot.AppendLine("  inicio -> \"Registrado\" [label=\"registrar pedido\"];");
         foreach (EstadoPedido estado in Enum.GetValues<EstadoPedido>())
         {
             if (TransicionesPedido.EsTerminal(estado))
             {
-                dot.Append("  ").Append(ExportacionDot.Texto(estado.ToString())).AppendLine(" [shape=doublecircle];");
+                dot.Append("  ").Append(ExportacionDot.Texto(estado.ToString())).AppendLine(" -> fin;");
             }
 
             foreach (EstadoPedido destino in TransicionesPedido.DestinosPermitidos(estado))
@@ -146,26 +145,27 @@ public static class ExportadorDiagramas
         var dot = new StringBuilder();
         dot.AppendLine("digraph \"Estados del vehiculo\" {");
         dot.AppendLine("  rankdir=LR;");
-        dot.AppendLine("  node [shape=box, style=rounded, fontname=\"Liberation Sans\"];");
+        dot.AppendLine("  node [shape=box, style=\"rounded,filled\", fillcolor=\"#D6E8F5\", color=\"#0072B2\", fontname=\"Liberation Sans\", fontsize=10];");
         dot.AppendLine("  edge [fontname=\"Liberation Sans\", fontsize=9];");
-        dot.AppendLine("  inicio [shape=point];");
+        dot.AppendLine("  inicio [shape=point, width=0.16, color=black];");
         dot.Append("  inicio -> ").Append(ExportacionDot.Texto(nameof(EstadoVehiculo.EnBase))).AppendLine(";");
-        dot.Append("  \"EnBase\" -> \"EnRuta\" [label=").Append(ExportacionDot.Texto("iniciar ruta", "(con al menos un pedido)")).AppendLine("];");
-        dot.Append("  \"EnRuta\" -> \"EnBase\" [label=").Append(ExportacionDot.Texto("finalizar ruta", "(sin pedidos a bordo)")).AppendLine("];");
+        dot.Append("  \"EnBase\" -> \"EnRuta\" [label=").Append(ExportacionDot.Texto("iniciar ruta", "[con al menos un pedido]")).AppendLine("];");
+        dot.Append("  \"EnRuta\" -> \"EnBase\" [label=").Append(ExportacionDot.Texto("finalizar ruta", "[sin pedidos a bordo]")).AppendLine("];");
         return dot.AppendLine("}").ToString();
     }
 
-    private static string Accion(EstadoPedido desde, EstadoPedido hacia) => (desde, hacia) switch
+    /// <summary>Etiqueta UML de una transicion: el evento y, debajo, su guarda (la condicion que el codigo comprueba).</summary>
+    private static string[] Accion(EstadoPedido desde, EstadoPedido hacia) => (desde, hacia) switch
     {
-        (EstadoPedido.Registrado, EstadoPedido.EnColaDespacho) => "procesar recepcion",
-        (_, EstadoPedido.Cancelado) => "cancelar",
-        (EstadoPedido.EnColaDespacho, EstadoPedido.Despachado) => "despachar",
-        (EstadoPedido.Despachado, EstadoPedido.AsignadoAVehiculo) => "asignar (best-fit)",
-        (EstadoPedido.Despachado, EstadoPedido.EnColaDespacho) => "devolver a la cola",
-        (EstadoPedido.AsignadoAVehiculo, EstadoPedido.EnRuta) => "iniciar ruta",
-        (EstadoPedido.AsignadoAVehiculo, EstadoPedido.Despachado) => "descargar",
-        (EstadoPedido.EnRuta, EstadoPedido.Entregado) => "confirmar entrega",
-        (EstadoPedido.EnRuta, EstadoPedido.Despachado) => "entrega fallida",
+        (EstadoPedido.Registrado, EstadoPedido.EnColaDespacho) => new[] { "procesar recepción", "[frente del buffer]" },
+        (_, EstadoPedido.Cancelado) => new[] { "cancelar", "[sin despachar]" },
+        (EstadoPedido.EnColaDespacho, EstadoPedido.Despachado) => new[] { "despachar", "[raíz del montículo]" },
+        (EstadoPedido.Despachado, EstadoPedido.AsignadoAVehiculo) => new[] { "asignar best-fit", "[cabe en un vehículo]" },
+        (EstadoPedido.Despachado, EstadoPedido.EnColaDespacho) => new[] { "deshacer despacho", "[pendiente de carga]" },
+        (EstadoPedido.AsignadoAVehiculo, EstadoPedido.EnRuta) => new[] { "iniciar ruta", "[vehículo con carga]" },
+        (EstadoPedido.AsignadoAVehiculo, EstadoPedido.Despachado) => new[] { "deshacer asignación", "[a bordo]" },
+        (EstadoPedido.EnRuta, EstadoPedido.Entregado) => new[] { "confirmar entrega", "[a bordo]" },
+        (EstadoPedido.EnRuta, EstadoPedido.Despachado) => new[] { "entrega fallida", "[con motivo]" },
         _ => throw new InvalidOperationException($"La transicion {desde} -> {hacia} no tiene etiqueta en el diagrama."),
     };
 
@@ -215,4 +215,12 @@ public static class ExportadorDiagramas
     private readonly record struct DatosRed(RedLogistica Red, NodoDistribucion[] Nodos, NodoDistribucion[] Camino);
 
     private static int EnCamino(NodoDistribucion[] camino, string codigo) => Array.FindIndex(camino, n => n.Codigo == codigo);
+
+    private static string[] Unir(string[] a, string[] b)
+    {
+        var todos = new string[a.Length + b.Length];
+        a.CopyTo(todos, 0);
+        b.CopyTo(todos, a.Length);
+        return todos;
+    }
 }

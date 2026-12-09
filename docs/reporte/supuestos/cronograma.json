@@ -2,32 +2,196 @@
   "_descripcion": "Plan de las 7 fases del proyecto integrador (27 de noviembre a 2 de diciembre de 2026) y la fase extra de la version web. Las fechas PLANEADAS son la planeacion del alumno (supuesto de planeacion); las REALES las calcula scripts/reporte/gantt.py con git log a partir de los commits listados. Las horas por fase y rol estan en supuestos/costo_beneficio.json.",
   "roles": {
     "A": "Estructuras de datos y algoritmos: TDAs desde cero, complejidad, trazas, ordenamiento y banco de pruebas.",
-    "B": "Ingenieria de software: dominio, servicios, consola y web, pruebas de integracion, CI y documentacion."
+    "B": "Ingeniería de software: dominio, servicios, consola y web, pruebas de integración, CI y documentación."
   },
   "fases": [
-    {"id": "F1", "nombre": "Viabilidad y reglas tecnicas", "inicio": "2026-11-27", "fin": "2026-11-27", "depende": [],
-     "A": "Contratos de los TDAs", "B": "Esqueleto de la solucion, analizador anti-colecciones, Directory.Build.props",
-     "entregable": "Solucion que compila con 0 advertencias y analizador activo", "commits": ["75d5ed1"]},
-    {"id": "F2", "nombre": "Arquitectura y TDAs", "inicio": "2026-11-27", "fin": "2026-11-28", "depende": ["F1"],
-     "A": "Arreglo dinamico, lista doble, pila, colas, monticulo, busquedas", "B": "Pruebas de contrato y de propiedad",
-     "entregable": "Estructuras lineales y monticulo con pruebas", "commits": ["f3e2aae"]},
-    {"id": "F3", "nombre": "Despacho priorizado y auditoria", "inicio": "2026-11-28", "fin": "2026-11-28", "depende": ["F2"],
-     "A": "Clave de prioridad estable", "B": "Entidades con maquina de estados, buffers, despacho y auditoria con deshacer/rehacer",
-     "entregable": "Despacho por urgencia y auditoria revertible", "commits": ["dce1797"]},
-    {"id": "F4", "nombre": "Catalogo e indexacion", "inicio": "2026-11-28", "fin": "2026-11-29", "depende": ["F2"],
-     "A": "Tabla hash FNV-1a, AVL y ABB de comparacion, busquedas", "B": "Servicio de catalogo con tres indices",
-     "entregable": "Busqueda exacta, listado ordenado y rangos de guias", "commits": ["d38e44f", "1cd33aa"]},
-    {"id": "F5", "nombre": "Red logistica y ruteo", "inicio": "2026-11-29", "fin": "2026-11-29", "depende": ["F2", "F3"],
-     "A": "Grafo ponderado y Dijkstra con traza", "B": "Red de ejemplo, ruteo con cache, asignacion best-fit y reparto",
-     "entregable": "Rutas minimas, carga de la flota y ciclo de reparto", "commits": ["5fbfccf", "ff15476", "ad7a8ed"]},
-    {"id": "F6", "nombre": "Ordenamiento masivo y benchmark", "inicio": "2026-11-29", "fin": "2026-11-30", "depende": ["F2"],
-     "A": "QuickSort de 3 vias, MergeSort, HeapSort y banco empirico", "B": "Graficas y ajuste teorico",
-     "entregable": "CSV del banco y graficas", "commits": ["eff94a7", "02ab79d"]},
-    {"id": "F7", "nombre": "Pruebas, refactorizacion y cierre", "inicio": "2026-11-30", "fin": "2026-12-02", "depende": ["F3", "F4", "F5", "F6"],
-     "A": "Trazas de AVL y hash", "B": "Consola, casos de borde, refactorizacion, CI y documento tecnico",
-     "entregable": "Documento tecnico y entrega final", "commits": ["bc842b0", "10870a0", "ccf117f", "8b835b0", "1ce8045"]},
-    {"id": "W", "nombre": "Version web (W1, W2)", "inicio": null, "fin": null, "depende": ["F3", "F5"],
-     "A": "Trazas del monticulo y de Dijkstra para animar", "B": "API minima, interfaz HTML/CSS/JS y pruebas de integracion",
-     "entregable": "Version web local animada", "commits": ["dc111d4", "3a27340"]}
-  ]
+    {
+      "id": "F1",
+      "nombre": "Viabilidad y reglas técnicas",
+      "inicio": "2026-11-27",
+      "fin": "2026-11-27",
+      "depende": [],
+      "A": "Contratos de los TDAs",
+      "B": "Esqueleto de la solución, analizador anti-colecciones, Directory.Build.props",
+      "entregable": "Solución que compila con 0 advertencias y analizador activo",
+      "commits": [
+        "75d5ed1"
+      ],
+      "raci": [
+        "C",
+        "R/A",
+        "I",
+        "C"
+      ]
+    },
+    {
+      "id": "F2",
+      "nombre": "Arquitectura y TDAs",
+      "inicio": "2026-11-27",
+      "fin": "2026-11-28",
+      "depende": [
+        "F1"
+      ],
+      "A": "Arreglo dinámico, lista doble, pila, colas, montículo, búsquedas",
+      "B": "Pruebas de contrato y de propiedad",
+      "entregable": "Estructuras lineales y montículo con pruebas",
+      "commits": [
+        "f3e2aae"
+      ],
+      "raci": [
+        "R/A",
+        "C",
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "F3",
+      "nombre": "Despacho priorizado y auditoría",
+      "inicio": "2026-11-28",
+      "fin": "2026-11-28",
+      "depende": [
+        "F2"
+      ],
+      "A": "Clave de prioridad estable",
+      "B": "Entidades con máquina de estados, buffers, despacho y auditoría con deshacer/rehacer",
+      "entregable": "Despacho por urgencia y auditoría revertible",
+      "commits": [
+        "dce1797"
+      ],
+      "raci": [
+        "R",
+        "R/A",
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": "F4",
+      "nombre": "Catálogo e indexación",
+      "inicio": "2026-11-28",
+      "fin": "2026-11-29",
+      "depende": [
+        "F2"
+      ],
+      "A": "Tabla hash FNV-1a, AVL y ABB de comparación, búsquedas",
+      "B": "Servicio de catálogo con tres índices",
+      "entregable": "Búsqueda exacta, listado ordenado y rangos de guías",
+      "commits": [
+        "d38e44f",
+        "1cd33aa"
+      ],
+      "raci": [
+        "R/A",
+        "C",
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "F5",
+      "nombre": "Red logística y ruteo",
+      "inicio": "2026-11-29",
+      "fin": "2026-11-29",
+      "depende": [
+        "F2",
+        "F3"
+      ],
+      "A": "Grafo ponderado y Dijkstra con traza",
+      "B": "Red de ejemplo, ruteo con cache, asignación best-fit y reparto",
+      "entregable": "Rutas mínimas, carga de la flota y ciclo de reparto",
+      "commits": [
+        "5fbfccf",
+        "ff15476",
+        "ad7a8ed"
+      ],
+      "raci": [
+        "R",
+        "R/A",
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "F6",
+      "nombre": "Ordenamiento masivo y benchmark",
+      "inicio": "2026-11-29",
+      "fin": "2026-11-30",
+      "depende": [
+        "F2"
+      ],
+      "A": "QuickSort de 3 vías, MergeSort, HeapSort y banco empírico",
+      "B": "Gráficas y ajuste teórico",
+      "entregable": "CSV del banco y gráficas",
+      "commits": [
+        "eff94a7",
+        "02ab79d"
+      ],
+      "raci": [
+        "R/A",
+        "I",
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "F7",
+      "nombre": "Pruebas, refactorización y cierre",
+      "inicio": "2026-11-30",
+      "fin": "2026-12-02",
+      "depende": [
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "A": "Trazas de AVL y hash",
+      "B": "Consola, casos de borde, refactorización, CI y documento técnico",
+      "entregable": "Documento técnico y entrega final",
+      "commits": [
+        "bc842b0",
+        "10870a0",
+        "ccf117f",
+        "8b835b0",
+        "1ce8045",
+        "99103e0"
+      ],
+      "raci": [
+        "C",
+        "R/A",
+        "I",
+        "C"
+      ]
+    },
+    {
+      "id": "W",
+      "nombre": "Versión web (W1, W2)",
+      "inicio": null,
+      "fin": null,
+      "depende": [
+        "F3",
+        "F5"
+      ],
+      "A": "Trazas del montículo y de Dijkstra para animar",
+      "B": "API mínima, interfaz HTML/CSS/JS y pruebas de integración",
+      "entregable": "Versión web local animada",
+      "commits": [
+        "dc111d4",
+        "3a27340"
+      ],
+      "raci": [
+        "C",
+        "R/A",
+        "I",
+        "I"
+      ]
+    }
+  ],
+  "participantes_raci": [
+    "Alumno, rol A (estructuras)",
+    "Alumno, rol B (ingeniería de software)",
+    "Docente de Estructura de Datos",
+    "Docente de Ingeniería de Software"
+  ],
+  "_raci": "SUPUESTO de planeación: R = realiza, A = rinde cuentas (uno por fase), C = se le consulta, I = se le informa. Los dos roles del alumno los asumió la misma persona; los docentes revisan avances (C) o reciben el entregable (I)."
 }

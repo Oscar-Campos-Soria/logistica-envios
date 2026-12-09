@@ -1,225 +1,901 @@
 {
-  "_descripcion": "Catalogo de requerimientos (seccion 07) tomado de lo que el sistema hace hoy. Cada archivo, prueba (Clase.Metodo) y endpoint (METODO ruta tal como esta en src/Logistica.Web/Api) lo comprueba scripts/reporte/verificar_trazabilidad.py; el generador falla si alguno no existe.",
-  "funcionales": [
-    {"id": "RF-01", "titulo": "Registrar pedido", "prioridad": "Must",
-     "descripcion": "Registrar un pedido con sus paquetes; el pedido entra al buffer de recepcion como Registrado y sus guias al catalogo.",
-     "criterio": "Datos validos: el pedido queda en el buffer y cada guia se encuentra en el catalogo. Datos invalidos (peso fuera de rango, guia mal formada o repetida): se rechaza sin modificar nada.",
-     "interfaz": "Consola: Recepcion y despacho > Registrar pedido manual. Web: se generan pedidos desde Recepcion y despacho.",
-     "archivos": ["src/Logistica.Servicios/Despacho/ServicioRegistroPedidos.cs", "src/Logistica.Consola/Menus/MenuRecepcionDespacho.cs"],
-     "pruebas": ["MenusTests.Recepcion_RegistroManualConValidaciones", "ServiciosDeAplicacionTests.RegistroPedidos_RegistraGuiasYRecibeEnElBuffer", "ServiciosDeAplicacionTests.RegistroPedidos_GuiaDuplicada_NoModificaNada"],
-     "endpoints": []},
-    {"id": "RF-02", "titulo": "Generar pedidos sinteticos reproducibles", "prioridad": "Should",
-     "descripcion": "Generar N pedidos aleatorios con semilla fija para la demostracion y las mediciones.",
-     "criterio": "La misma semilla produce exactamente los mismos pedidos; otra semilla, pedidos distintos.",
-     "interfaz": "Consola: Recepcion y despacho > Generar N pedidos aleatorios. Web: boton Generar y Reiniciar datos.",
-     "archivos": ["src/Logistica.Servicios/Simulacion/GeneradorDatos.cs"],
-     "pruebas": ["GeneradorDatosTests.MismaSemilla_MismosDatos_YOtraSemillaDatosDistintos", "ApiWebTests.Reiniciar_MismaSemilla_MismosDatos"],
-     "endpoints": ["POST /api/despacho/generar", "POST /api/sesion/reiniciar"]},
-    {"id": "RF-03", "titulo": "Buffer de recepcion estatico o dinamico", "prioridad": "Must",
-     "descripcion": "Recibir pedidos en orden de llegada en una cola circular de 50 casillas (contrapresion al llenarse) o en una cola enlazada sin limite.",
-     "criterio": "El buffer estatico lleno rechaza con DesbordamientoException y conserva lo recibido; el dinamico acepta 10,000 pedidos en orden FIFO.",
-     "interfaz": "Consola: pregunta al arrancar (1 = estatico, 2 = dinamico). Web: selector Estatico / Dinamico al reiniciar y anillo o cadena de nodos.",
-     "archivos": ["src/Logistica.Servicios/Despacho/BufferRecepcionEstatico.cs", "src/Logistica.Servicios/Despacho/BufferRecepcionDinamico.cs"],
-     "pruebas": ["BufferRecepcionTests.Estatico_Lleno_RechazaConDesbordamientoYConservaLoRecibido", "BufferRecepcionTests.Dinamico_10000Pedidos_SinTopeYEnOrdenFifo", "ServicioDespachoTests.RecibirPedido_BufferEstaticoLleno_ContrapresionSinRegistrarElPedido"],
-     "endpoints": ["GET /api/despacho"]},
-    {"id": "RF-04", "titulo": "Procesar recepcion", "prioridad": "Must",
-     "descripcion": "Pasar los pedidos del buffer a la cola de prioridad de despacho (estado EnColaDespacho).",
-     "criterio": "Tras procesar, el buffer queda vacio y todos los pedidos estan en la cola en estado EnColaDespacho.",
-     "interfaz": "Consola: Recepcion y despacho > Procesar recepcion. Web: boton Procesar recepcion (traza animada de cada Encolar).",
-     "archivos": ["src/Logistica.Servicios/Despacho/ServicioDespacho.cs"],
-     "pruebas": ["ServicioDespachoTests.ProcesarRecepcion_PasaTodoALaColaEnEstadoEnColaDespacho", "ApiWebTests.Despacho_GetGenerarYProcesar_BufferCircularYTrazasDeEncolar"],
-     "endpoints": ["POST /api/despacho/procesar"]},
-    {"id": "RF-05", "titulo": "Despachar por urgencia", "prioridad": "Must",
-     "descripcion": "Despachar primero Express y luego Estandar; a igual prioridad, el mas antiguo; a igual fecha, el folio menor.",
-     "criterio": "10,000 pedidos aleatorios salen exactamente en el orden de su clave de prioridad.",
-     "interfaz": "Consola: Recepcion y despacho > Despachar siguiente. Web: boton Despachar siguiente (traza animada del Desencolar).",
-     "archivos": ["src/Logistica.Servicios/Despacho/ServicioDespacho.cs", "src/Logistica.Dominio/Entidades/ClavePrioridadDespacho.cs"],
-     "pruebas": ["ServicioDespachoTests.Despachar_ExpressAntesQueEstandarYFifoDentroDeCadaPrioridad", "ServicioDespachoTests.Propiedad_10000PedidosAleatorios_SeDespachanEnElOrdenDeLaClave", "ApiWebTests.Despachar_SacaLaRaizConSuTrazaYQuedaEnLaAuditoria"],
-     "endpoints": ["POST /api/despacho/despachar"]},
-    {"id": "RF-06", "titulo": "Cancelar pedido", "prioridad": "Must",
-     "descripcion": "Cancelar un pedido por folio; si esta en la cola se descarta al llegar al frente (eliminacion perezosa).",
-     "criterio": "El cancelado nunca se despacha; un folio inexistente o ya cancelado se rechaza.",
-     "interfaz": "Consola: Recepcion y despacho > Cancelar pedido por folio. Web: campo folio y boton Cancelar.",
-     "archivos": ["src/Logistica.Servicios/Auditoria/OperacionCancelarPedido.cs"],
-     "pruebas": ["ServicioDespachoTests.PedidoCanceladoEnLaCola_SeDescartaAlLlegarAlFrente", "CancelacionTests.Cancelar_FolioInexistenteOYaCancelado_Lanza", "ApiWebTests.CancelarYDeshacer_ElPedidoVuelveALaCola"],
-     "endpoints": ["POST /api/despacho/cancelar/{folio:long}"]},
-    {"id": "RF-07", "titulo": "Buscar guia en el catalogo", "prioridad": "Must",
-     "descripcion": "Localizar una guia por busqueda exacta en la tabla hash y compararla con la busqueda secuencial.",
-     "criterio": "Las tres busquedas (hash, AVL y secuencial) devuelven la misma instancia; una guia inexistente se informa sin fallar.",
-     "interfaz": "Consola: Catalogo de guias > Buscar guia.",
-     "archivos": ["src/Logistica.Servicios/Catalogo/ServicioCatalogo.cs", "src/Logistica.Consola/Menus/MenuCatalogo.cs"],
-     "pruebas": ["CatalogoTests.Registrar_LasTresBusquedasDevuelvenLaMismaInstancia", "MenusTests.Catalogo_BuscarListarRangoYMetricas"],
-     "endpoints": []},
-    {"id": "RF-08", "titulo": "Listar y consultar rangos de guias", "prioridad": "Should",
-     "descripcion": "Listar las guias en orden y consultar un rango inclusivo con el arbol AVL.",
-     "criterio": "El listado sale ordenado aunque se registre desordenado; el rango incluye ambos limites existentes.",
-     "interfaz": "Consola: Catalogo de guias > Listar ordenado y Buscar rango.",
-     "archivos": ["src/Logistica.Estructuras/NoLineales/Arboles/ArbolAvl.cs"],
-     "pruebas": ["CatalogoTests.ListarOrdenado_DevuelvePorGuiaAunqueSeRegistrenDesordenadas", "CatalogoTests.BuscarRango_InclusivoConLimitesExistentesYAusentes"],
-     "endpoints": []},
-    {"id": "RF-09", "titulo": "Asignar carga a la flota", "prioridad": "Must",
-     "descripcion": "Asignar los pendientes de carga y luego la cola de despacho al vehiculo con mejor ajuste (best-fit), sin que un pedido menos urgente adelante a uno mas urgente.",
-     "criterio": "Se elige el vehiculo en base con menor capacidad sobrante; si el siguiente no cabe, la asignacion se detiene; un pedido mas pesado que toda la flota se rechaza y se continua.",
-     "interfaz": "Consola: Flota y carga > Asignar pedidos pendientes. Web: Flota y reparto > Asignar pendientes.",
-     "archivos": ["src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs", "src/Logistica.Servicios/AsignacionCarga/OperacionAsignarAVehiculo.cs"],
-     "pruebas": ["AsignacionCargaTests.BestFit_EligeElVehiculoMasAjustadoDondeCabe", "AsignacionCargaTests.NoAdelantar_ExpressQueNoCabeAhora_DetieneYNoDejaPasarAlEstandar", "AsignacionCargaTests.PedidoMasPesadoQueTodaLaFlota_SeRechazaYSeContinua", "ApiRedFlotaTests.Flujo_AsignarIniciarEntregarFallidaYDeshacer_EstadosConsistentes"],
-     "endpoints": ["POST /api/flota/asignar"]},
-    {"id": "RF-10", "titulo": "Calcular ruta minima", "prioridad": "Must",
-     "descripcion": "Calcular la ruta minima entre dos nodos con Dijkstra, con hoja de ruta (tramo, km, acumulado) y traza opcional.",
-     "criterio": "ALM-01 -> DOM-07 = 24 km por ACO-02, ACO-03 y DOM-05; hacia DOM-12 se informa CaminoInexistenteException nombrando ambos nodos.",
-     "interfaz": "Consola: Red y rutas > Calcular ruta minima. Web: Red y rutas > Calcular ruta (Dijkstra animado).",
-     "archivos": ["src/Logistica.Servicios/Ruteo/ServicioRuteo.cs", "src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs"],
-     "pruebas": ["ServicioRuteoTests.CalcularRuta_Alm01ADom07_RutaMinimaConHojaDeRuta", "ServicioRuteoTests.CalcularRuta_ConTraza_IncluyeLaTablaDeDijkstra", "ServicioRuteoTests.CalcularRuta_Dom12Inaccesible_CaminoInexistenteNombrandoAmbosNodos", "ApiRedFlotaTests.Calcular_Alm01ADom07_24KmMismaRutaQueLaConsolaYTrazaCompleta"],
-     "endpoints": ["POST /api/rutas/calcular"]},
-    {"id": "RF-11", "titulo": "Planificar recorrido de un vehiculo", "prioridad": "Should",
-     "descripcion": "Ordenar las paradas de un vehiculo con la heuristica del vecino mas cercano sobre rutas minimas y regresar a la base.",
-     "criterio": "Tres paradas salen en el orden del vecino mas cercano; un destino inalcanzable se reporta y no detiene el resto.",
-     "interfaz": "Consola: Red y rutas > Planificar el recorrido. Web: Flota y reparto > Ver recorrido (mapa con paradas numeradas).",
-     "archivos": ["src/Logistica.Servicios/Ruteo/ServicioRuteo.cs", "src/Logistica.Servicios/Ruteo/RecorridoVehiculo.cs"],
-     "pruebas": ["ServicioRuteoTests.PlanificarRecorrido_TresParadas_OrdenDelVecinoMasCercanoYRegreso", "ServicioRuteoTests.PlanificarRecorrido_ConDom12_LoReportaInalcanzableYSigueConElResto"],
-     "endpoints": ["GET /api/flota/{placa}/recorrido"]},
-    {"id": "RF-12", "titulo": "Ciclo de reparto", "prioridad": "Must",
-     "descripcion": "Iniciar la ruta de un vehiculo, confirmar entregas, registrar entregas fallidas (el pedido vuelve a pendientes de carga) y finalizar la ruta.",
-     "criterio": "Al iniciar, los pedidos pasan a EnRuta; una entrega fallida exige motivo; no se finaliza una ruta con pedidos a bordo.",
-     "interfaz": "Consola: Flota y carga > Iniciar ruta, Confirmar entrega, Entrega fallida y Finalizar ruta. Web: botones en cada tarjeta de vehiculo.",
-     "archivos": ["src/Logistica.Servicios/Reparto/ServicioReparto.cs"],
-     "pruebas": ["ServicioRepartoTests.IniciarRuta_VehiculoConCarga_PedidosEnRutaYRecorridoGuardado", "ServicioRepartoTests.ConfirmarEntrega_PedidoEnRuta_EntregaDescargaYSePuedeDeshacerYRehacer", "ServicioRepartoTests.RegistrarEntregaFallida_PedidoEnRuta_RegresaAlFrenteDePendientesDeCargaYSeDeshace", "ServicioRepartoTests.FinalizarRuta_ConPedidosPendientes_LanzaReglaDeNegocio"],
-     "endpoints": ["POST /api/flota/{placa}/iniciar-ruta", "POST /api/flota/{placa}/finalizar-ruta", "POST /api/reparto/entregar/{folio:long}", "POST /api/reparto/fallida/{folio:long}"]},
-    {"id": "RF-13", "titulo": "Deshacer, rehacer y bitacora", "prioridad": "Must",
-     "descripcion": "Registrar cada operacion en una bitacora y permitir deshacerla y rehacerla con dos pilas.",
-     "criterio": "Varios deshacer y rehacer encadenados restauran el orden exacto; una operacion nueva vacia la pila de rehacer.",
-     "interfaz": "Consola: Auditoria. Web: Auditoria (pilas como cartas con animacion).",
-     "archivos": ["src/Logistica.Servicios/Auditoria/ServicioAuditoria.cs"],
-     "pruebas": ["ServicioAuditoriaTests.VariosDeshacerYRehacerEncadenados_RestauranElOrdenExacto", "ServicioAuditoriaTests.OperacionNueva_InvalidaElRehacer", "ServicioAuditoriaTests.Bitacora_RegistraEjecutarDeshacerYRehacerConFechaYConsecutivo"],
-     "endpoints": ["GET /api/auditoria", "POST /api/auditoria/deshacer", "POST /api/auditoria/rehacer"]},
-    {"id": "RF-14", "titulo": "Ordenar lotes de paquetes", "prioridad": "Should",
-     "descripcion": "Ordenar un lote por criterio (urgencia, peso, codigo postal, guia) con QuickSort, MergeSort, HeapSort o insercion.",
-     "criterio": "Cada combinacion deja el lote ordenado y es permutacion del original; MergeSort es estable.",
-     "interfaz": "Consola: Ordenar lote de paquetes.",
-     "archivos": ["src/Logistica.Servicios/Lotes/ServicioOrdenamientoLotes.cs"],
-     "pruebas": ["LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal", "MenusTests.Lotes_OrdenarConCriterioAlgoritmoYTamano"],
-     "endpoints": []},
-    {"id": "RF-15", "titulo": "Maquina de estados del pedido", "prioridad": "Must",
-     "descripcion": "Permitir solo las 10 transiciones de estado definidas del pedido.",
-     "criterio": "Una transicion no permitida lanza TransicionEstadoInvalidaException y no cambia el estado.",
-     "interfaz": "Todas las operaciones de consola y web.",
-     "archivos": ["src/Logistica.Dominio/Entidades/TransicionesPedido.cs"],
-     "pruebas": ["TransicionesPedidoTests.Matriz_TieneExactamenteDiezTransiciones", "PedidoTests.CambiarEstado_TransicionInvalida_LanzaYNoCambiaElEstado"],
-     "endpoints": []},
-    {"id": "RF-16", "titulo": "Demostracion guiada", "prioridad": "Should",
-     "descripcion": "Ejecutar una demostracion reproducible de todos los modulos (--demo).",
-     "criterio": "La demostracion corre completa y con la misma semilla produce la misma salida salvo los tiempos.",
-     "interfaz": "Consola: dotnet run --project src/Logistica.Consola -- --demo.",
-     "archivos": ["src/Logistica.Consola/Demo/GuionDemostracion.cs"],
-     "pruebas": ["AplicacionTests.Demo_SinPausa_CorreCompletaConTodasLasSecciones", "AplicacionTests.Demo_MismaSemilla_MismaSalidaSalvoTiempos"],
-     "endpoints": []},
-    {"id": "RF-17", "titulo": "Casos de borde demostrables", "prioridad": "Should",
-     "descripcion": "Mostrar cada caso de borde con la excepcion real y la estructura que la lanza.",
-     "criterio": "Ejecutar todos muestra cada excepcion sin terminar la aplicacion.",
-     "interfaz": "Consola: Casos de borde > Ejecutar todos. Web: avisos rojos con tipo y estructura.",
-     "archivos": ["src/Logistica.Consola/Menus/MenuCasosBorde.cs"],
-     "pruebas": ["MenusTests.CasosBorde_EjecutarTodos_MuestraCadaExcepcionYSuEstructura"],
-     "endpoints": []},
-    {"id": "RF-18", "titulo": "Trazas de algoritmos", "prioridad": "Could",
-     "descripcion": "Mostrar la traza paso a paso de Dijkstra, de las rotaciones AVL, de la dispersion hash y del monticulo.",
-     "criterio": "En el grafo de Cormen el orden de extraccion es s, y, z, t, x; el AVL 10, 20, 30, 40, 50, 25 registra sus rotaciones.",
-     "interfaz": "Consola: opciones de traza en Rutas y Catalogo. Web: animaciones de Despacho y Red.",
-     "archivos": ["src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/ResultadoDijkstra.cs", "src/Logistica.Estructuras/NoLineales/Arboles/TrazaAvl.cs"],
-     "pruebas": ["DijkstraTests.Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX", "TrazaAvlTests.Insertar_10_20_30_40_50_25_RotacionesYDibujoEsperados", "TrazaTablaHashTests.Insertar_GuiasPorDefecto_TienenColisionYRehash"],
-     "endpoints": []},
-    {"id": "RF-19", "titulo": "Exportar diagramas desde el codigo", "prioridad": "Could",
-     "descripcion": "Generar los diagramas del reporte (red, AVL, hash, estados y clases por reflexion) con la opcion oculta --exportar-diagramas.",
-     "criterio": "Se escriben los 13 archivos DOT, incluidos los de la capa web.",
-     "interfaz": "Consola: --exportar-diagramas <directorio>.",
-     "archivos": ["src/Logistica.Consola/Diagramas/ExportadorDiagramas.cs", "src/Logistica.Consola/Diagramas/DiagramaClases.cs"],
-     "pruebas": ["ExportadorDiagramasTests.Aplicacion_ExportarDiagramas_EscribeLosDiagramasDeEstructurasEstadosYClases", "DiagramaClasesTests.Catalogo_TodosLosDiagramasSeGeneranIncluidoElDeLaCapaWeb"],
-     "endpoints": []},
-    {"id": "RF-20", "titulo": "Web: dashboard", "prioridad": "Should",
-     "descripcion": "Mostrar indicadores (pedidos por estado, buffer, cola, pendientes, entregados, entregas fallidas, vehiculos en ruta, pilas) y la ocupacion de la flota.",
-     "criterio": "Con los datos precargados: 28 en cola, 2 despachados pendientes de carga y pilas 2 / 1.",
-     "interfaz": "Web: #/dashboard.",
-     "archivos": ["src/Logistica.Web/Api/EndpointsDashboard.cs", "src/Logistica.Web/wwwroot/js/paginas/dashboard.js"],
-     "pruebas": ["ApiWebTests.Dashboard_DatosPrecargados_ConteosDeLaSesion"],
-     "endpoints": ["GET /api/dashboard"]},
-    {"id": "RF-21", "titulo": "Web: despacho con monticulo animado", "prioridad": "Should",
-     "descripcion": "Dibujar el buffer (anillo o cadena) y el monticulo como arbol y arreglo, y animar la traza de cada Encolar y Desencolar calculada en C#.",
-     "criterio": "Cada traza trae pasos + 1 estados y el ultimo coincide con el monticulo real.",
-     "interfaz": "Web: #/despacho.",
-     "archivos": ["src/Logistica.Web/Api/EndpointsDespacho.cs", "src/Logistica.Web/wwwroot/js/paginas/despacho.js", "src/Logistica.Estructuras/NoLineales/TrazaColaPrioridad.cs"],
-     "pruebas": ["ApiWebTests.Despacho_GetGenerarYProcesar_BufferCircularYTrazasDeEncolar", "TrazaColaPrioridadTests.QuinceElementos_CadaOperacionReproduceElMonticuloFinal"],
-     "endpoints": ["GET /api/despacho", "POST /api/despacho/procesar", "POST /api/despacho/despachar"]},
-    {"id": "RF-22", "titulo": "Web: auditoria visual", "prioridad": "Should",
-     "descripcion": "Mostrar las pilas de deshacer y rehacer como cartas (cima arriba) y la bitacora.",
-     "criterio": "Deshacer una cancelacion la pasa a la pila de rehacer y el pedido vuelve a la cola.",
-     "interfaz": "Web: #/auditoria.",
-     "archivos": ["src/Logistica.Web/Api/EndpointsAuditoria.cs", "src/Logistica.Web/wwwroot/js/paginas/auditoria.js"],
-     "pruebas": ["ApiWebTests.CancelarYDeshacer_ElPedidoVuelveALaCola"],
-     "endpoints": ["GET /api/auditoria", "POST /api/auditoria/deshacer", "POST /api/auditoria/rehacer"]},
-    {"id": "RF-23", "titulo": "Web: red con Dijkstra animado", "prioridad": "Should",
-     "descripcion": "Dibujar el mapa de la red y animar Dijkstra con los estados que calcula C# (distancias, predecesores, visitados y cola con entradas obsoletas).",
-     "criterio": "La ruta ALM-01 -> DOM-07 es la misma que en la consola (24 km); la cola de cada estado coincide con una simulacion independiente; ninguna calle del mapa se cruza.",
-     "interfaz": "Web: #/red.",
-     "archivos": ["src/Logistica.Web/Api/EndpointsRed.cs", "src/Logistica.Web/Red/DisposicionRed.cs", "src/Logistica.Web/wwwroot/js/paginas/red.js"],
-     "pruebas": ["ApiRedFlotaTests.Red_Completa_NodosConCoordenadasAristasYMatriz", "ApiRedFlotaTests.Calcular_Alm01ADom07_24KmMismaRutaQueLaConsolaYTrazaCompleta", "EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente", "DisposicionRedTests.Todas_NingunaCalleSeCruzaConOtra"],
-     "endpoints": ["GET /api/red", "POST /api/rutas/calcular"]},
-    {"id": "RF-24", "titulo": "Web: flota y reparto", "prioridad": "Should",
-     "descripcion": "Tarjetas por vehiculo, asignacion de pendientes, recorrido en el mapa y entregas.",
-     "criterio": "Flujo asignar, iniciar ruta, entregar, entrega fallida y deshacer deja estados consistentes; finalizar con pedidos responde 400.",
-     "interfaz": "Web: #/flota.",
-     "archivos": ["src/Logistica.Web/Api/EndpointsFlota.cs", "src/Logistica.Web/Api/EndpointsReparto.cs", "src/Logistica.Web/wwwroot/js/paginas/flota.js"],
-     "pruebas": ["ApiRedFlotaTests.Flujo_AsignarIniciarEntregarFallidaYDeshacer_EstadosConsistentes", "ApiRedFlotaTests.FinalizarRuta_ConPedidos400YSinPedidosVuelveABase"],
-     "endpoints": ["GET /api/flota", "POST /api/flota/asignar", "GET /api/flota/{placa}/recorrido", "POST /api/reparto/entregar/{folio:long}"]},
-    {"id": "RF-25", "titulo": "Web: errores como ProblemDetails", "prioridad": "Must",
-     "descripcion": "Traducir las excepciones a ProblemDetails (400 regla o argumento, 404 no encontrado, 409 estructura vacia, desbordada o camino inexistente) con el tipo y la estructura que la lanzo.",
-     "criterio": "Despachar con la cola vacia = 409, folio inexistente = 404, cantidad invalida = 400, ruta a DOM-12 = 409.",
-     "interfaz": "Web: aviso rojo con la excepcion y la clase.",
-     "archivos": ["src/Logistica.Web/Api/ManejadorExcepciones.cs"],
-     "pruebas": ["ApiWebTests.ProblemDetails_ColaVaciaFolioInexistenteYCantidadInvalida", "ApiRedFlotaTests.Calcular_ErroresComoProblemDetails", "ArchivosEstaticosTests.Estructura_NombreDeLaClaseQueLanzo"],
-     "endpoints": []},
-    {"id": "RF-26", "titulo": "Web: sesion de demostracion", "prioridad": "Must",
-     "descripcion": "Una sesion compartida precargada, reiniciable con semilla y tipo de buffer, protegida ante peticiones simultaneas.",
-     "criterio": "20 despachos concurrentes no se repiten ni corrompen los contadores; reiniciar con la misma semilla da los mismos datos.",
-     "interfaz": "Web: boton Reiniciar datos.",
-     "archivos": ["src/Logistica.Web/Sesion/SesionDemo.cs", "src/Logistica.Web/Api/EndpointsSesion.cs"],
-     "pruebas": ["ApiWebTests.Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado", "ApiWebTests.Reiniciar_BufferDinamicoSinCuerpoYTipoInvalido"],
-     "endpoints": ["GET /api/sesion", "POST /api/sesion/reiniciar"]}
-  ],
-  "no_funcionales": [
-    {"id": "RNF-01", "titulo": "Rendimiento: busqueda por guia", "categoria": "Rendimiento",
-     "meta": "Menos de 1 microsegundo por busqueda con 100,000 guias (tabla hash).", "medido": "219 ns por busqueda (mediana).",
-     "fuente": "benchmark/resultados/resumen.md", "archivos": ["benchmark/resultados/resumen.md"], "pruebas": ["TablaHashTests.Agregar_100000Claves_FactorCargaSiempreAcotadoYRehashesLogaritmicos"]},
-    {"id": "RNF-02", "titulo": "Rendimiento: ordenamiento masivo", "categoria": "Rendimiento",
-     "meta": "Ordenar 100,000 paquetes aleatorios en menos de 100 ms de CPU.", "medido": "QuickSort 27.701 ms; MergeSort 45.908 ms; HeapSort 69.892 ms.",
-     "fuente": "benchmark/resultados/resumen.md", "archivos": ["benchmark/resultados/ordenamiento.csv"], "pruebas": ["EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones"]},
-    {"id": "RNF-03", "titulo": "Rendimiento: caminos minimos", "categoria": "Rendimiento",
-     "meta": "Dijkstra en un grafo de 50,000 vertices y 200,000 aristas en menos de 200 ms de CPU.", "medido": "47.805 ms de CPU (mediana).",
-     "fuente": "benchmark/resultados/resumen.md", "archivos": ["benchmark/resultados/dijkstra.csv"], "pruebas": ["DijkstraTests.Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos"]},
-    {"id": "RNF-04", "titulo": "Rendimiento: altura del indice ordenado", "categoria": "Rendimiento",
-     "meta": "Altura del AVL con 100,000 guias consecutivas dentro de la cota 1.44 log2(n + 2) (unos 24 niveles).", "medido": "Altura 17 (el ABB simple degenero a 50,000).",
-     "fuente": "benchmark/resultados/resumen.md", "archivos": ["benchmark/resultados/busqueda.csv"], "pruebas": ["ArbolAvlTests.Agregar_100000ClavesConsecutivas_AlturaLogaritmica"]},
-    {"id": "RNF-05", "titulo": "Confiabilidad", "categoria": "Confiabilidad",
-     "meta": "0 pruebas fallidas; cobertura de lineas de al menos 90 %; entradas invalidas no terminan la aplicacion.", "medido": "Ver seccion 09 (totales reales de esta generacion).",
-     "fuente": "docs/reporte/fuentes/pruebas.txt y cobertura.txt", "archivos": ["docs/reporte/fuentes/pruebas.txt", "docs/reporte/fuentes/cobertura.txt"], "pruebas": ["AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio"]},
-    {"id": "RNF-06", "titulo": "Memoria", "categoria": "Confiabilidad",
-     "meta": "Tras 2,000 ciclos de vida de pedido, memoria no explicada por diseno menor que la mitad de lo que cuesta retener un pedido por ciclo (64 a 68 B).", "medido": "7.7 B por ciclo en Debug (umbral 68 B) y -3.0 B en Release (umbral 64 B).",
-     "fuente": "docs/reporte/fuentes/salidas_pruebas_debug.txt y salidas_pruebas_release.txt", "archivos": ["docs/reporte/fuentes/salidas_pruebas_debug.txt"], "pruebas": ["EstabilidadMemoriaTests.CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno"]},
-    {"id": "RNF-07", "titulo": "Mantenibilidad", "categoria": "Mantenibilidad",
-     "meta": "0 advertencias de compilacion; metodos de 40 lineas o menos; tipos de 400 lineas o menos; un tipo publico por archivo.", "medido": "Ver docs/reporte/fuentes/metricas.txt.",
-     "fuente": "docs/reporte/fuentes/metricas.txt", "archivos": ["scripts/metricas_codigo.py", "Directory.Build.props"], "pruebas": []},
-    {"id": "RNF-08", "titulo": "Usabilidad", "categoria": "Usabilidad",
-     "meta": "Menus numerados que validan cada entrada y la repiten si es invalida; en la web, avisos con la excepcion y la estructura.", "medido": "Validado por pruebas de consola y web.",
-     "fuente": "pruebas", "archivos": ["src/Logistica.Consola/EntradaSalida/LectorEntrada.cs"], "pruebas": ["LectorEntradaTests.LeerEntero_LetrasFueraDeRangoYVacio_RepiteHastaUnValorValido", "ArchivosEstaticosTests.Raiz_DevuelveElIndiceConLaBarraLateral"]},
-    {"id": "RNF-09", "titulo": "Portabilidad", "categoria": "Portabilidad",
-     "meta": "Compilar y probar en Linux y Windows con .NET 10; la web no depende de internet (sin CDN ni recursos externos).", "medido": "Desarrollo en Fedora 44; CI configurado en ubuntu-latest; wwwroot sin direcciones externas.",
-     "fuente": ".github/workflows/ci.yml", "archivos": [".github/workflows/ci.yml"], "pruebas": ["ArchivosEstaticosTests.Wwwroot_SinReferenciasExternas"]},
-    {"id": "RNF-10", "titulo": "Seguridad y privacidad", "categoria": "Seguridad",
-     "meta": "La web escucha solo en localhost:5080; no se almacenan datos personales reales.", "medido": "UseUrls(\"http://localhost:5080\"); datos generados con semilla.",
-     "fuente": "src/Logistica.Web/Program.cs", "archivos": ["src/Logistica.Web/Program.cs", "src/Logistica.Servicios/Simulacion/GeneradorDatos.cs"], "pruebas": []},
-    {"id": "RNF-11", "titulo": "Concurrencia de la web", "categoria": "Confiabilidad",
-     "meta": "20 peticiones simultaneas sobre la sesion compartida sin corromper el estado.", "medido": "Prueba en verde; sin el candado falla (mutacion 8).",
-     "fuente": "docs/reporte/fuentes/mutaciones.md", "archivos": ["src/Logistica.Web/Sesion/SesionDemo.cs"], "pruebas": ["ApiWebTests.Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado"]},
-    {"id": "RNF-12", "titulo": "Restriccion academica: estructuras desde cero", "categoria": "Restriccion",
-     "meta": "Ninguna coleccion de la biblioteca estandar ni LINQ en src (salvo Benchmark).", "medido": "El analizador BannedApiAnalyzers (error RS0030) rechaza la compilacion; el CI repite la busqueda con grep.",
-     "fuente": "BannedSymbols.txt", "archivos": ["BannedSymbols.txt", "Directory.Build.props", ".github/workflows/ci.yml"], "pruebas": []}
-  ]
+ "_descripcion": "Catalogo de requerimientos (seccion 07) tomado de lo que el sistema hace hoy. Cada archivo, prueba (Clase.Metodo) y endpoint (METODO ruta tal como esta en src/Logistica.Web/Api) lo comprueba scripts/reporte/verificar_trazabilidad.py; el generador falla si alguno no existe.",
+ "funcionales": [
+  {
+   "id": "RF-01",
+   "titulo": "Registrar pedido",
+   "prioridad": "Must",
+   "descripcion": "Registrar un pedido con sus paquetes; el pedido entra al buffer de recepción como Registrado y sus guías al catálogo.",
+   "criterio": "Datos válidos: el pedido queda en el buffer y cada guía se encuentra en el catálogo. Datos inválidos (peso fuera de rango, guía mal formada o repetida): se rechaza sin modificar nada.",
+   "interfaz": "Consola: Recepción y despacho > Registrar pedido manual. Web: se generan pedidos desde Recepción y despacho.",
+   "archivos": [
+    "src/Logistica.Servicios/Despacho/ServicioRegistroPedidos.cs",
+    "src/Logistica.Consola/Menus/MenuRecepcionDespacho.cs"
+   ],
+   "pruebas": [
+    "MenusTests.Recepcion_RegistroManualConValidaciones",
+    "ServiciosDeAplicacionTests.RegistroPedidos_RegistraGuiasYRecibeEnElBuffer",
+    "ServiciosDeAplicacionTests.RegistroPedidos_GuiaDuplicada_NoModificaNada"
+   ],
+   "endpoints": [],
+   "entradas": "Cliente; peso (kg) y prioridad de cada paquete",
+   "proceso": "Valida los datos, genera folio y guías, indexa las guías en el catálogo y encola el pedido en el buffer; si algo falla, revierte",
+   "salidas": "Pedido Registrado en el buffer; folio y guías",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-02",
+   "titulo": "Generar pedidos sintéticos reproducibles",
+   "prioridad": "Should",
+   "descripcion": "Generar N pedidos aleatorios con semilla fija para la demostración y las mediciones.",
+   "criterio": "La misma semilla produce exactamente los mismos pedidos; otra semilla, pedidos distintos.",
+   "interfaz": "Consola: Recepción y despacho > Generar N pedidos aleatorios. Web: botón Generar y Reiniciar datos.",
+   "archivos": [
+    "src/Logistica.Servicios/Simulacion/GeneradorDatos.cs"
+   ],
+   "pruebas": [
+    "GeneradorDatosTests.MismaSemilla_MismosDatos_YOtraSemillaDatosDistintos",
+    "ApiWebTests.Reiniciar_MismaSemilla_MismosDatos"
+   ],
+   "endpoints": [
+    "POST /api/despacho/generar",
+    "POST /api/sesion/reiniciar"
+   ],
+   "entradas": "Cantidad N y semilla",
+   "proceso": "Genera clientes y pedidos con un generador pseudoaleatorio de semilla fija",
+   "salidas": "N pedidos registrados, idénticos para la misma semilla",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-03",
+   "titulo": "Buffer de recepción estático o dinámico",
+   "prioridad": "Must",
+   "descripcion": "Recibir pedidos en orden de llegada en una cola circular de 50 casillas (contrapresión al llenarse) o en una cola enlazada sin límite.",
+   "criterio": "El buffer estático lleno rechaza con DesbordamientoException y conserva lo recibido; el dinámico acepta 10,000 pedidos en orden FIFO.",
+   "interfaz": "Consola: pregunta al arrancar (1 = estático, 2 = dinámico). Web: selector Estático / Dinámico al reiniciar y anillo o cadena de nodos.",
+   "archivos": [
+    "src/Logistica.Servicios/Despacho/BufferRecepcionEstatico.cs",
+    "src/Logistica.Servicios/Despacho/BufferRecepcionDinamico.cs"
+   ],
+   "pruebas": [
+    "BufferRecepcionTests.Estatico_Lleno_RechazaConDesbordamientoYConservaLoRecibido",
+    "BufferRecepcionTests.Dinamico_10000Pedidos_SinTopeYEnOrdenFifo",
+    "ServicioDespachoTests.RecibirPedido_BufferEstaticoLleno_ContrapresionSinRegistrarElPedido"
+   ],
+   "endpoints": [
+    "GET /api/despacho"
+   ],
+   "entradas": "Tipo de buffer (estático o dinámico) y pedidos que llegan",
+   "proceso": "Encola en orden de llegada; el estático rechaza al llenarse",
+   "salidas": "Pedidos en orden FIFO o DesbordamientoException",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-04",
+   "titulo": "Procesar recepción",
+   "prioridad": "Must",
+   "descripcion": "Pasar los pedidos del buffer a la cola de prioridad de despacho (estado EnColaDespacho).",
+   "criterio": "Tras procesar, el buffer queda vacío y todos los pedidos están en la cola en estado EnColaDespacho.",
+   "interfaz": "Consola: Recepción y despacho > Procesar recepción. Web: botón Procesar recepción (traza animada de cada Encolar).",
+   "archivos": [
+    "src/Logistica.Servicios/Despacho/ServicioDespacho.cs"
+   ],
+   "pruebas": [
+    "ServicioDespachoTests.ProcesarRecepcion_PasaTodoALaColaEnEstadoEnColaDespacho",
+    "ApiWebTests.Despacho_GetGenerarYProcesar_BufferCircularYTrazasDeEncolar"
+   ],
+   "endpoints": [
+    "POST /api/despacho/procesar"
+   ],
+   "entradas": "Pedidos del buffer",
+   "proceso": "Desencola cada pedido del buffer y lo inserta en el montículo con su clave de prioridad",
+   "salidas": "Buffer vacío; pedidos EnColaDespacho",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-05",
+   "titulo": "Despachar por urgencia",
+   "prioridad": "Must",
+   "descripcion": "Despachar primero Express y luego Estándar; a igual prioridad, el más antiguo; a igual fecha, el folio menor.",
+   "criterio": "10,000 pedidos aleatorios salen exactamente en el orden de su clave de prioridad.",
+   "interfaz": "Consola: Recepción y despacho > Despachar siguiente. Web: botón Despachar siguiente (traza animada del Desencolar).",
+   "archivos": [
+    "src/Logistica.Servicios/Despacho/ServicioDespacho.cs",
+    "src/Logistica.Dominio/Entidades/ClavePrioridadDespacho.cs"
+   ],
+   "pruebas": [
+    "ServicioDespachoTests.Despachar_ExpressAntesQueEstandarYFifoDentroDeCadaPrioridad",
+    "ServicioDespachoTests.Propiedad_10000PedidosAleatorios_SeDespachanEnElOrdenDeLaClave",
+    "ApiWebTests.Despachar_SacaLaRaizConSuTrazaYQuedaEnLaAuditoria"
+   ],
+   "endpoints": [
+    "POST /api/despacho/despachar"
+   ],
+   "entradas": "Cola de prioridad no vacía",
+   "proceso": "Extrae la raíz del montículo (Express, más antiguo, folio menor) y la registra en la auditoría",
+   "salidas": "Pedido Despachado, pendiente de carga",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-06",
+   "titulo": "Cancelar pedido",
+   "prioridad": "Must",
+   "descripcion": "Cancelar un pedido por folio; si está en la cola se descarta al llegar al frente (eliminación perezosa).",
+   "criterio": "El cancelado nunca se despacha; un folio inexistente o ya cancelado se rechaza.",
+   "interfaz": "Consola: Recepción y despacho > Cancelar pedido por folio. Web: campo folio y botón Cancelar.",
+   "archivos": [
+    "src/Logistica.Servicios/Auditoria/OperacionCancelarPedido.cs"
+   ],
+   "pruebas": [
+    "ServicioDespachoTests.PedidoCanceladoEnLaCola_SeDescartaAlLlegarAlFrente",
+    "CancelacionTests.Cancelar_FolioInexistenteOYaCancelado_Lanza",
+    "ApiWebTests.CancelarYDeshacer_ElPedidoVuelveALaCola"
+   ],
+   "endpoints": [
+    "POST /api/despacho/cancelar/{folio:long}"
+   ],
+   "entradas": "Folio",
+   "proceso": "Marca el pedido como Cancelado (en el buffer o en la cola) y lo registra en la auditoría; la cola lo descarta al llegar al frente",
+   "salidas": "Pedido Cancelado; operación reversible",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-07",
+   "titulo": "Buscar guía en el catálogo",
+   "prioridad": "Must",
+   "descripcion": "Localizar una guía por búsqueda exacta en la tabla hash y compararla con la búsqueda secuencial.",
+   "criterio": "Las tres búsquedas (hash, AVL y secuencial) devuelven la misma instancia; una guía inexistente se informa sin fallar.",
+   "interfaz": "Consola: Catálogo de guías > Buscar guía.",
+   "archivos": [
+    "src/Logistica.Servicios/Catalogo/ServicioCatalogo.cs",
+    "src/Logistica.Consola/Menus/MenuCatalogo.cs"
+   ],
+   "pruebas": [
+    "CatalogoTests.Registrar_LasTresBusquedasDevuelvenLaMismaInstancia",
+    "MenusTests.Catalogo_BuscarListarRangoYMetricas"
+   ],
+   "endpoints": [],
+   "entradas": "Número de guía",
+   "proceso": "Busca en la tabla hash y, para comparar, de forma secuencial",
+   "salidas": "Paquete encontrado o ClaveNoEncontradaException; comparaciones de ambas búsquedas",
+   "fuente": "Guía del proyecto integrador, fase 4"
+  },
+  {
+   "id": "RF-08",
+   "titulo": "Listar y consultar rangos de guías",
+   "prioridad": "Should",
+   "descripcion": "Listar las guías en orden y consultar un rango inclusivo con el árbol AVL.",
+   "criterio": "El listado sale ordenado aunque se registre desordenado; el rango incluye ambos límites existentes.",
+   "interfaz": "Consola: Catálogo de guías > Listar ordenado y Buscar rango.",
+   "archivos": [
+    "src/Logistica.Estructuras/NoLineales/Arboles/ArbolAvl.cs"
+   ],
+   "pruebas": [
+    "CatalogoTests.ListarOrdenado_DevuelvePorGuiaAunqueSeRegistrenDesordenadas",
+    "CatalogoTests.BuscarRango_InclusivoConLimitesExistentesYAusentes"
+   ],
+   "endpoints": [],
+   "entradas": "Guía inicial y guía final (para el rango)",
+   "proceso": "Recorre el árbol AVL en orden, completo o podado al rango",
+   "salidas": "Guías ordenadas",
+   "fuente": "Guía del proyecto integrador, fase 4"
+  },
+  {
+   "id": "RF-09",
+   "titulo": "Asignar carga a la flota",
+   "prioridad": "Must",
+   "descripcion": "Asignar los pendientes de carga y luego la cola de despacho al vehículo con mejor ajuste (best-fit), sin que un pedido menos urgente adelante a uno más urgente.",
+   "criterio": "Se elige el vehículo en base con menor capacidad sobrante; si el siguiente no cabe, la asignación se detiene; un pedido más pesado que toda la flota se rechaza y se continúa.",
+   "interfaz": "Consola: Flota y carga > Asignar pedidos pendientes. Web: Flota y reparto > Asignar pendientes.",
+   "archivos": [
+    "src/Logistica.Servicios/AsignacionCarga/ServicioAsignacionCarga.cs",
+    "src/Logistica.Servicios/AsignacionCarga/OperacionAsignarAVehiculo.cs"
+   ],
+   "pruebas": [
+    "AsignacionCargaTests.BestFit_EligeElVehiculoMasAjustadoDondeCabe",
+    "AsignacionCargaTests.NoAdelantar_ExpressQueNoCabeAhora_DetieneYNoDejaPasarAlEstandar",
+    "AsignacionCargaTests.PedidoMasPesadoQueTodaLaFlota_SeRechazaYSeContinua",
+    "ApiRedFlotaTests.Flujo_AsignarIniciarEntregarFallidaYDeshacer_EstadosConsistentes"
+   ],
+   "endpoints": [
+    "POST /api/flota/asignar"
+   ],
+   "entradas": "Pendientes de carga, cola de despacho y flota",
+   "proceso": "Toma el siguiente pedido por urgencia y lo carga en el vehículo en base con menor capacidad sobrante (best-fit), operación por operación en la auditoría",
+   "salidas": "Asignaciones, rechazados por peso y motivo de detención",
+   "fuente": "Guía del proyecto integrador, fase 5"
+  },
+  {
+   "id": "RF-10",
+   "titulo": "Calcular ruta mínima",
+   "prioridad": "Must",
+   "descripcion": "Calcular la ruta mínima entre dos nodos con Dijkstra, con hoja de ruta (tramo, km, acumulado) y traza opcional.",
+   "criterio": "ALM-01 -> DOM-07 = 24 km por ACO-02, ACO-03 y DOM-05; hacia DOM-12 se informa CaminoInexistenteException nombrando ambos nodos.",
+   "interfaz": "Consola: Red y rutas > Calcular ruta mínima. Web: Red y rutas > Calcular ruta (Dijkstra animado).",
+   "archivos": [
+    "src/Logistica.Servicios/Ruteo/ServicioRuteo.cs",
+    "src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs"
+   ],
+   "pruebas": [
+    "ServicioRuteoTests.CalcularRuta_Alm01ADom07_RutaMinimaConHojaDeRuta",
+    "ServicioRuteoTests.CalcularRuta_ConTraza_IncluyeLaTablaDeDijkstra",
+    "ServicioRuteoTests.CalcularRuta_Dom12Inaccesible_CaminoInexistenteNombrandoAmbosNodos",
+    "ApiRedFlotaTests.Calcular_Alm01ADom07_24KmMismaRutaQueLaConsolaYTrazaCompleta"
+   ],
+   "endpoints": [
+    "POST /api/rutas/calcular"
+   ],
+   "entradas": "Nodo origen, nodo destino y opción de traza",
+   "proceso": "Ejecuta Dijkstra con montículo (con caché por origen) y reconstruye el camino",
+   "salidas": "Ruta (tramos, km, acumulado) o CaminoInexistenteException",
+   "fuente": "Guía del proyecto integrador, fase 5"
+  },
+  {
+   "id": "RF-11",
+   "titulo": "Planificar recorrido de un vehículo",
+   "prioridad": "Should",
+   "descripcion": "Ordenar las paradas de un vehículo con la heurística del vecino más cercano sobre rutas mínimas y regresar a la base.",
+   "criterio": "Tres paradas salen en el orden del vecino más cercano; un destino inalcanzable se reporta y no detiene el resto.",
+   "interfaz": "Consola: Red y rutas > Planificar el recorrido. Web: Flota y reparto > Ver recorrido (mapa con paradas numeradas).",
+   "archivos": [
+    "src/Logistica.Servicios/Ruteo/ServicioRuteo.cs",
+    "src/Logistica.Servicios/Ruteo/RecorridoVehiculo.cs"
+   ],
+   "pruebas": [
+    "ServicioRuteoTests.PlanificarRecorrido_TresParadas_OrdenDelVecinoMasCercanoYRegreso",
+    "ServicioRuteoTests.PlanificarRecorrido_ConDom12_LoReportaInalcanzableYSigueConElResto"
+   ],
+   "endpoints": [
+    "GET /api/flota/{placa}/recorrido"
+   ],
+   "entradas": "Placa del vehículo",
+   "proceso": "Ordena las paradas por vecino más cercano sobre rutas mínimas y regresa a la base",
+   "salidas": "Recorrido con paradas, tramos y km totales",
+   "fuente": "Guía del proyecto integrador, fase 5"
+  },
+  {
+   "id": "RF-12",
+   "titulo": "Ciclo de reparto",
+   "prioridad": "Must",
+   "descripcion": "Iniciar la ruta de un vehículo, confirmar entregas, registrar entregas fallidas (el pedido vuelve a pendientes de carga) y finalizar la ruta.",
+   "criterio": "Al iniciar, los pedidos pasan a EnRuta; una entrega fallida exige motivo; no se finaliza una ruta con pedidos a bordo.",
+   "interfaz": "Consola: Flota y carga > Iniciar ruta, Confirmar entrega, Entrega fallida y Finalizar ruta. Web: botones en cada tarjeta de vehículo.",
+   "archivos": [
+    "src/Logistica.Servicios/Reparto/ServicioReparto.cs"
+   ],
+   "pruebas": [
+    "ServicioRepartoTests.IniciarRuta_VehiculoConCarga_PedidosEnRutaYRecorridoGuardado",
+    "ServicioRepartoTests.ConfirmarEntrega_PedidoEnRuta_EntregaDescargaYSePuedeDeshacerYRehacer",
+    "ServicioRepartoTests.RegistrarEntregaFallida_PedidoEnRuta_RegresaAlFrenteDePendientesDeCargaYSeDeshace",
+    "ServicioRepartoTests.FinalizarRuta_ConPedidosPendientes_LanzaReglaDeNegocio"
+   ],
+   "endpoints": [
+    "POST /api/flota/{placa}/iniciar-ruta",
+    "POST /api/flota/{placa}/finalizar-ruta",
+    "POST /api/reparto/entregar/{folio:long}",
+    "POST /api/reparto/fallida/{folio:long}"
+   ],
+   "entradas": "Placa; folio; motivo de la entrega fallida",
+   "proceso": "Cambia el estado del vehículo y de sus pedidos según el evento, cada uno como operación reversible",
+   "salidas": "Vehículo EnRuta o EnBase; pedidos Entregados o devueltos a Despachado",
+   "fuente": "Guía del proyecto integrador, fase 5"
+  },
+  {
+   "id": "RF-13",
+   "titulo": "Deshacer, rehacer y bitácora",
+   "prioridad": "Must",
+   "descripcion": "Registrar cada operación en una bitácora y permitir deshacerla y rehacerla con dos pilas.",
+   "criterio": "Varios deshacer y rehacer encadenados restauran el orden exacto; una operación nueva vacía la pila de rehacer.",
+   "interfaz": "Consola: Auditoría. Web: Auditoría (pilas como cartas con animación).",
+   "archivos": [
+    "src/Logistica.Servicios/Auditoria/ServicioAuditoria.cs"
+   ],
+   "pruebas": [
+    "ServicioAuditoriaTests.VariosDeshacerYRehacerEncadenados_RestauranElOrdenExacto",
+    "ServicioAuditoriaTests.OperacionNueva_InvalidaElRehacer",
+    "ServicioAuditoriaTests.Bitacora_RegistraEjecutarDeshacerYRehacerConFechaYConsecutivo"
+   ],
+   "endpoints": [
+    "GET /api/auditoria",
+    "POST /api/auditoria/deshacer",
+    "POST /api/auditoria/rehacer"
+   ],
+   "entradas": "Operaciones ejecutadas; orden de deshacer o rehacer",
+   "proceso": "Apila cada operación en la pila de deshacer y la anota en la bitácora; deshacer y rehacer mueven la cima entre las dos pilas",
+   "salidas": "Estado restaurado o reaplicado; bitácora",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-14",
+   "titulo": "Ordenar lotes de paquetes",
+   "prioridad": "Should",
+   "descripcion": "Ordenar un lote por criterio (urgencia, peso, código postal, guía) con QuickSort, MergeSort, HeapSort o inserción.",
+   "criterio": "Cada combinación deja el lote ordenado y es permutación del original; MergeSort es estable.",
+   "interfaz": "Consola: Ordenar lote de paquetes.",
+   "archivos": [
+    "src/Logistica.Servicios/Lotes/ServicioOrdenamientoLotes.cs"
+   ],
+   "pruebas": [
+    "LotesTests.Ordenar_CadaCriterioYAlgoritmo_QuedaOrdenadoYEsPermutacionDelOriginal",
+    "MenusTests.Lotes_OrdenarConCriterioAlgoritmoYTamano"
+   ],
+   "endpoints": [],
+   "entradas": "Lote de paquetes, criterio y algoritmo",
+   "proceso": "Ordena una copia del lote con el algoritmo y el comparador elegidos",
+   "salidas": "Lote ordenado; comparaciones contadas",
+   "fuente": "Guía del proyecto integrador, fase 6"
+  },
+  {
+   "id": "RF-15",
+   "titulo": "Máquina de estados del pedido",
+   "prioridad": "Must",
+   "descripcion": "Permitir solo las 10 transiciones de estado definidas del pedido.",
+   "criterio": "Una transición no permitida lanza TransicionEstadoInvalidaException y no cambia el estado.",
+   "interfaz": "Todas las operaciones de consola y web.",
+   "archivos": [
+    "src/Logistica.Dominio/Entidades/TransicionesPedido.cs"
+   ],
+   "pruebas": [
+    "TransicionesPedidoTests.Matriz_TieneExactamenteDiezTransiciones",
+    "PedidoTests.CambiarEstado_TransicionInvalida_LanzaYNoCambiaElEstado"
+   ],
+   "endpoints": [],
+   "entradas": "Estado actual y estado destino",
+   "proceso": "Consulta la matriz de transiciones del dominio antes de cambiar el estado",
+   "salidas": "Cambio de estado o TransicionEstadoInvalidaException",
+   "fuente": "Guía del proyecto integrador, fase 3"
+  },
+  {
+   "id": "RF-16",
+   "titulo": "Demostración guiada",
+   "prioridad": "Should",
+   "descripcion": "Ejecutar una demostración reproducible de todos los módulos (--demo).",
+   "criterio": "La demostración corre completa y con la misma semilla produce la misma salida salvo los tiempos.",
+   "interfaz": "Consola: dotnet run --project src/Logistica.Consola -- --demo.",
+   "archivos": [
+    "src/Logistica.Consola/Demo/GuionDemostracion.cs"
+   ],
+   "pruebas": [
+    "AplicacionTests.Demo_SinPausa_CorreCompletaConTodasLasSecciones",
+    "AplicacionTests.Demo_MismaSemilla_MismaSalidaSalvoTiempos"
+   ],
+   "endpoints": [],
+   "entradas": "Opción --demo",
+   "proceso": "Ejecuta un guion fijo que recorre todos los módulos con datos de semilla fija",
+   "salidas": "Salida reproducible en la consola",
+   "fuente": "Guía del proyecto integrador, fase 7"
+  },
+  {
+   "id": "RF-17",
+   "titulo": "Casos de borde demostrables",
+   "prioridad": "Should",
+   "descripcion": "Mostrar cada caso de borde con la excepción real y la estructura que la lanza.",
+   "criterio": "Ejecutar todos muestra cada excepción sin terminar la aplicación.",
+   "interfaz": "Consola: Casos de borde > Ejecutar todos. Web: avisos rojos con tipo y estructura.",
+   "archivos": [
+    "src/Logistica.Consola/Menus/MenuCasosBorde.cs"
+   ],
+   "pruebas": [
+    "MenusTests.CasosBorde_EjecutarTodos_MuestraCadaExcepcionYSuEstructura"
+   ],
+   "endpoints": [],
+   "entradas": "Opción de menú Casos de borde",
+   "proceso": "Provoca cada caso de borde sobre la estructura real y captura la excepción",
+   "salidas": "Tipo de excepción, mensaje y estructura que la lanzó",
+   "fuente": "Guía del proyecto integrador, fase 7"
+  },
+  {
+   "id": "RF-18",
+   "titulo": "Trazas de algoritmos",
+   "prioridad": "Could",
+   "descripcion": "Mostrar la traza paso a paso de Dijkstra, de las rotaciones AVL, de la dispersión hash y del montículo.",
+   "criterio": "En el grafo de Cormen el orden de extracción es s, y, z, t, x; el AVL 10, 20, 30, 40, 50, 25 registra sus rotaciones.",
+   "interfaz": "Consola: opciones de traza en Rutas y Catálogo. Web: animaciones de Despacho y Red.",
+   "archivos": [
+    "src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/ResultadoDijkstra.cs",
+    "src/Logistica.Estructuras/NoLineales/Arboles/TrazaAvl.cs"
+   ],
+   "pruebas": [
+    "DijkstraTests.Traza_GrafoDeCormen_OrdenDeExtraccionSYZTX",
+    "TrazaAvlTests.Insertar_10_20_30_40_50_25_RotacionesYDibujoEsperados",
+    "TrazaTablaHashTests.Insertar_GuiasPorDefecto_TienenColisionYRehash"
+   ],
+   "endpoints": [],
+   "entradas": "Operación con traza activada",
+   "proceso": "Registra cada paso del algoritmo sin asignar memoria cuando la traza está apagada",
+   "salidas": "Lista de pasos (distancias, rotaciones, cubetas o intercambios)",
+   "fuente": "Rúbrica de Estructura de Datos (trazas y pruebas de escritorio)"
+  },
+  {
+   "id": "RF-19",
+   "titulo": "Exportar diagramas desde el código",
+   "prioridad": "Could",
+   "descripcion": "Generar los diagramas del reporte (red, AVL, hash, estados y clases por reflexión) con la opción oculta --exportar-diagramas.",
+   "criterio": "Se escriben los 13 archivos DOT, incluidos los de la capa web.",
+   "interfaz": "Consola: --exportar-diagramas <directorio>.",
+   "archivos": [
+    "src/Logistica.Consola/Diagramas/ExportadorDiagramas.cs",
+    "src/Logistica.Consola/Diagramas/DiagramaClases.cs"
+   ],
+   "pruebas": [
+    "ExportadorDiagramasTests.Aplicacion_ExportarDiagramas_EscribeLosDiagramasDeEstructurasEstadosYClases",
+    "DiagramaClasesTests.Catalogo_TodosLosDiagramasSeGeneranIncluidoElDeLaCapaWeb"
+   ],
+   "endpoints": [],
+   "entradas": "Opción --exportar-diagramas y directorio",
+   "proceso": "Lee los objetos y los tipos por reflexión y escribe archivos DOT",
+   "salidas": "Diagramas DOT del documento",
+   "fuente": "Rúbrica de Ingeniería de Software (modelado UML)"
+  },
+  {
+   "id": "RF-20",
+   "titulo": "Web: dashboard",
+   "prioridad": "Should",
+   "descripcion": "Mostrar indicadores (pedidos por estado, buffer, cola, pendientes, entregados, entregas fallidas, vehículos en ruta, pilas) y la ocupación de la flota.",
+   "criterio": "Con los datos precargados: 28 en cola, 2 despachados pendientes de carga y pilas 2 / 1.",
+   "interfaz": "Web: #/dashboard.",
+   "archivos": [
+    "src/Logistica.Web/Api/EndpointsDashboard.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/dashboard.js"
+   ],
+   "pruebas": [
+    "ApiWebTests.Dashboard_DatosPrecargados_ConteosDeLaSesion"
+   ],
+   "endpoints": [
+    "GET /api/dashboard"
+   ],
+   "entradas": "Petición GET /api/dashboard",
+   "proceso": "Reúne los contadores de las estructuras de la sesión",
+   "salidas": "Indicadores y ocupación de la flota en JSON",
+   "fuente": "Ampliación W1 (versión web)"
+  },
+  {
+   "id": "RF-21",
+   "titulo": "Web: despacho con montículo animado",
+   "prioridad": "Should",
+   "descripcion": "Dibujar el buffer (anillo o cadena) y el montículo como árbol y arreglo, y animar la traza de cada Encolar y Desencolar calculada en C#.",
+   "criterio": "Cada traza trae pasos + 1 estados y el último coincide con el montículo real.",
+   "interfaz": "Web: #/despacho.",
+   "archivos": [
+    "src/Logistica.Web/Api/EndpointsDespacho.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/despacho.js",
+    "src/Logistica.Estructuras/NoLineales/TrazaColaPrioridad.cs"
+   ],
+   "pruebas": [
+    "ApiWebTests.Despacho_GetGenerarYProcesar_BufferCircularYTrazasDeEncolar",
+    "TrazaColaPrioridadTests.QuinceElementos_CadaOperacionReproduceElMonticuloFinal"
+   ],
+   "endpoints": [
+    "GET /api/despacho",
+    "POST /api/despacho/procesar",
+    "POST /api/despacho/despachar"
+   ],
+   "entradas": "Acciones de la página Despacho",
+   "proceso": "Ejecuta la operación en C# con la traza del montículo y la devuelve para animarla",
+   "salidas": "Buffer, árbol y arreglo del montículo y pasos de la animación",
+   "fuente": "Ampliación W1 (versión web)"
+  },
+  {
+   "id": "RF-22",
+   "titulo": "Web: auditoría visual",
+   "prioridad": "Should",
+   "descripcion": "Mostrar las pilas de deshacer y rehacer como cartas (cima arriba) y la bitácora.",
+   "criterio": "Deshacer una cancelación la pasa a la pila de rehacer y el pedido vuelve a la cola.",
+   "interfaz": "Web: #/auditoria.",
+   "archivos": [
+    "src/Logistica.Web/Api/EndpointsAuditoria.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/auditoria.js"
+   ],
+   "pruebas": [
+    "ApiWebTests.CancelarYDeshacer_ElPedidoVuelveALaCola"
+   ],
+   "endpoints": [
+    "GET /api/auditoria",
+    "POST /api/auditoria/deshacer",
+    "POST /api/auditoria/rehacer"
+   ],
+   "entradas": "Acciones de la página Auditoría",
+   "proceso": "Ejecuta deshacer o rehacer y devuelve el contenido de las dos pilas y la bitácora",
+   "salidas": "Pilas como cartas y bitácora",
+   "fuente": "Ampliación W1 (versión web)"
+  },
+  {
+   "id": "RF-23",
+   "titulo": "Web: red con Dijkstra animado",
+   "prioridad": "Should",
+   "descripcion": "Dibujar el mapa de la red y animar Dijkstra con los estados que calcula C# (distancias, predecesores, visitados y cola con entradas obsoletas).",
+   "criterio": "La ruta ALM-01 -> DOM-07 es la misma que en la consola (24 km); la cola de cada estado coincide con una simulación independiente; ninguna calle del mapa se cruza.",
+   "interfaz": "Web: #/red.",
+   "archivos": [
+    "src/Logistica.Web/Api/EndpointsRed.cs",
+    "src/Logistica.Web/Red/DisposicionRed.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/red.js"
+   ],
+   "pruebas": [
+    "ApiRedFlotaTests.Red_Completa_NodosConCoordenadasAristasYMatriz",
+    "ApiRedFlotaTests.Calcular_Alm01ADom07_24KmMismaRutaQueLaConsolaYTrazaCompleta",
+    "EstadosTrazaDijkstraTests.Reproducir_ColaDeCadaEstado_IgualALaDeUnaSimulacionIndependiente",
+    "DisposicionRedTests.Todas_NingunaCalleSeCruzaConOtra"
+   ],
+   "endpoints": [
+    "GET /api/red",
+    "POST /api/rutas/calcular"
+   ],
+   "entradas": "Origen y destino en el mapa",
+   "proceso": "Ejecuta Dijkstra con traza en C# y devuelve cada estado intermedio",
+   "salidas": "Mapa con la animación de distancias, visitados y cola",
+   "fuente": "Ampliación W2 (versión web)"
+  },
+  {
+   "id": "RF-24",
+   "titulo": "Web: flota y reparto",
+   "prioridad": "Should",
+   "descripcion": "Tarjetas por vehículo, asignación de pendientes, recorrido en el mapa y entregas.",
+   "criterio": "Flujo asignar, iniciar ruta, entregar, entrega fallida y deshacer deja estados consistentes; finalizar con pedidos responde 409.",
+   "interfaz": "Web: #/flota.",
+   "archivos": [
+    "src/Logistica.Web/Api/EndpointsFlota.cs",
+    "src/Logistica.Web/Api/EndpointsReparto.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/flota.js"
+   ],
+   "pruebas": [
+    "ApiRedFlotaTests.Flujo_AsignarIniciarEntregarFallidaYDeshacer_EstadosConsistentes",
+    "ApiRedFlotaTests.FinalizarRuta_ConPedidos409YSinPedidosVuelveABase"
+   ],
+   "endpoints": [
+    "GET /api/flota",
+    "POST /api/flota/asignar",
+    "GET /api/flota/{placa}/recorrido",
+    "POST /api/reparto/entregar/{folio:long}"
+   ],
+   "entradas": "Acciones de la página Flota y reparto",
+   "proceso": "Asigna, inicia o finaliza rutas y confirma entregas con los mismos servicios que la consola",
+   "salidas": "Tarjetas de vehículos y recorrido en el mapa",
+   "fuente": "Ampliación W2 (versión web)"
+  },
+  {
+   "id": "RF-25",
+   "titulo": "Web: errores como ProblemDetails",
+   "prioridad": "Must",
+   "descripcion": "Traducir las excepciones a ProblemDetails (400 campo inválido, indicando cuál; 404 no encontrado; 409 regla de negocio, estructura vacía, desbordada o camino inexistente) con el tipo y la estructura que la lanzó.",
+   "criterio": "Despachar con la cola vacía = 409, folio inexistente = 404, cantidad inválida = 400, ruta a DOM-12 = 409.",
+   "interfaz": "Web: aviso rojo con la excepción y la clase.",
+   "archivos": [
+    "src/Logistica.Web/Api/ManejadorExcepciones.cs"
+   ],
+   "pruebas": [
+    "ApiWebTests.ProblemDetails_ColaVaciaFolioInexistenteYCantidadInvalida",
+    "ApiRedFlotaTests.Calcular_ErroresComoProblemDetails",
+    "ArchivosEstaticosTests.Estructura_NombreDeLaClaseQueLanzo"
+   ],
+   "endpoints": [],
+   "entradas": "Cualquier petición que lance una excepción",
+   "proceso": "El manejador traduce la excepción a un código HTTP y un cuerpo ProblemDetails",
+   "salidas": "400, 404 o 409 con título, detalle, tipo y estructura",
+   "fuente": "Ampliación W1 (versión web)"
+  },
+  {
+   "id": "RF-26",
+   "titulo": "Web: sesión de demostración",
+   "prioridad": "Must",
+   "descripcion": "Una sesión compartida precargada, reiniciable con semilla y tipo de buffer, protegida ante peticiones simultáneas.",
+   "criterio": "20 despachos concurrentes no se repiten ni corrompen los contadores; reiniciar con la misma semilla da los mismos datos.",
+   "interfaz": "Web: botón Reiniciar datos.",
+   "archivos": [
+    "src/Logistica.Web/Sesion/SesionDemo.cs",
+    "src/Logistica.Web/Api/EndpointsSesion.cs"
+   ],
+   "pruebas": [
+    "ApiWebTests.Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado",
+    "ApiWebTests.Reiniciar_BufferDinamicoSinCuerpoYTipoInvalido"
+   ],
+   "endpoints": [
+    "GET /api/sesion",
+    "POST /api/sesion/reiniciar"
+   ],
+   "entradas": "Semilla y tipo de buffer; peticiones simultáneas",
+   "proceso": "Reinicia la sesión compartida y serializa las peticiones con un candado",
+   "salidas": "Sesión precargada y estado consistente",
+   "fuente": "Ampliación W1 (versión web)"
+  },
+  {
+   "id": "RF-27",
+   "titulo": "Alta manual de pedidos",
+   "prioridad": "Must",
+   "descripcion": "Registrar un pedido de un cliente con uno o más paquetes (peso y prioridad); el sistema genera el folio y las guías con los consecutivos del generador, las registra en el catálogo (hash y AVL) y recibe el pedido en el buffer, de forma atómica.",
+   "criterio": "El pedido queda Registrado con sus guías en el catálogo; con el buffer estático lleno no queda ni el pedido ni ninguna guía; pesos fuera de 0.1 a 1000 kg, prioridad inexistente o sin paquetes responden 400 indicando el campo.",
+   "interfaz": "Consola: Recepción y despacho > Registrar pedido manual. Web: Pedidos > Nuevo pedido (formulario con filas de paquetes).",
+   "archivos": [
+    "src/Logistica.Servicios/Despacho/ServicioRegistroPedidos.cs",
+    "src/Logistica.Web/Api/EndpointsPedidos.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/pedidos.js"
+   ],
+   "pruebas": [
+    "AltasBajasCambiosTests.RegistrarManual_GuiasConsecutivasEnElCatalogoYPedidoEnElBuffer",
+    "AltasBajasCambiosTests.RegistrarManual_BufferEstaticoLleno_NiGuiasEnElCatalogoNiPedido",
+    "ApiAbcTests.Pedidos_ValidacionesDelAlta"
+   ],
+   "endpoints": [
+    "POST /api/pedidos"
+   ],
+   "entradas": "Cliente y lista de paquetes (peso y prioridad)",
+   "proceso": "Igual que RF-01 desde el formulario web, de forma atómica",
+   "salidas": "Folio y guías (201 Created) o ProblemDetails 400 con el campo inválido",
+   "fuente": "Ampliación W3 (altas, bajas y cambios)"
+  },
+  {
+   "id": "RF-28",
+   "titulo": "Consulta de pedidos con filtros e historial",
+   "prioridad": "Should",
+   "descripcion": "Listar los pedidos filtrando por estado, prioridad y texto (folio, cliente o guía), ver el detalle con paquetes, guías, destino e historial de la bitácora, y cancelar desde la lista.",
+   "criterio": "Los filtros devuelven solo los pedidos que cumplen; el historial contiene exactamente los registros que mencionan al pedido (el 1 no se confunde con el 10); un estado inexistente responde 400.",
+   "interfaz": "Web: Pedidos (tabla con filtros y panel lateral de detalle).",
+   "archivos": [
+    "src/Logistica.Web/Api/ConvertidorAbc.cs",
+    "src/Logistica.Servicios/Auditoria/ServicioAuditoria.cs"
+   ],
+   "pruebas": [
+    "ApiAbcTests.Pedidos_FiltrosPorEstadoPrioridadYTexto_YCancelarConHistorial",
+    "AltasBajasCambiosTests.RegistrosDePedido_SoloLosQueLoMencionan_SinConfundirFolios"
+   ],
+   "endpoints": [
+    "GET /api/pedidos",
+    "GET /api/pedidos/{folio:long}",
+    "POST /api/pedidos/{folio:long}/cancelar"
+   ],
+   "entradas": "Filtros de estado, prioridad y texto; folio",
+   "proceso": "Filtra la lista de pedidos y reúne el historial del pedido en la bitácora",
+   "salidas": "Tabla filtrada y panel de detalle",
+   "fuente": "Ampliación W3 (altas, bajas y cambios)"
+  },
+  {
+   "id": "RF-29",
+   "titulo": "Búsqueda de guía con comparación de tiempos",
+   "prioridad": "Should",
+   "descripcion": "Buscar una guía con la tabla hash y con la búsqueda secuencial del catálogo, tras una llamada de calentamiento, y mostrar el paquete, su pedido y los dos tiempos en microsegundos.",
+   "criterio": "Una guía existente devuelve su paquete y pedido con los dos tiempos; una inexistente responde que no existe sin medir la secuencial.",
+   "interfaz": "Consola: Catálogo de guías > Buscar guía. Web: Pedidos > Buscar guía (dos barras comparativas).",
+   "archivos": [
+    "src/Logistica.Servicios/Catalogo/ServicioCatalogo.cs",
+    "src/Logistica.Servicios/Catalogo/ComparacionBusqueda.cs"
+   ],
+   "pruebas": [
+    "AltasBajasCambiosTests.CompararBusquedas_GuiaExistenteEInexistente_PaqueteYTiemposMedidos",
+    "ApiAbcTests.Pedidos_AltaManualApareceEnLaListaEnElDetalleYEnLaBusquedaDeGuia"
+   ],
+   "endpoints": [
+    "GET /api/guias/{guia}"
+   ],
+   "entradas": "Número de guía",
+   "proceso": "Calienta y mide la búsqueda hash y la secuencial",
+   "salidas": "Paquete, pedido y tiempos de ambas búsquedas en microsegundos",
+   "fuente": "Ampliación W3 (altas, bajas y cambios)"
+  },
+  {
+   "id": "RF-30",
+   "titulo": "Altas, consultas, cambios y bajas de clientes",
+   "prioridad": "Must",
+   "descripcion": "Agregar, consultar, editar y eliminar clientes; el domicilio es un nodo DOM-xx de la red y el código postal se toma de él.",
+   "criterio": "Id consecutivo; domicilio inexistente = 404 y nodo que no es domicilio = 400 con el campo; eliminar un cliente con pedidos activos = 409; un cambio no altera los pedidos ya registrados.",
+   "interfaz": "Web: Clientes (tabla con Agregar, Editar y Eliminar).",
+   "archivos": [
+    "src/Logistica.Servicios/Clientes/ServicioClientes.cs",
+    "src/Logistica.Web/Api/EndpointsClientes.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/clientes.js"
+   ],
+   "pruebas": [
+    "AltasBajasCambiosTests.AgregarCliente_DomicilioDeLaRed_IdConsecutivoYCodigoPostalDelNodo",
+    "AltasBajasCambiosTests.EliminarCliente_ConPedidoActivo_ReglaDeNegocio_YTerminadoOSinPedidos_SePermite",
+    "ApiAbcTests.Clientes_CrudCompleto",
+    "ApiAbcTests.Clientes_ValidacionesIndicanElCampo_YConPedidoActivo409"
+   ],
+   "endpoints": [
+    "GET /api/clientes",
+    "GET /api/clientes/{id:int}",
+    "POST /api/clientes",
+    "PUT /api/clientes/{id:int}",
+    "DELETE /api/clientes/{id:int}"
+   ],
+   "entradas": "Nombre y nodo de domicilio; identificador",
+   "proceso": "Valida y agrega, edita o elimina en la tabla hash y el arreglo de clientes",
+   "salidas": "Cliente actualizado o ProblemDetails",
+   "fuente": "Ampliación W3 (altas, bajas y cambios)"
+  },
+  {
+   "id": "RF-31",
+   "titulo": "Alta y baja de vehículos",
+   "prioridad": "Should",
+   "descripcion": "Agregar un vehículo (placa única con formato válido, capacidad mayor que 0 y base en un almacén) y eliminar uno que esté en base y sin carga; la asignación de carga ve la flota actualizada.",
+   "criterio": "Un vehículo agregado recibe carga en la siguiente asignación y uno eliminado ya no; placa duplicada = 409, formato inválido = 400 con el campo, eliminar uno con carga o en ruta = 409.",
+   "interfaz": "Web: Flota y reparto > Agregar vehículo y Eliminar en cada tarjeta.",
+   "archivos": [
+    "src/Logistica.Servicios/Flota/ServicioFlota.cs",
+    "src/Logistica.Web/Api/EndpointsFlota.cs",
+    "src/Logistica.Web/wwwroot/js/paginas/flota.js"
+   ],
+   "pruebas": [
+    "AltasBajasCambiosTests.AgregarVehiculo_RecibeCargaEnLaSiguienteAsignacion_YEliminadoYaNo",
+    "AltasBajasCambiosTests.EliminarVehiculo_ConCargaOEnRuta_ReglaDeNegocio_EInexistente_ClaveNoEncontrada",
+    "ApiAbcTests.Vehiculos_AltaRecibeCargaEnLaAsignacion_ValidacionesYBaja"
+   ],
+   "endpoints": [
+    "POST /api/flota/vehiculos",
+    "DELETE /api/flota/vehiculos/{placa}"
+   ],
+   "entradas": "Placa, capacidad y base; placa a eliminar",
+   "proceso": "Valida y agrega o elimina en la flota compartida",
+   "salidas": "Flota actualizada o ProblemDetails 409 si el vehículo tiene carga o está en ruta",
+   "fuente": "Ampliación W3 (altas, bajas y cambios)"
+  }
+ ],
+ "no_funcionales": [
+  {
+   "id": "RNF-01",
+   "titulo": "Rendimiento: búsqueda por guía",
+   "categoria": "Rendimiento",
+   "meta": "Menos de 1 microsegundo por búsqueda con 100,000 guías (tabla hash).",
+   "medido": "219 ns por búsqueda (mediana).",
+   "fuente": "benchmark/resultados/resumen.md",
+   "archivos": [
+    "benchmark/resultados/resumen.md"
+   ],
+   "pruebas": [
+    "TablaHashTests.Agregar_100000Claves_FactorCargaSiempreAcotadoYRehashesLogaritmicos"
+   ]
+  },
+  {
+   "id": "RNF-02",
+   "titulo": "Rendimiento: ordenamiento masivo",
+   "categoria": "Rendimiento",
+   "meta": "Ordenar 100,000 paquetes aleatorios en menos de 100 ms de CPU.",
+   "medido": "QuickSort 27.701 ms; MergeSort 45.908 ms; HeapSort 69.892 ms.",
+   "fuente": "benchmark/resultados/resumen.md",
+   "archivos": [
+    "benchmark/resultados/ordenamiento.csv"
+   ],
+   "pruebas": [
+    "EficienciaOrdenamientoTests.QuickSort_100000Elementos_MenosDe3NLog2NComparaciones"
+   ]
+  },
+  {
+   "id": "RNF-03",
+   "titulo": "Rendimiento: caminos mínimos",
+   "categoria": "Rendimiento",
+   "meta": "Dijkstra en un grafo de 50,000 vértices y 200,000 aristas en menos de 200 ms de CPU.",
+   "medido": "47.805 ms de CPU (mediana).",
+   "fuente": "benchmark/resultados/resumen.md",
+   "archivos": [
+    "benchmark/resultados/dijkstra.csv"
+   ],
+   "pruebas": [
+    "DijkstraTests.Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos"
+   ]
+  },
+  {
+   "id": "RNF-04",
+   "titulo": "Rendimiento: altura del índice ordenado",
+   "categoria": "Rendimiento",
+   "meta": "Altura del AVL con 100,000 guías consecutivas dentro de la cota 1.44 log2(n + 2) (unos 24 niveles).",
+   "medido": "Altura 17 (el ABB simple degeneró a 50,000).",
+   "fuente": "benchmark/resultados/resumen.md",
+   "archivos": [
+    "benchmark/resultados/busqueda.csv"
+   ],
+   "pruebas": [
+    "ArbolAvlTests.Agregar_100000ClavesConsecutivas_AlturaLogaritmica"
+   ]
+  },
+  {
+   "id": "RNF-05",
+   "titulo": "Confiabilidad",
+   "categoria": "Confiabilidad",
+   "meta": "0 pruebas fallidas; cobertura de líneas de al menos 90 %; entradas inválidas no terminan la aplicación.",
+   "medido": "Ver sección 09 (totales reales de esta generación).",
+   "fuente": "docs/reporte/fuentes/pruebas.txt y cobertura.txt",
+   "archivos": [
+    "docs/reporte/fuentes/pruebas.txt",
+    "docs/reporte/fuentes/cobertura.txt"
+   ],
+   "pruebas": [
+    "AplicacionTests.Interactivo_500LineasDeBasura_NoTumbaLaAplicacionYTerminaLimpio"
+   ]
+  },
+  {
+   "id": "RNF-06",
+   "titulo": "Memoria",
+   "categoria": "Confiabilidad",
+   "meta": "Tras 2,000 ciclos de vida de pedido, memoria no explicada por diseño menor que la mitad de lo que cuesta retener un pedido por ciclo (64 a 68 B).",
+   "medido": "7.6 B por ciclo en Debug y -3.6 B en Release (umbral 64 B en ambos).",
+   "fuente": "docs/reporte/fuentes/salidas_pruebas_debug.txt y salidas_pruebas_release.txt",
+   "archivos": [
+    "docs/reporte/fuentes/salidas_pruebas_debug.txt"
+   ],
+   "pruebas": [
+    "EstabilidadMemoriaTests.CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno"
+   ]
+  },
+  {
+   "id": "RNF-07",
+   "titulo": "Mantenibilidad",
+   "categoria": "Mantenibilidad",
+   "meta": "0 advertencias de compilación; métodos de 40 líneas o menos; tipos de 400 líneas o menos; un tipo público por archivo.",
+   "medido": "Ver docs/reporte/fuentes/metricas.txt.",
+   "fuente": "docs/reporte/fuentes/metricas.txt",
+   "archivos": [
+    "scripts/metricas_codigo.py",
+    "Directory.Build.props"
+   ],
+   "pruebas": []
+  },
+  {
+   "id": "RNF-08",
+   "titulo": "Usabilidad",
+   "categoria": "Usabilidad",
+   "meta": "Menús numerados que validan cada entrada y la repiten si es inválida; en la web, avisos con la excepción y la estructura.",
+   "medido": "Validado por pruebas de consola y web.",
+   "fuente": "pruebas",
+   "archivos": [
+    "src/Logistica.Consola/EntradaSalida/LectorEntrada.cs"
+   ],
+   "pruebas": [
+    "LectorEntradaTests.LeerEntero_LetrasFueraDeRangoYVacio_RepiteHastaUnValorValido",
+    "ArchivosEstaticosTests.Raiz_DevuelveElIndiceConLaBarraLateral"
+   ]
+  },
+  {
+   "id": "RNF-09",
+   "titulo": "Portabilidad",
+   "categoria": "Portabilidad",
+   "meta": "Compilar y probar en Linux y Windows con .NET 10; la web no depende de internet (sin CDN ni recursos externos).",
+   "medido": "Desarrollo en Fedora 44; CI configurado en ubuntu-latest; wwwroot sin direcciones externas.",
+   "fuente": ".github/workflows/ci.yml",
+   "archivos": [
+    ".github/workflows/ci.yml"
+   ],
+   "pruebas": [
+    "ArchivosEstaticosTests.Wwwroot_SinReferenciasExternas"
+   ]
+  },
+  {
+   "id": "RNF-10",
+   "titulo": "Seguridad y privacidad",
+   "categoria": "Seguridad",
+   "meta": "La web escucha solo en localhost:5080; no se almacenan datos personales reales.",
+   "medido": "UseUrls(\"http://localhost:5080\"); datos generados con semilla.",
+   "fuente": "src/Logistica.Web/Program.cs",
+   "archivos": [
+    "src/Logistica.Web/Program.cs",
+    "src/Logistica.Servicios/Simulacion/GeneradorDatos.cs"
+   ],
+   "pruebas": []
+  },
+  {
+   "id": "RNF-11",
+   "titulo": "Concurrencia de la web",
+   "categoria": "Confiabilidad",
+   "meta": "20 peticiones simultáneas sobre la sesión compartida sin corromper el estado.",
+   "medido": "Prueba en verde; sin el candado falla (mutación 8).",
+   "fuente": "docs/reporte/fuentes/mutaciones.md",
+   "archivos": [
+    "src/Logistica.Web/Sesion/SesionDemo.cs"
+   ],
+   "pruebas": [
+    "ApiWebTests.Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado"
+   ]
+  },
+  {
+   "id": "RNF-12",
+   "titulo": "Restricción académica: estructuras desde cero",
+   "categoria": "Restricción",
+   "meta": "Ninguna colección de la biblioteca estándar ni LINQ en src (salvo Benchmark).",
+   "medido": "El analizador BannedApiAnalyzers (error RS0030) rechaza la compilación; el CI repite la búsqueda con grep.",
+   "fuente": "BannedSymbols.txt",
+   "archivos": [
+    "BannedSymbols.txt",
+    "Directory.Build.props",
+    ".github/workflows/ci.yml"
+   ],
+   "pruebas": []
+  }
+ ]
 }

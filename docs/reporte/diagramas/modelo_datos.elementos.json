@@ -1,0 +1,18 @@
+{
+ "clases": [
+  "TablaHash",
+  "ArregloDinamico",
+  "ColaCircular",
+  "ColaEnlazada",
+  "ColaPrioridad",
+  "ListaEnlazada",
+  "ArbolAvl",
+  "GrafoPonderado",
+  "AristaPonderada",
+  "Pila",
+  "RedLogistica",
+  "ServicioCatalogo",
+  "ServicioClientes",
+  "ServicioFlota"
+ ]
+}

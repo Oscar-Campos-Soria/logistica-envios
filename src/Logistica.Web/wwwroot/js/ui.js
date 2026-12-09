@@ -76,3 +76,73 @@ export function tabla(columnas, filas, maximoAlto) {
 
 export const formatoKg = (kg) => `${Number(kg).toLocaleString('es-MX', { maximumFractionDigits: 1 })} kg`;
 export const formatoHora = (iso) => new Date(iso).toLocaleTimeString('es-MX');
+
+// ---------- Ventanas modales, confirmaciones, panel lateral y errores por campo (W3) ----------
+
+// Abre una ventana modal; devuelve { elemento, cerrar }. botones: [{ texto, clase, accion }] (accion puede ser async).
+export function modal(titulo, cuerpo, botones = []) {
+  const fondo = el('div', { clase: 'modal-fondo', role: 'dialog', 'aria-modal': 'true' });
+  const cerrar = () => fondo.remove();
+  const pie = el('div', { clase: 'modal-pie' }, botones.map((b) => el('button', {
+    clase: `boton ${b.clase || ''}`, type: 'button', onclick: () => b.accion ? b.accion(cerrar) : cerrar(),
+  }, b.texto)));
+  const caja = el('div', { clase: 'modal' },
+    el('div', { clase: 'modal-cabecera' }, el('h2', {}, titulo),
+      el('button', { clase: 'boton mini', type: 'button', 'aria-label': 'Cerrar', onclick: cerrar }, '✕')),
+    el('div', { clase: 'modal-cuerpo' }, cuerpo), pie);
+  fondo.append(caja);
+  fondo.addEventListener('click', (e) => { if (e.target === fondo) cerrar(); });
+  document.addEventListener('keydown', function escape(e) {
+    if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', escape); }
+  });
+  document.body.append(fondo);
+  const primero = caja.querySelector('input, select');
+  if (primero) primero.focus();
+  return { elemento: caja, cerrar };
+}
+
+// Confirmacion con dos botones; resuelve true si se acepta.
+export function confirmar(titulo, mensaje, textoAceptar = 'Aceptar', peligro = true) {
+  return new Promise((resolver) => {
+    modal(titulo, el('p', {}, mensaje), [
+      { texto: 'Cancelar', accion: (cerrar) => { cerrar(); resolver(false); } },
+      { texto: textoAceptar, clase: peligro ? 'peligro' : 'primario', accion: (cerrar) => { cerrar(); resolver(true); } },
+    ]);
+  });
+}
+
+// Panel deslizable a la derecha (detalle); devuelve { cerrar }.
+export function panelLateral(titulo, contenido) {
+  document.querySelectorAll('.panel-lateral').forEach((p) => p.remove());
+  const panel = el('aside', { clase: 'panel-lateral', role: 'complementary' },
+    el('div', { clase: 'modal-cabecera' }, el('h2', {}, titulo),
+      el('button', { clase: 'boton mini', type: 'button', 'aria-label': 'Cerrar', onclick: () => panel.remove() }, '✕')),
+    el('div', { clase: 'panel-contenido' }, contenido));
+  document.body.append(panel);
+  return { cerrar: () => panel.remove() };
+}
+
+// Grupo de formulario: etiqueta, control y un espacio para el mensaje de error del campo `campo`.
+export function grupoCampo(etiqueta, control, campo) {
+  return el('label', { clase: 'grupo-campo', 'data-campo': campo }, el('span', { clase: 'etiqueta' }, etiqueta), control, el('span', { clase: 'error-campo' }));
+}
+
+export function limpiarErrores(formulario) {
+  formulario.querySelectorAll('.error-campo').forEach((e) => { e.textContent = ''; });
+  formulario.querySelectorAll('.con-error').forEach((e) => e.classList.remove('con-error'));
+}
+
+// Muestra un mensaje bajo el campo indicado; devuelve false si el formulario no tiene ese campo.
+export function errorEnCampo(formulario, campo, mensaje) {
+  const grupo = campo && formulario.querySelector(`[data-campo="${campo}"]`);
+  if (!grupo) return false;
+  grupo.classList.add('con-error');
+  grupo.querySelector('.error-campo').textContent = mensaje;
+  return true;
+}
+
+// Error de la API en un formulario: bajo el campo si la API lo indica (ProblemDetails.campo); si no, aviso rojo.
+export function errorDeApi(formulario, error) {
+  const p = error.problema || {};
+  if (!errorEnCampo(formulario, p.campo, p.detail || error.message)) mostrarError(error);
+}

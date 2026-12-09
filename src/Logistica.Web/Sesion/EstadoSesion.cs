@@ -1,4 +1,6 @@
+using System.Diagnostics.CodeAnalysis;
 using Logistica.Dominio.Entidades;
+using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.Lineales;
 using Logistica.Estructuras.NoLineales.Hash;
 using Logistica.Servicios.Auditoria;
@@ -23,6 +25,7 @@ public sealed class EstadoSesion
 
     private readonly ArregloDinamico<Pedido> _pedidos = new();
     private readonly TablaHash<long, Pedido> _porFolio = new();
+    private readonly TablaHash<string, Pedido> _porGuia = new();
 
     private EstadoSesion(SistemaLogistica sistema, int semilla, bool estatico)
     {
@@ -76,11 +79,39 @@ public sealed class EstadoSesion
         foreach (Pedido pedido in nuevos)
         {
             Sistema.Registro.Registrar(pedido);
-            _pedidos.Agregar(pedido);
-            _porFolio.Agregar(pedido.Folio, pedido);
+            Indexar(pedido);
         }
 
         return nuevos.Length;
+    }
+
+    /// <summary>Alta manual de un pedido (atomica, ver ServicioRegistroPedidos.RegistrarManual) y su registro en la sesion.</summary>
+    /// <remarks>Tiempo O(k log n) por las k guias, espacio O(k).</remarks>
+    /// <param name="clienteId">Id del cliente.</param>
+    /// <param name="paquetes">Paquetes con peso y prioridad.</param>
+    /// <returns>El pedido registrado.</returns>
+    public Pedido RegistrarManual(int clienteId, PaqueteSolicitado[] paquetes)
+    {
+        Pedido pedido = Sistema.Registro.RegistrarManual(clienteId, paquetes);
+        Indexar(pedido);
+        return pedido;
+    }
+
+    /// <summary>Pedido al que pertenece una guia, si la sesion la registro.</summary>
+    /// <remarks>Tiempo O(1) promedio, espacio O(1).</remarks>
+    /// <param name="guia">Numero de guia.</param>
+    /// <param name="pedido">El pedido si existe.</param>
+    /// <returns><c>true</c> si existe.</returns>
+    public bool IntentarObtenerPorGuia(string guia, [MaybeNullWhen(false)] out Pedido pedido) => _porGuia.IntentarObtener(guia, out pedido);
+
+    private void Indexar(Pedido pedido)
+    {
+        _pedidos.Agregar(pedido);
+        _porFolio.Agregar(pedido.Folio, pedido);
+        foreach (Paquete paquete in pedido.Paquetes())
+        {
+            _porGuia.Agregar(paquete.NumeroGuia, pedido);
+        }
     }
 
     /// <summary>Todos los pedidos creados en la sesion, en orden de alta.</summary>
@@ -93,5 +124,6 @@ public sealed class EstadoSesion
     /// <param name="folio">Folio.</param>
     /// <returns>El pedido.</returns>
     /// <exception cref="Estructuras.Excepciones.ClaveNoEncontradaException">Si el folio no existe en la sesion.</exception>
-    public Pedido Pedido(long folio) => _porFolio.Obtener(folio);
+    public Pedido Pedido(long folio) =>
+        _porFolio.IntentarObtener(folio, out Pedido? pedido) ? pedido : throw new ClaveNoEncontradaException($"No existe el pedido {folio} en esta sesion.");
 }

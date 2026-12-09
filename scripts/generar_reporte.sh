@@ -51,13 +51,14 @@ dotnet run -c Release --no-build --project src/Logistica.Consola -- --exportar-d
 python3 scripts/reporte/arquitectura.py "$R/diagramas/arquitectura.dot"
 python3 scripts/reporte/pruebas_escritorio.py \
     || falla "las pruebas de escritorio: lo esperado a mano (datos/escritorio_esperado.json) y lo obtenido por el programa difieren"
-for fuente in "$R"/diagramas/*.dot; do
-    dot -Tpng -Gdpi=200 "$fuente" -o "$R/img/generadas/$(basename "${fuente%.dot}").png"
-done
+python3 scripts/reporte/diagramas/red_mapa.py
+python3 scripts/reporte/diagramas/analista.py
+python3 scripts/reporte/diagramas/actividades.py
+python3 scripts/reporte/diagramas/renderizar.py
 echo "  $(ls "$R"/diagramas/*.dot | wc -l) diagramas renderizados en docs/reporte/img/generadas/"
 
 paso "Graficas del banco de pruebas"
-cp benchmark/graficas/*.png "$R/img/benchmark/"
+cp benchmark/graficas/*.png benchmark/graficas/*.png.json "$R/img/benchmark/"
 echo "  $(ls benchmark/graficas/*.png | wc -l) graficas copiadas"
 
 paso "Tablas de complejidad (documentacion XML)"
@@ -94,8 +95,11 @@ python3 scripts/reporte/verificar_trazabilidad.py || falla "la trazabilidad cita
 python3 scripts/reporte/costo_beneficio.py > "$R/fuentes/costo_beneficio.txt"
 echo "  costo/beneficio: $(grep -c . "$R/fuentes/costo_beneficio.txt") lineas en docs/reporte/fuentes/costo_beneficio.txt"
 python3 scripts/reporte/riesgos.py | tail -1
-python3 scripts/reporte/gantt.py | head -1
+python3 scripts/reporte/gantt.py | head -2
+python3 scripts/reporte/diagramas/renderizar.py pert
 python3 scripts/reporte/secuencia.py
+python3 scripts/reporte/pruebas_graficas.py
+python3 scripts/reporte/verificar_diagramas.py || falla "un diagrama nombra clases, metodos, endpoints o transiciones que no existen en el codigo"
 python3 scripts/reporte/tablas_trazabilidad.py | grep -v AVISO
 [[ -s "$R/fuentes/resultados_pruebas.tsv" ]] || aviso "sin docs/reporte/fuentes/resultados_pruebas.tsv: los casos de prueba quedan 'Sin ejecutar' (use --con-pruebas)"
 
@@ -118,17 +122,6 @@ else
     } > "$R/generado/capturas.md"
 fi
 
-VIDEO="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("video_url", "").strip())' "$R/datos.json")"
-python3 - "$VIDEO" <<'PY'
-import re, sys
-url = sys.argv[1]
-texto = open("README.md", encoding="utf-8").read()
-nuevo = re.sub(r"^Video demostrativo: .*$", f"Video demostrativo: {url or '[enlace pendiente]'}", texto, count=1, flags=re.M)
-if nuevo != texto:
-    open("README.md", "w", encoding="utf-8").write(nuevo)
-PY
-[[ -n "$VIDEO" ]] || aviso "datos.json no tiene \"video_url\": el documento y el README dicen 'Video demostrativo: [enlace pendiente]'"
-
 LOGO="img/logo-tecnm.png"
 if [[ ! -f "$R/$LOGO" ]]; then
     aviso "falta docs/reporte/img/logo-tecnm.png: la portada lleva un recuadro con el texto 'Logo'"
@@ -140,6 +133,9 @@ if grep -q "POR CONFIRMAR" "$R/datos.json"; then
     aviso "datos.json contiene 'POR CONFIRMAR': $(grep -o '"[a-z_]*": "POR CONFIRMAR"' "$R/datos.json" | tr '\n' ' ')"
 fi
 
+# El texto que derivan los scripts del codigo y de los datos (identificadores sin acentos) se acentua como prosa.
+python3 scripts/reporte/ortografia.py --aplicar "$R"/generado/*.md
+
 paso "Plantilla de estilos y documento"
 python3 scripts/reporte/plantilla.py "$R/plantilla/referencia.docx"
 TEMPORAL="$(mktemp -d)"
@@ -147,10 +143,11 @@ trap 'rm -rf "$TEMPORAL"' EXIT
 python3 scripts/reporte/preparar.py "$R" "$LOGO" "$TEMPORAL/reporte.md"
 pandoc "$TEMPORAL/reporte.md" -o "$SALIDA.docx" --reference-doc="$R/plantilla/referencia.docx" \
     --toc --toc-depth=3 --number-sections --columns=40 --resource-path="$R" --highlight-style=tango
+python3 scripts/reporte/ajustar_docx.py "$SALIDA.docx"
 echo "  docx: $(du -h "$SALIDA.docx" | cut -f1)"
 
 paso "PDF (LibreOffice, con el indice actualizado)"
-python3 scripts/reporte/docx_a_pdf.py "$SALIDA.docx" "$SALIDA.pdf" | sed 's#^#  #'
+python3 scripts/reporte/docx_a_pdf.py "$SALIDA.docx" "$SALIDA.pdf" "$R/datos.json" | sed 's#^#  #'
 
 paso "Verificacion"
 PAGINAS=$(pdfinfo "$SALIDA.pdf" | awk '/^Pages:/{print $2}')

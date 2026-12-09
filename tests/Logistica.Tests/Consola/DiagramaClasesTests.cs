@@ -100,14 +100,31 @@ public class DiagramaClasesTests
         Assert.All(diagramas, d => Assert.Equal(d.Contenido.Count(c => c == '{'), d.Contenido.Count(c => c == '}')));
         string web = diagramas.Single(d => d.Archivo == "clases_web.dot").Contenido;
         Assert.Contains("\"SesionDemo\" -> \"EstadoSesion\"", web);
-        Assert.Contains("\"EndpointsRed\" -> \"SesionDemo\" [style=dashed, arrowhead=vee, label=\"«usa»\"];", web);
+        string endpoints = diagramas.Single(d => d.Archivo == "clases_web_endpoints_red.dot").Contenido;
+        Assert.Contains("\"EndpointsRed\" -> \"SesionDemo\" [style=dashed, arrowhead=vee, label=\"«usa»\"];", endpoints);
         Assert.Contains("\"DisposicionRed\" -> \"PosicionNodo\"", web);
         Assert.Contains("\"ManejadorExcepciones\" [label=", web);
-        string dtos = diagramas.Single(d => d.Archivo == "clases_web_dtos.dot").Contenido;
+        string dtos = diagramas.Single(d => d.Archivo == "clases_web_dtos_red.dot").Contenido;
         Assert.Contains("\"RedDto\" -> \"NodoRedDto\" [dir=both, arrowtail=diamond", dtos);
         Assert.Contains("rankdir=RL", web);
         string servicios = diagramas.Single(d => d.Archivo == "clases_servicios_despacho.dot").Contenido;
-        Assert.Contains("\"OperacionDespachar\" -> \"IOperacionRevertible\" [style=dashed, arrowhead=empty];", servicios);
+        string auditoria = diagramas.Single(d => d.Archivo == "clases_servicios_auditoria.dot").Contenido;
+        Assert.Contains("\"OperacionDespachar\" -> \"IOperacionRevertible\" [style=dashed, arrowhead=empty];", auditoria);
         Assert.Contains("\"BufferRecepcionEstatico\" -> \"IBufferRecepcion\" [style=dashed, arrowhead=empty];", servicios);
+    }
+
+    [Fact]
+    public void Generar_SinTituloDentroDeLaImagen_YLineasDeMiembroAcotadas()
+    {
+        string dot = DiagramaClases.Generar("Titulo que no debe dibujarse", new[] { typeof(ListaEnlazada<>), typeof(Logistica.Servicios.Despacho.ServicioDespacho) });
+
+        Assert.DoesNotContain("label=\"Titulo que no debe dibujarse\"", dot);
+        string[] lineas = dot.Split("\\l");
+        Assert.All(lineas.Skip(1).SkipLast(1), l =>
+        {
+            string miembro = l[(l.LastIndexOfAny(new[] { '|', '{' }) + 1)..];
+            Assert.True(miembro.Replace("\\", string.Empty).Length <= DiagramaClases.LongitudMaximaLinea, miembro);
+        });
+        Assert.Contains("…", dot);
     }
 }

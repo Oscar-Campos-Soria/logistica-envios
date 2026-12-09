@@ -33,36 +33,24 @@ public static class Presentador
     }
 
     /// <summary>
-    /// Busca una guia con la tabla hash y con busqueda secuencial, midiendo ambos tiempos con <see cref="Stopwatch"/>.
-    /// Es una medicion de UNA busqueda (orientativa); las mediciones rigurosas estan en el benchmark.
+    /// Busca una guia con la tabla hash y con busqueda secuencial y muestra los dos tiempos que mide
+    /// <see cref="ServicioCatalogo.CompararBusquedas"/> (una medicion orientativa; las rigurosas estan en el benchmark).
     /// </summary>
     /// <param name="consola">Consola.</param>
     /// <param name="catalogo">Catalogo.</param>
     /// <param name="guia">Guia a buscar.</param>
     public static void CompararBusquedas(IConsola consola, ServicioCatalogo catalogo, string guia)
     {
-        // Calentamiento sin medir: la primera llamada incluye la compilacion JIT y sesgaria la comparacion.
-        bool existe = catalogo.IntentarObtenerPorGuia(guia, out _);
-        if (existe)
+        ComparacionBusqueda c = catalogo.CompararBusquedas(guia);
+        if (c.Paquete is null)
         {
-            catalogo.BuscarSecuencial(guia);
-        }
-
-        long t0 = Stopwatch.GetTimestamp();
-        bool encontrada = catalogo.IntentarObtenerPorGuia(guia, out Paquete? paquete);
-        long t1 = Stopwatch.GetTimestamp();
-        if (!encontrada)
-        {
-            consola.EscribirColor($"Tabla hash: la guia {guia} no existe ({Formato.Microsegundos(t0, t1)}).", ColorMensaje.Aviso);
+            consola.EscribirColor($"Tabla hash: la guia {guia} no existe ({Formato.Microsegundos(c.MicrosegundosHash)}).", ColorMensaje.Aviso);
             return;
         }
 
-        long t2 = Stopwatch.GetTimestamp();
-        catalogo.BuscarSecuencial(guia);
-        long t3 = Stopwatch.GetTimestamp();
-        consola.EscribirColor($"Encontrada: {paquete}", ColorMensaje.Exito);
-        consola.EscribirLinea($"  Tabla hash (O(1) promedio):   {Formato.Microsegundos(t0, t1)}");
-        consola.EscribirLinea($"  Busqueda secuencial (O(n)):   {Formato.Microsegundos(t2, t3)}");
+        consola.EscribirColor($"Encontrada: {c.Paquete}", ColorMensaje.Exito);
+        consola.EscribirLinea($"  Tabla hash (O(1) promedio):   {Formato.Microsegundos(c.MicrosegundosHash)}");
+        consola.EscribirLinea($"  Busqueda secuencial (O(n)):   {Formato.Microsegundos(c.MicrosegundosSecuencial ?? 0)}");
         Metricas(consola, catalogo.Metricas());
     }
 

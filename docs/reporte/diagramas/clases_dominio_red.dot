@@ -1,0 +1,13 @@
+digraph "Dominio: red y flota" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "Vehiculo" [label="{Vehiculo|+ Placa : string\l+ CapacidadKg : double\l+ CodigoNodoBase : string\l+ Estado : EstadoVehiculo\l… (+5 más)\l|+ IniciarRuta() : void\l+ RegresarABase() : void\l+ Cargar(Pedido) : void\l+ Descargar(long) : bool\l… (+4 más)\l}"];
+  "EstadoVehiculo" [label="{«enumeration»\nEstadoVehiculo|EnBase\lEnRuta\l}"];
+  "NodoDistribucion" [label="{NodoDistribucion|+ Codigo : string\l+ Nombre : string\l+ Tipo : TipoNodo\l+ CodigoPostal : string\l|}"];
+  "TipoNodo" [label="{«enumeration»\nTipoNodo|AlmacenCentral\lCentroAcopio\lDomicilio\l}"];
+  "ConexionVial" [label="{ConexionVial|+ CodigoOrigen : string\l+ CodigoDestino : string\l+ DistanciaKm : double\l+ DobleSentido : bool\l|}"];
+  "Vehiculo" -> "EstadoVehiculo" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estado"];
+  "NodoDistribucion" -> "TipoNodo" [dir=both, arrowtail=diamond, arrowhead=vee, label="Tipo"];
+}

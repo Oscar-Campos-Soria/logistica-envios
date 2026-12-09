@@ -1,57 +1,377 @@
 {
-  "_descripcion": "Matriz de riesgos del proyecto (seccion 05). Probabilidad e impacto en escala 1-5 (juicio del equipo); nivel = P x I. La evidencia (archivos, pruebas y commits) la comprueba scripts/reporte/verificar_trazabilidad.py.",
-  "riesgos": [
-    {"id": "R01", "descripcion": "Degradacion de QuickSort a tiempo cuadratico con datos repetidos u ordenados", "categoria": "Tecnico", "p": 3, "i": 4,
-     "estrategia": "Mitigar", "accion": "Particion de 3 vias (Bentley-McIlroy), pivote por mediana de tres y corte a insercion en subarreglos de 16 o menos.",
-     "archivos": ["src/Logistica.Estructuras/Ordenamiento/QuickSort.cs"], "pruebas": ["QuickSort_TresValoresDistintos_CasiLineal", "QuickSort_100000Elementos_MenosDe3NLog2NComparaciones"], "commits": [],
-     "residual": {"p": 1, "i": 3, "nota": "Una entrada adversaria (McIlroy) aun provoca el peor caso cuadratico; esta documentado y probado."}},
-    {"id": "R02", "descripcion": "Desbordamiento de la pila de llamadas por recursion profunda", "categoria": "Tecnico", "p": 3, "i": 5,
-     "estrategia": "Mitigar", "accion": "QuickSort recursa solo sobre la zona menor (profundidad O(log n)); busqueda binaria iterativa; la reconstruccion recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vertices.",
-     "archivos": ["src/Logistica.Estructuras/Ordenamiento/QuickSort.cs"], "pruebas": ["Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica", "Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica", "CaminoHacia_CaminoLinealDe5000Vertices_SeReconstruyeCompleto"], "commits": [],
-     "residual": {"p": 1, "i": 5, "nota": "Un grafo lineal de cientos de miles de vertices podria agotar la pila en ReconstruirRecursivo."}},
-    {"id": "R03", "descripcion": "Fugas de memoria por referencias retenidas en estructuras (ranuras o enlaces sin limpiar)", "categoria": "Calidad", "p": 3, "i": 3,
-     "estrategia": "Mitigar", "accion": "Limpiar con default cada ranura liberada y desenlazar los nodos; pruebas con WeakReference y de estabilidad con 2,000 ciclos de vida.",
-     "archivos": ["tests/Logistica.Tests/Estructuras/LiberacionMemoriaTests.cs", "tests/Logistica.Tests/Servicios/EstabilidadMemoriaTests.cs"], "pruebas": ["ArregloDinamico_EliminarEn_NoRetieneReferencias", "CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno"], "commits": ["10870a0"],
-     "residual": {"p": 1, "i": 3, "nota": "Mutaciones 1 y 4 de docs/reporte/fuentes/mutaciones.md: las pruebas las detectan."}},
-    {"id": "R04", "descripcion": "Error en el calculo de caminos minimos (rutas mas largas o invalidas)", "categoria": "Tecnico", "p": 2, "i": 5,
-     "estrategia": "Mitigar", "accion": "Pruebas contra el ejemplo de Cormen y prueba de propiedad contra Floyd-Warshall en 50 grafos aleatorios; validacion de pesos no negativos.",
-     "archivos": ["src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs"], "pruebas": ["Calcular_GrafoDeCormen_DistanciasConocidas", "Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos"], "commits": [],
-     "residual": {"p": 1, "i": 5, "nota": ""}},
-    {"id": "R05", "descripcion": "Colisiones excesivas en la tabla hash con guias consecutivas", "categoria": "Tecnico", "p": 3, "i": 3,
-     "estrategia": "Mitigar", "accion": "Dispersion FNV-1a con mezcla final, numero de cubetas potencia de 2 y rehash al superar el factor de carga 0.75.",
-     "archivos": ["src/Logistica.Estructuras/NoLineales/Hash/TablaHash.cs", "src/Logistica.Estructuras/NoLineales/Hash/DispersionFnv1a.cs"], "pruebas": ["Fnv1a_10000GuiasConsecutivas_CadenasCortas", "Agregar_100000Claves_FactorCargaSiempreAcotadoYRehashesLogaritmicos"], "commits": [],
-     "residual": {"p": 1, "i": 3, "nota": ""}},
-    {"id": "R06", "descripcion": "Un solo integrante cubre los roles A y B del proyecto pensado para dos", "categoria": "Proyecto", "p": 5, "i": 4,
-     "estrategia": "Mitigar", "accion": "Plan por fases con entregables cortos, reglas permanentes en AGENTS.md, automatizacion (CI, generador del reporte, verificadores) para no depender de revisiones manuales.",
-     "archivos": ["AGENTS.md", ".github/workflows/ci.yml", "scripts/generar_reporte.sh"], "pruebas": [], "commits": [],
-     "residual": {"p": 4, "i": 3, "nota": "La carga sigue concentrada en una persona: se acepta."}},
-    {"id": "R07", "descripcion": "Plazo corto (27 de noviembre a 2 de diciembre de 2026)", "categoria": "Proyecto", "p": 4, "i": 4,
-     "estrategia": "Mitigar", "accion": "Priorizacion MoSCoW de requerimientos y entregas por fase con un commit cada una.",
-     "archivos": ["docs/reporte/supuestos/cronograma.json"], "pruebas": [], "commits": ["75d5ed1", "8b835b0"],
-     "residual": {"p": 3, "i": 3, "nota": "La ejecucion real se concentro en dos dias (seccion 06)."}},
-    {"id": "R08", "descripcion": "Perdida del codigo por no tener respaldo remoto", "categoria": "Proyecto", "p": 2, "i": 5,
-     "estrategia": "Mitigar", "accion": "Repositorio git con un commit por fase y remoto de GitHub configurado (origin).",
-     "archivos": [".github/workflows/ci.yml"], "pruebas": [], "commits": ["3a27340"],
-     "residual": {"p": 2, "i": 5, "nota": "Al cierre de este documento la rama main aun no se ha publicado en el remoto: el riesgo sigue abierto hasta hacer push."}},
-    {"id": "R09", "descripcion": "Cambios de alcance durante el desarrollo (por ejemplo, la version web agregada al final)", "categoria": "Proyecto", "p": 4, "i": 3,
-     "estrategia": "Mitigar", "accion": "Arquitectura por capas: la web reutiliza los servicios sin duplicar logica (composicion comun SistemaLogistica) y se entrego en checkpoints separados (W1, W2) sin romper las pruebas existentes.",
-     "archivos": ["src/Logistica.Servicios/Composicion/SistemaLogistica.cs"], "pruebas": ["Interactivo_GuionCompleto_GenerarProcesarDespacharDeshacerYSalir"], "commits": ["dc111d4", "3a27340"],
-     "residual": {"p": 2, "i": 2, "nota": ""}},
-    {"id": "R10", "descripcion": "Manejo de datos personales de clientes (nombre y domicilio)", "categoria": "Legal", "p": 2, "i": 4,
-     "estrategia": "Evitar", "accion": "En esta version solo hay datos ficticios generados con semilla, sin persistencia, y la web escucha solo en localhost.",
-     "archivos": ["src/Logistica.Servicios/Simulacion/GeneradorDatos.cs", "src/Logistica.Web/Program.cs"], "pruebas": ["MismaSemilla_MismosDatos_YOtraSemillaDatosDistintos"], "commits": [],
-     "residual": {"p": 1, "i": 4, "nota": "Con datos reales se requeriria aviso de privacidad y medidas de seguridad (LFPDPPP)."}},
-    {"id": "R11", "descripcion": "Dependencia de herramientas externas (.NET 10, pandoc, LibreOffice, Graphviz, matplotlib)", "categoria": "Tecnico", "p": 3, "i": 3,
-     "estrategia": "Mitigar", "accion": "El generador verifica cada herramienta al inicio y falla con un mensaje claro; todas son libres y se registran sus versiones.",
-     "archivos": ["scripts/generar_reporte.sh", "benchmark/resultados/entorno.txt"], "pruebas": [], "commits": [],
-     "residual": {"p": 2, "i": 2, "nota": ""}},
-    {"id": "R12", "descripcion": "Mediciones de rendimiento contaminadas (JIT, recolector de basura, ruido del sistema)", "categoria": "Calidad", "p": 4, "i": 3,
-     "estrategia": "Mitigar", "accion": "Release, calentamiento, preparacion fuera de lo medido, GC forzado entre repeticiones, tiempo de CPU, medianas y TieredCompilation desactivado.",
-     "archivos": ["src/Logistica.Benchmark/Infraestructura/Medidor.cs", "src/Logistica.Benchmark/Logistica.Benchmark.csproj", "benchmark/resultados/entorno.txt"], "pruebas": ["Medidor_PreparaFueraDeLoMedido_YCalientaUnaVez"], "commits": ["02ab79d"],
-     "residual": {"p": 2, "i": 2, "nota": "La jerarquia de cache sigue influyendo; se documenta en la seccion 10.6."}},
-    {"id": "R13", "descripcion": "Concurrencia en la sesion web compartida (peticiones simultaneas sobre el mismo estado)", "categoria": "Tecnico", "p": 3, "i": 4,
-     "estrategia": "Mitigar", "accion": "Una sola sesion SesionDemo protegida por SemaphoreSlim(1, 1): cada peticion se ejecuta completa antes de la siguiente.",
-     "archivos": ["src/Logistica.Web/Sesion/SesionDemo.cs", "docs/reporte/fuentes/mutaciones.md"], "pruebas": ["Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado"], "commits": ["dc111d4"],
-     "residual": {"p": 1, "i": 4, "nota": "Mutacion 8: sin el candado la prueba falla (TransicionEstadoInvalidaException)."}}
-  ]
+ "_descripcion": "Registro de riesgos del proyecto (sección 5). Categorías: tecnológico, operativo, organizacional y legal. Probabilidad e impacto en escala de 1 a 5 (juicio del equipo); exposición = P x I. 'accion' es el plan de mitigación. La evidencia (archivos, pruebas y commits) la comprueba scripts/reporte/verificar_trazabilidad.py.",
+ "riesgos": [
+  {
+   "id": "R01",
+   "descripcion": "Degradación de QuickSort a tiempo cuadrático con datos repetidos u ordenados",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 4,
+   "estrategia": "Mitigar",
+   "accion": "Partición de 3 vías (Bentley-McIlroy), pivote por mediana de tres y corte a inserción en subarreglos de 16 o menos.",
+   "archivos": [
+    "src/Logistica.Estructuras/Ordenamiento/QuickSort.cs"
+   ],
+   "pruebas": [
+    "QuickSort_TresValoresDistintos_CasiLineal",
+    "QuickSort_100000Elementos_MenosDe3NLog2NComparaciones"
+   ],
+   "commits": [],
+   "residual": {
+    "p": 1,
+    "i": 3,
+    "nota": "Una entrada adversaria (McIlroy) aún provoca el peor caso cuadrático; esta documentado y probado."
+   },
+   "causa": "Pivote mal elegido ante datos repetidos u ordenados",
+   "evento": "QuickSort degrada a tiempo cuadrático",
+   "consecuencia": "El ordenamiento de lotes se vuelve lento y se incumple la meta de rendimiento",
+   "disparador": "Las comparaciones medidas superan 3 n log₂ n en la prueba de 100,000 elementos o en el banco",
+   "contingencia": "Ordenar el lote con MergeSort o HeapSort, ya implementados y probados",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R02",
+   "descripcion": "Desbordamiento de la pila de llamadas por recursión profunda",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 5,
+   "estrategia": "Mitigar",
+   "accion": "QuickSort recursa solo sobre la zona menor (profundidad O(log n)); búsqueda binaria iterativa; la reconstrucción recursiva del camino tiene profundidad L <= V y se prueba con 5,000 vértices.",
+   "archivos": [
+    "src/Logistica.Estructuras/Ordenamiento/QuickSort.cs"
+   ],
+   "pruebas": [
+    "Ordenar_MillonYaOrdenado_SinDesbordarLaPilaYProfundidadLogaritmica",
+    "Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica",
+    "CaminoHacia_CaminoLinealDe5000Vertices_SeReconstruyeCompleto"
+   ],
+   "commits": [],
+   "residual": {
+    "p": 1,
+    "i": 5,
+    "nota": "Un grafo lineal de cientos de miles de vértices podría agotar la pila en ReconstruirRecursivo."
+   },
+   "causa": "Recursión sin cota de profundidad",
+   "evento": "Se agota la pila de llamadas (StackOverflowException)",
+   "consecuencia": "El proceso termina sin posibilidad de capturar el error",
+   "disparador": "Falla la prueba de QuickSort con un millón de elementos o un grafo lineal muy grande",
+   "contingencia": "Sustituir la reconstrucción recursiva del camino por la versión iterativa con pila propia",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R03",
+   "descripcion": "Fugas de memoria por referencias retenidas en estructuras (ranuras o enlaces sin limpiar)",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 3,
+   "estrategia": "Mitigar",
+   "accion": "Limpiar con default cada ranura liberada y desenlazar los nodos; pruebas con WeakReference y de estabilidad con 2,000 ciclos de vida.",
+   "archivos": [
+    "tests/Logistica.Tests/Estructuras/LiberacionMemoriaTests.cs",
+    "tests/Logistica.Tests/Servicios/EstabilidadMemoriaTests.cs"
+   ],
+   "pruebas": [
+    "ArregloDinamico_EliminarEn_NoRetieneReferencias",
+    "CiclosDeVida_DosMilSobreElMismoContexto_MemoriaSoloCreceLoRetenidoPorDiseno"
+   ],
+   "commits": [
+    "10870a0"
+   ],
+   "residual": {
+    "p": 1,
+    "i": 3,
+    "nota": "Mutaciones 1 y 4 de docs/reporte/fuentes/mutaciones.md: las pruebas las detectan."
+   },
+   "causa": "Ranuras o enlaces que no se limpian al eliminar",
+   "evento": "Las estructuras retienen objetos ya eliminados",
+   "consecuencia": "La memoria crece durante una ejecución larga",
+   "disparador": "Una prueba con WeakReference falla o el residual supera 64 B por ciclo",
+   "contingencia": "Localizar la referencia con la prueba de estabilidad y limpiarla",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R04",
+   "descripcion": "Error en el cálculo de caminos mínimos (rutas más largas o inválidas)",
+   "categoria": "Tecnológico",
+   "p": 2,
+   "i": 5,
+   "estrategia": "Mitigar",
+   "accion": "Pruebas contra el ejemplo de Cormen y prueba de propiedad contra Floyd-Warshall en 50 grafos aleatorios; validación de pesos no negativos.",
+   "archivos": [
+    "src/Logistica.Estructuras/NoLineales/Grafos/Algoritmos/Dijkstra.cs"
+   ],
+   "pruebas": [
+    "Calcular_GrafoDeCormen_DistanciasConocidas",
+    "Propiedad_50GrafosAleatorios_DistanciasIgualQueFloydWarshallYCaminosValidos"
+   ],
+   "commits": [],
+   "residual": {
+    "p": 1,
+    "i": 5,
+    "nota": ""
+   },
+   "causa": "Error en la relajación o en el montículo de Dijkstra",
+   "evento": "Se calcula una ruta que no es mínima o es inválida",
+   "consecuencia": "Más kilómetros recorridos y pérdida de confianza en el sistema",
+   "disparador": "Diferencia con Floyd-Warshall en la prueba de propiedad",
+   "contingencia": "Vaciar la caché de rutas y recalcular; corregir con ayuda de la traza",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R05",
+   "descripcion": "Colisiones excesivas en la tabla hash con guías consecutivas",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 3,
+   "estrategia": "Mitigar",
+   "accion": "Dispersión FNV-1a con mezcla final, número de cubetas potencia de 2 y rehash al superar el factor de carga 0.75.",
+   "archivos": [
+    "src/Logistica.Estructuras/NoLineales/Hash/TablaHash.cs",
+    "src/Logistica.Estructuras/NoLineales/Hash/DispersionFnv1a.cs"
+   ],
+   "pruebas": [
+    "Fnv1a_10000GuiasConsecutivas_CadenasCortas",
+    "Agregar_100000Claves_FactorCargaSiempreAcotadoYRehashesLogaritmicos"
+   ],
+   "commits": [],
+   "residual": {
+    "p": 1,
+    "i": 3,
+    "nota": ""
+   },
+   "causa": "Función de dispersión pobre ante guías consecutivas",
+   "evento": "Se forman cadenas largas en la tabla hash",
+   "consecuencia": "Las búsquedas exactas degradan a tiempo lineal",
+   "disparador": "Cadena máxima mayor que 8 o factor de carga mayor que 0.75 en el banco",
+   "contingencia": "Cambiar la función de dispersión a través de IFuncionDispersion",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R06",
+   "descripcion": "Un solo integrante cubre los roles A y B del proyecto pensado para dos",
+   "categoria": "Organizacional",
+   "p": 5,
+   "i": 4,
+   "estrategia": "Mitigar",
+   "accion": "Plan por fases con entregables cortos, reglas permanentes en AGENTS.md, automatización (CI, generador del reporte, verificadores) para no depender de revisiones manuales.",
+   "archivos": [
+    "AGENTS.md",
+    ".github/workflows/ci.yml",
+    "scripts/generar_reporte.sh"
+   ],
+   "pruebas": [],
+   "commits": [],
+   "residual": {
+    "p": 4,
+    "i": 3,
+    "nota": "La carga sigue concentrada en una persona: se acepta."
+   },
+   "causa": "El equipo es de una sola persona",
+   "evento": "Sobrecarga de trabajo y retraso",
+   "consecuencia": "Entregables incompletos",
+   "disparador": "Una fase supera su fecha de fin planeada",
+   "contingencia": "Reducir el alcance a los requerimientos Must (MoSCoW)",
+   "responsable": "Alumno (roles A y B)"
+  },
+  {
+   "id": "R07",
+   "descripcion": "Plazo corto (27 de noviembre a 2 de diciembre de 2026)",
+   "categoria": "Organizacional",
+   "p": 4,
+   "i": 4,
+   "estrategia": "Mitigar",
+   "accion": "Priorización MoSCoW de requerimientos y entregas por fase con un commit cada una.",
+   "archivos": [
+    "docs/reporte/supuestos/cronograma.json"
+   ],
+   "pruebas": [],
+   "commits": [
+    "75d5ed1",
+    "8b835b0"
+   ],
+   "residual": {
+    "p": 3,
+    "i": 3,
+    "nota": "La ejecución real se concentró en dos días (sección 06)."
+   },
+   "causa": "Calendario de seis días",
+   "evento": "No terminar todas las fases a tiempo",
+   "consecuencia": "Entrega parcial",
+   "disparador": "El fin real de una fase es posterior al planeado",
+   "contingencia": "Priorizar los requerimientos Must y posponer los Could",
+   "responsable": "Alumno (roles A y B)"
+  },
+  {
+   "id": "R08",
+   "descripcion": "Pérdida del código por no tener respaldo remoto",
+   "categoria": "Operativo",
+   "p": 2,
+   "i": 5,
+   "estrategia": "Mitigar",
+   "accion": "Repositorio git con un commit por fase, publicado en GitHub (origin/main) con integración continua.",
+   "archivos": [
+    ".github/workflows/ci.yml"
+   ],
+   "pruebas": [],
+   "commits": [
+    "99103e0"
+   ],
+   "residual": {
+    "p": 1,
+    "i": 5,
+    "nota": "La rama main está publicada en GitHub y el CI corrió con éxito sobre el commit 99103e0."
+   },
+   "causa": "El código vive en un solo equipo",
+   "evento": "Falla del disco o borrado accidental",
+   "consecuencia": "Pérdida del trabajo",
+   "disparador": "Una jornada termina sin push al remoto",
+   "contingencia": "Restaurar desde GitHub (origin/main) y volver a ejecutar el CI",
+   "responsable": "Alumno (rol B)"
+  },
+  {
+   "id": "R09",
+   "descripcion": "Cambios de alcance durante el desarrollo (por ejemplo, la versión web agregada al final)",
+   "categoria": "Organizacional",
+   "p": 4,
+   "i": 3,
+   "estrategia": "Mitigar",
+   "accion": "Arquitectura por capas: la web reutiliza los servicios sin duplicar lógica (composición común SistemaLogistica) y se entregó en checkpoints separados (W1, W2) sin romper las pruebas existentes.",
+   "archivos": [
+    "src/Logistica.Servicios/Composicion/SistemaLogistica.cs"
+   ],
+   "pruebas": [
+    "Interactivo_GuionCompleto_GenerarProcesarDespacharDeshacerYSalir"
+   ],
+   "commits": [
+    "dc111d4",
+    "3a27340"
+   ],
+   "residual": {
+    "p": 2,
+    "i": 2,
+    "nota": ""
+   },
+   "causa": "Se agregan requerimientos durante el desarrollo",
+   "evento": "Replanificación del trabajo",
+   "consecuencia": "Retraso o lógica duplicada entre interfaces",
+   "disparador": "Llega una solicitud de alcance nueva",
+   "contingencia": "Congelar el alcance y entregar el cambio en un checkpoint aparte",
+   "responsable": "Alumno (rol B)"
+  },
+  {
+   "id": "R10",
+   "descripcion": "Manejo de datos personales de clientes (nombre y domicilio)",
+   "categoria": "Legal",
+   "p": 2,
+   "i": 4,
+   "estrategia": "Evitar",
+   "accion": "En esta versión solo hay datos ficticios generados con semilla, sin persistencia, y la web escucha solo en localhost.",
+   "archivos": [
+    "src/Logistica.Servicios/Simulacion/GeneradorDatos.cs",
+    "src/Logistica.Web/Program.cs"
+   ],
+   "pruebas": [
+    "MismaSemilla_MismosDatos_YOtraSemillaDatosDistintos"
+   ],
+   "commits": [],
+   "residual": {
+    "p": 1,
+    "i": 4,
+    "nota": "Con datos reales se requeriría aviso de privacidad y medidas de seguridad (LFPDPPP)."
+   },
+   "causa": "El sistema maneja nombres y domicilios",
+   "evento": "Tratamiento de datos personales sin aviso de privacidad",
+   "consecuencia": "Sanción conforme a la LFPDPPP y daño a la reputación",
+   "disparador": "Se decide operar con datos reales",
+   "contingencia": "Anonimizar los datos y publicar el aviso de privacidad antes de operar",
+   "responsable": "Alumno (rol B)"
+  },
+  {
+   "id": "R11",
+   "descripcion": "Dependencia de herramientas externas (.NET 10, pandoc, LibreOffice, Graphviz, matplotlib)",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 3,
+   "estrategia": "Mitigar",
+   "accion": "El generador verifica cada herramienta al inicio y falla con un mensaje claro; todas son libres y se registran sus versiones.",
+   "archivos": [
+    "scripts/generar_reporte.sh",
+    "benchmark/resultados/entorno.txt"
+   ],
+   "pruebas": [],
+   "commits": [],
+   "residual": {
+    "p": 2,
+    "i": 2,
+    "nota": ""
+   },
+   "causa": "Dependencia de herramientas de terceros",
+   "evento": "Una herramienta falta o cambia de versión",
+   "consecuencia": "No se compila el sistema o no se regenera el documento",
+   "disparador": "El generador aborta en la verificación de herramientas",
+   "contingencia": "Fijar las versiones registradas y usar el PDF versionado mientras se corrige",
+   "responsable": "Alumno (rol B)"
+  },
+  {
+   "id": "R12",
+   "descripcion": "Mediciones de rendimiento contaminadas (JIT, recolector de basura, ruido del sistema)",
+   "categoria": "Tecnológico",
+   "p": 4,
+   "i": 3,
+   "estrategia": "Mitigar",
+   "accion": "Release, calentamiento, preparación fuera de lo medido, GC forzado entre repeticiones, tiempo de CPU, medianas y TieredCompilation desactivado.",
+   "archivos": [
+    "src/Logistica.Benchmark/Infraestructura/Medidor.cs",
+    "src/Logistica.Benchmark/Logistica.Benchmark.csproj",
+    "benchmark/resultados/entorno.txt"
+   ],
+   "pruebas": [
+    "Medidor_PreparaFueraDeLoMedido_YCalientaUnaVez"
+   ],
+   "commits": [
+    "02ab79d"
+   ],
+   "residual": {
+    "p": 2,
+    "i": 2,
+    "nota": "La jerarquía de cache sigue influyendo; se documenta en la sección 10.6."
+   },
+   "causa": "JIT, recolector de basura y ruido del sistema",
+   "evento": "Mediciones de tiempo sesgadas",
+   "consecuencia": "Conclusiones de complejidad equivocadas",
+   "disparador": "R² menor que 0.95 en un ajuste o dispersión alta entre repeticiones",
+   "contingencia": "Aumentar repeticiones y contrastar con el conteo de comparaciones, que no depende del reloj",
+   "responsable": "Alumno (rol A)"
+  },
+  {
+   "id": "R13",
+   "descripcion": "Concurrencia en la sesión web compartida (peticiones simultáneas sobre el mismo estado)",
+   "categoria": "Tecnológico",
+   "p": 3,
+   "i": 4,
+   "estrategia": "Mitigar",
+   "accion": "Una sola sesión SesionDemo protegida por SemaphoreSlim(1, 1): cada petición se ejecuta completa antes de la siguiente.",
+   "archivos": [
+    "src/Logistica.Web/Sesion/SesionDemo.cs",
+    "docs/reporte/fuentes/mutaciones.md"
+   ],
+   "pruebas": [
+    "Despachar_VeintePeticionesConcurrentes_NoCorrompenElEstado"
+   ],
+   "commits": [
+    "dc111d4"
+   ],
+   "residual": {
+    "p": 1,
+    "i": 4,
+    "nota": "Mutación 8: sin el candado la prueba falla (TransicionEstadoInvalidaException)."
+   },
+   "causa": "Una sola sesión web compartida por todas las peticiones",
+   "evento": "Dos peticiones simultáneas modifican el mismo estado",
+   "consecuencia": "Pedidos duplicados o contadores incoherentes",
+   "disparador": "Falla la prueba de 20 peticiones concurrentes",
+   "contingencia": "Serializar con el candado y reiniciar la sesión de demostración",
+   "responsable": "Alumno (rol B)"
+  }
+ ]
 }

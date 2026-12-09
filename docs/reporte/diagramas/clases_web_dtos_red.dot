@@ -1,0 +1,18 @@
+digraph "Capa web: DTOs de red y rutas" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "RedDto" [label="{«record»\nRedDto|+ Nodos : NodoRedDto[]\l+ Aristas : AristaRedDto[]\l+ Matriz : MatrizAdyacenciaDto\l+ Ancho : double\l… (+2 más)\l|}"];
+  "NodoRedDto" [label="{«record»\nNodoRedDto|+ Codigo : string\l+ Nombre : string\l+ Tipo : string\l+ CodigoPostal : string\l… (+2 más)\l|}"];
+  "AristaRedDto" [label="{«record»\nAristaRedDto|+ Origen : string\l+ Destino : string\l+ Km : double\l+ DobleSentido : bool\l|}"];
+  "ResultadoRutaDto" [label="{«record»\nResultadoRutaDto|+ Origen : string\l+ Destino : string\l+ DistanciaKm : double\l+ Camino : string[]\l… (+5 más)\l|}"];
+  "PasoDijkstraDto" [label="{«record»\nPasoDijkstraDto|+ Numero : int\l+ Extraido : string\l+ Distancia : double\l+ Relajaciones : RelajacionDto[]\l|}"];
+  "EstadoDijkstraDto" [label="{«record»\nEstadoDijkstraDto|+ Paso : int\l+ Distancias : double?[]\l+ Predecesores : string[]\l+ Visitados : bool[]\l… (+2 más)\l|}"];
+  "EntradaColaDto" [label="{«record»\nEntradaColaDto|+ Vertice : string\l+ Distancia : double\l+ Obsoleta : bool\l|}"];
+  "RedDto" -> "NodoRedDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Nodos", headlabel="*"];
+  "RedDto" -> "AristaRedDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Aristas", headlabel="*"];
+  "ResultadoRutaDto" -> "PasoDijkstraDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Pasos", headlabel="*"];
+  "ResultadoRutaDto" -> "EstadoDijkstraDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Estados", headlabel="*"];
+  "EstadoDijkstraDto" -> "EntradaColaDto" [dir=both, arrowtail=diamond, arrowhead=vee, label="Cola", headlabel="*"];
+}

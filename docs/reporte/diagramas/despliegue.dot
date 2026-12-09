@@ -1,0 +1,25 @@
+digraph "Despliegue" {
+  rankdir=TB;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.25, ranksep=0.35, compound=true];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  subgraph cluster_equipo { label="«device» Equipo del usuario\n(Linux o Windows, runtime .NET 10)"; fontsize=10; style=filled; fillcolor="#EBEBEB"; color="#555555";
+    subgraph cluster_navegador { label="«execution environment»\nNavegador"; fontsize=9; style=filled; fillcolor=white;
+      "wwwroot" [shape=note, style=filled, fillcolor="#FBF7C8", label="«artifact»\nwwwroot (HTML, CSS, JS)", fontsize=9]; }
+    subgraph cluster_kestrel { label="«execution environment»\nKestrel, http://localhost:5080"; fontsize=9; style=filled; fillcolor=white;
+      "Logistica.Web.dll" [shape=note, style=filled, fillcolor="#D6E8F5", label="«artifact»\nLogistica.Web.dll", fontsize=9];
+      "Logistica.Servicios.dll" [shape=note, style=filled, fillcolor="#D6E8F5", label="«artifact»\nLogistica.Servicios.dll", fontsize=9];
+      "Logistica.Dominio.dll" [shape=note, style=filled, fillcolor="#D6E8F5", label="«artifact»\nLogistica.Dominio.dll", fontsize=9];
+      "Logistica.Estructuras.dll" [shape=note, style=filled, fillcolor="#D6E8F5", label="«artifact»\nLogistica.Estructuras.dll", fontsize=9];
+      "memoria" [shape=box, style="rounded,dashed", label="estado en memoria\n(SesionDemo, sin base de datos)", fontsize=9]; }
+    subgraph cluster_terminal { label="«execution environment»\nTerminal (ejecución alternativa)"; fontsize=9; style=filled; fillcolor=white;
+      "Logistica.Consola.dll" [shape=note, style=filled, fillcolor="#D6E8F5", label="«artifact»\nLogistica.Consola.dll", fontsize=9]; }
+  }
+  "wwwroot" -> "Logistica.Web.dll" [label="HTTP/JSON\n(loopback)", dir=both];
+  "Logistica.Web.dll" -> "Logistica.Servicios.dll";
+  "Logistica.Servicios.dll" -> "Logistica.Dominio.dll";
+  "Logistica.Dominio.dll" -> "Logistica.Estructuras.dll";
+  "Logistica.Web.dll" -> "memoria" [style=dashed, arrowhead=none];
+  "Logistica.Consola.dll" -> "Logistica.Servicios.dll" [style=dashed, label="«use»"];
+}

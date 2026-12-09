@@ -1,0 +1,27 @@
+{
+ "metodos": [
+  "ServicioAsignacionCarga.AsignarPendientes",
+  "OperacionAsignarAVehiculo.Ejecutar",
+  "ServicioRuteo.CalcularRuta",
+  "Dijkstra.Calcular",
+  "ServicioRuteo.PlanificarRecorrido",
+  "ServicioReparto.IniciarRuta",
+  "OperacionIniciarRuta.Ejecutar",
+  "ServicioReparto.ConfirmarEntrega",
+  "OperacionConfirmarEntrega.Ejecutar",
+  "ServicioReparto.RegistrarEntregaFallida",
+  "OperacionEntregaFallida.Ejecutar",
+  "ServicioReparto.FinalizarRuta",
+  "OperacionFinalizarRuta.Ejecutar",
+  "ServicioAuditoria.Ejecutar"
+ ],
+ "endpoints": [
+  "POST /api/flota/asignar",
+  "POST /api/rutas/calcular",
+  "GET /api/flota/{placa}/recorrido",
+  "POST /api/flota/{placa}/iniciar-ruta",
+  "POST /api/reparto/entregar/{folio:long}",
+  "POST /api/reparto/fallida/{folio:long}",
+  "POST /api/flota/{placa}/finalizar-ruta"
+ ]
+}

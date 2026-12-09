@@ -31,7 +31,7 @@
 | `Contiene` | Tiempo O(n), espacio O(1). |
 | `Buscar` | Tiempo O(n), espacio O(1). |
 | `IntentarBuscar` | Tiempo O(n), espacio O(1). |
-| `Eliminar` | Tiempo O(n) (busqueda) + O(1) (desenlace), espacio O(1). |
+| `Eliminar` | Tiempo O(n) (búsqueda) + O(1) (desenlace), espacio O(1). |
 | `Limpiar` | Tiempo O(n), espacio O(1). |
 | `ACopiaArreglo` | Tiempo O(n), espacio O(n). |
 | `GetEnumerator` | Tiempo O(n) para el recorrido completo, espacio O(1). Lanza InvalidOperationException si la lista se modifica durante el recorrido. |
@@ -47,7 +47,7 @@
 | `Apilar` | Tiempo O(1), espacio O(1) (un nodo nuevo). |
 | `Desapilar` | Tiempo O(1), espacio O(1). |
 | `VerCima` | Tiempo O(1), espacio O(1). |
-| `Limpiar` | Tiempo O(1), espacio O(1). Los nodos quedan inalcanzables desde la pila y el recolector de basura los libera; no hace falta recorrerlos porque ningun nodo apunta hacia arriba. |
+| `Limpiar` | Tiempo O(1), espacio O(1). Los nodos quedan inalcanzables desde la pila y el recolector de basura los libera; no hace falta recorrerlos porque ningún nodo apunta hacia arriba. |
 | `GetEnumerator` | Tiempo O(n) para el recorrido completo, espacio O(1). Lanza InvalidOperationException si la pila se modifica durante el recorrido. |
 : Pila enlazada: complejidad por operación (fuente: `src/Logistica.Estructuras/Lineales/Pila.cs`). {#tbl:cx-pila-enlazada}
 
@@ -84,10 +84,10 @@
 | Operación | Complejidad (texto del código) |
 |-------------|-----------------------------|
 | `constructor` | Tiempo O(1), espacio O(1). |
-| `constructor (sobrecarga 2)` | Tiempo O(n): la mayoria de los nodos estan cerca de las hojas y se hunden pocos niveles (suma de alturas = O(n)), mejor que n inserciones O(n log n). Espacio O(n) (copia del arreglo). |
+| `constructor (sobrecarga 2)` | Tiempo O(n): la mayoria de los nodos están cerca de las hojas y se hunden pocos niveles (suma de alturas = O(n)), mejor que n inserciones O(n log n). Espacio O(n) (copia del arreglo). |
 | `Contar` | Tiempo O(1), espacio O(1). |
 | `EstaVacia` | Tiempo O(1), espacio O(1). |
-| `Encolar` | Tiempo O(log n) (altura del arbol); O(n) solo cuando se duplica el arreglo, O(log n) amortizado. Espacio O(1) amortizado. |
+| `Encolar` | Tiempo O(log n) (altura del árbol); O(n) solo cuando se duplica el arreglo, O(log n) amortizado. Espacio O(1) amortizado. |
 | `Desencolar` | Tiempo O(log n), espacio O(1). |
 | `IntentarDesencolar` | Tiempo O(log n), espacio O(1). |
 | `VerFrente` | Tiempo O(1), espacio O(1). |
@@ -96,7 +96,7 @@
 
 | Operación | Complejidad (texto del código) |
 |-------------|-----------------------------|
-| `constructor` | Tiempo O(m), espacio O(m), con m = numero de cubetas iniciales redondeado a potencia de 2. |
+| `constructor` | Tiempo O(m), espacio O(m), con m = número de cubetas iniciales redondeado a potencia de 2. |
 | `Contar` | Tiempo O(1), espacio O(1). |
 | `EstaVacia` | Tiempo O(1), espacio O(1). |
 | `CantidadCubetas` | Tiempo O(1), espacio O(1). |
@@ -123,23 +123,23 @@
 | `Contar` | Tiempo O(1), espacio O(1). |
 | `EstaVacia` | Tiempo O(1), espacio O(1). |
 | `Altura` | Tiempo O(1) (cada nodo guarda su altura), espacio O(1). |
-| `indexador [ ]` | Lectura O(log n) iterativa, espacio O(1). Escritura O(log n), espacio O(log n) de recursion. |
-| `Agregar` | Tiempo O(log n) garantizado (a lo mas una rotacion simple o doble); espacio O(log n) de recursion. |
+| `indexador [ ]` | Lectura O(log n) iterativa, espacio O(1). Escritura O(log n), espacio O(log n) de recursión. |
+| `Agregar` | Tiempo O(log n) garantizado (a lo más una rotación simple o doble); espacio O(log n) de recursión. |
 | `Obtener` | Tiempo O(log n) garantizado, espacio O(1). |
 | `IntentarObtener` | Tiempo O(log n) garantizado, espacio O(1). |
 | `Contiene` | Tiempo O(log n) garantizado, espacio O(1). |
-| `Eliminar` | Tiempo O(log n) garantizado (puede requerir O(log n) rotaciones); espacio O(log n) de recursion. |
+| `Eliminar` | Tiempo O(log n) garantizado (puede requerir O(log n) rotaciones); espacio O(log n) de recursión. |
 | `Minimo` | Tiempo O(log n), espacio O(1). |
 | `Maximo` | Tiempo O(log n), espacio O(1). |
-| `RecorridoInorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion. |
-| `RecorridoPreorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion. |
-| `RecorridoPostorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursion. |
-| `BuscarRango` | Tiempo O(log n + k), con k = claves devueltas; espacio O(k) + O(log n) de recursion. |
+| `RecorridoInorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursión. |
+| `RecorridoPreorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursión. |
+| `RecorridoPostorden` | Tiempo O(n), espacio O(n) del arreglo + O(log n) de recursión. |
+| `BuscarRango` | Tiempo O(log n + k), con k = claves devueltas; espacio O(k) + O(log n) de recursión. |
 | `Claves` | Tiempo O(n), espacio O(n). |
-| `Valores` | Tiempo O(n), espacio O(n) + O(log n) de recursion. |
+| `Valores` | Tiempo O(n), espacio O(n) + O(log n) de recursión. |
 | `Limpiar` | Tiempo O(1), espacio O(1). |
-| `ValidarInvariantes` | Tiempo O(n), espacio O(log n) de recursion. |
-| `GetEnumerator` | Tiempo O(n) para el recorrido completo (O(1) amortizado por elemento), espacio O(log n) de la pila. Lanza InvalidOperationException si el arbol se modifica durante el recorrido. |
+| `ValidarInvariantes` | Tiempo O(n), espacio O(log n) de recursión. |
+| `GetEnumerator` | Tiempo O(n) para el recorrido completo (O(1) amortizado por elemento), espacio O(log n) de la pila. Lanza InvalidOperationException si el árbol se modifica durante el recorrido. |
 : Árbol AVL: complejidad por operación (fuente: `src/Logistica.Estructuras/NoLineales/Arboles/ArbolAvl.cs`). {#tbl:cx-arbol-avl}
 
 | Operación | Complejidad (texto del código) |
@@ -147,7 +147,7 @@
 | `constructor` | Tiempo O(1), espacio O(1). |
 | `Contar` | Tiempo O(1), espacio O(1). |
 | `EstaVacia` | Tiempo O(1), espacio O(1). |
-| `Altura` | Tiempo O(n), espacio O(h) de la pila propia (O(n) si el arbol degenero). |
+| `Altura` | Tiempo O(n), espacio O(h) de la pila propia (O(n) si el árbol degeneró). |
 | `indexador [ ]` | Tiempo O(h): O(log n) promedio, O(n) peor caso; espacio O(1). |
 | `Agregar` | Tiempo O(h): O(log n) promedio, O(n) peor caso; espacio O(1). |
 | `Obtener` | Tiempo O(h): O(log n) promedio, O(n) peor caso; espacio O(1). |
@@ -160,7 +160,7 @@
 | `Valores` | Tiempo O(n), espacio O(n) del arreglo + O(h) de la pila. |
 | `Limpiar` | Tiempo O(1), espacio O(1). |
 | `ValidarInvariantes` | Tiempo O(n), espacio O(h). |
-| `GetEnumerator` | Tiempo O(n) para el recorrido completo, espacio O(h). Lanza InvalidOperationException si el arbol se modifica durante el recorrido. |
+| `GetEnumerator` | Tiempo O(n) para el recorrido completo, espacio O(h). Lanza InvalidOperationException si el árbol se modifica durante el recorrido. |
 : Árbol binario de búsqueda (línea base): complejidad por operación (fuente: `src/Logistica.Estructuras/NoLineales/Arboles/ArbolBinarioBusqueda.cs`). {#tbl:cx-arbol-binario-de-busqueda-linea-base}
 
 | Operación | Complejidad (texto del código) |
@@ -168,16 +168,16 @@
 | `constructor` | Tiempo O(1), espacio O(1). |
 | `CantidadVertices` | Tiempo O(1), espacio O(1). |
 | `CantidadAristas` | Tiempo O(1), espacio O(1). |
-| `AgregarVertice` | Tiempo O(1) amortizado (arreglo dinamico + tabla hash), espacio O(1) amortizado. |
+| `AgregarVertice` | Tiempo O(1) amortizado (arreglo dinámico + tabla hash), espacio O(1) amortizado. |
 | `ContieneVertice` | Tiempo O(1) promedio, espacio O(1). |
 | `AgregarArista` | Tiempo O(g) (recorre la lista de origen buscando la arista), espacio O(1) (un nodo). |
-| `AgregarAristaBidireccional` | Tiempo O(g(a) + g(b)), espacio O(1). Si a == b se agrega un solo bucle. Se valida todo antes de modificar, asi que si falla no queda media calle agregada. |
+| `AgregarAristaBidireccional` | Tiempo O(g(a) + g(b)), espacio O(1). Si a == b se agrega un solo bucle. Se valida todo antes de modificar, así que si falla no queda media calle agregada. |
 | `EliminarArista` | Tiempo O(g), espacio O(1). |
 | `ExisteArista` | Tiempo O(g), espacio O(1). |
 | `ObtenerPeso` | Tiempo O(g), espacio O(1). |
 | `Vecinos` | Tiempo O(g), espacio O(g). |
 | `Vertices` | Tiempo O(V), espacio O(V). |
-| `ExportarMatrizAdyacencia` | Tiempo O(V^2 + E), espacio O(V^2). SOLO para visualizar la red en forma tabular (demostracion y reporte): para V = 10,000 serian 800 MB. Los algoritmos trabajan siempre con la lista de adyacencia. |
+| `ExportarMatrizAdyacencia` | Tiempo O(V^2 + E), espacio O(V^2). SOLO para visualizar la red en forma tabular (demostración y reporte): para V = 10,000 serian 800 MB. Los algoritmos trabajan siempre con la lista de adyacencia. |
 : Grafo ponderado (lista de adyacencia): complejidad por operación (fuente: `src/Logistica.Estructuras/NoLineales/Grafos/GrafoPonderado.cs`). {#tbl:cx-grafo-ponderado-lista-de-adyacencia}
 
 | Operación | Complejidad (texto del código) |

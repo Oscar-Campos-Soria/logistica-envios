@@ -70,6 +70,18 @@ ESTILOS = {
     "SourceCode": parrafo("SourceCode", "Source Code", '<w:wordWrap w:val="off"/><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/>'
                           '<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2"/>', f'{MONO}<w:sz w:val="17"/><w:szCs w:val="17"/>', base="Normal", siguiente="BodyText"),
     "VerbatimChar": parrafo("VerbatimChar", "Verbatim Char", "", f'{MONO}<w:sz w:val="20"/><w:szCs w:val="20"/>', base="", tipo="character"),
+    # APA 7: etiqueta en negritas y titulo en cursiva ARRIBA del objeto (un solo parrafo: alimenta el indice de figuras o
+    # de tablas), y la nota DEBAJO, en 10 pt.
+    "TituloObjeto": parrafo("TituloObjeto", "Titulo de objeto", '<w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="80" w:line="260" w:lineRule="auto"/><w:jc w:val="left"/>',
+                            "", base="Normal", siguiente="BodyText"),
+    "TituloFigura": parrafo("TituloFigura", "Titulo de figura", '<w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="80" w:line="260" w:lineRule="auto"/><w:jc w:val="left"/>',
+                            "", base="TituloObjeto", siguiente="BodyText"),
+    "TituloTabla": parrafo("TituloTabla", "Titulo de tabla", '<w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="80" w:line="260" w:lineRule="auto"/><w:jc w:val="left"/>',
+                           "", base="TituloObjeto", siguiente="BodyText"),
+    "NotaObjeto": parrafo("NotaObjeto", "Nota de objeto", '<w:spacing w:before="60" w:after="240" w:line="240" w:lineRule="auto"/><w:jc w:val="both"/>',
+                          '<w:sz w:val="20"/><w:szCs w:val="20"/>', base="Normal", siguiente="BodyText"),
+    "IndiceTitulo": parrafo("IndiceTitulo", "Titulo de indice", '<w:keepNext/><w:pageBreakBefore/><w:spacing w:before="0" w:after="240"/><w:jc w:val="left"/>',
+                            f'{FUENTE}<w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="32"/><w:szCs w:val="32"/>', base="Normal"),
     "Bibliography": parrafo("Bibliography", "Bibliography", '<w:spacing w:before="0" w:after="160"/><w:ind w:left="720" w:hanging="720"/><w:jc w:val="left"/>', "", base="BodyText"),
     "BlockText": parrafo("BlockText", "Block Text", '<w:spacing w:before="120" w:after="120"/><w:ind w:left="567" w:right="567"/><w:jc w:val="both"/>', "<w:i/>", base="BodyText"),
 }

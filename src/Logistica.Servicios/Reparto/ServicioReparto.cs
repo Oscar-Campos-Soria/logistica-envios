@@ -5,6 +5,7 @@ using Logistica.Estructuras.Excepciones;
 using Logistica.Estructuras.NoLineales.Hash;
 using Logistica.Servicios.Auditoria;
 using Logistica.Servicios.Despacho;
+using Logistica.Servicios.Flota;
 using Logistica.Servicios.Ruteo;
 
 namespace Logistica.Servicios.Reparto;
@@ -26,12 +27,11 @@ namespace Logistica.Servicios.Reparto;
 /// </remarks>
 public sealed class ServicioReparto
 {
-    private readonly TablaHash<string, Vehiculo> _flota = new();
-    private readonly Vehiculo[] _ordenFlota;
+    private readonly ServicioFlota _flota;
     private readonly TablaHash<string, RecorridoVehiculo> _recorridos = new();
     private readonly ServicioAuditoria _auditoria;
 
-    /// <summary>Crea el servicio.</summary>
+    /// <summary>Crea el servicio sobre una flota fija (se copia en un <see cref="ServicioFlota"/> propio).</summary>
     /// <param name="despacho">Despacho, para devolver las entregas fallidas a los pendientes de carga.</param>
     /// <param name="ruteo">Ruteo, para planificar el recorrido al iniciar la ruta.</param>
     /// <param name="auditoria">Auditoria que ejecuta y revierte las operaciones.</param>
@@ -39,23 +39,22 @@ public sealed class ServicioReparto
     /// <exception cref="ArgumentNullException">Si algun argumento o vehiculo es <c>null</c>.</exception>
     /// <exception cref="ArgumentException">Si hay placas repetidas.</exception>
     public ServicioReparto(ServicioDespacho despacho, ServicioRuteo ruteo, ServicioAuditoria auditoria, Vehiculo[] flota)
+        : this(despacho, ruteo, auditoria, new ServicioFlota(flota ?? throw new ArgumentNullException(nameof(flota))))
+    {
+    }
+
+    /// <summary>Crea el servicio sobre la flota compartida (ve las altas y bajas de vehiculos).</summary>
+    /// <param name="despacho">Despacho, para devolver las entregas fallidas a los pendientes de carga.</param>
+    /// <param name="ruteo">Ruteo, para planificar el recorrido al iniciar la ruta.</param>
+    /// <param name="auditoria">Auditoria que ejecuta y revierte las operaciones.</param>
+    /// <param name="flota">Flota compartida.</param>
+    /// <exception cref="ArgumentNullException">Si algun argumento es <c>null</c>.</exception>
+    public ServicioReparto(ServicioDespacho despacho, ServicioRuteo ruteo, ServicioAuditoria auditoria, ServicioFlota flota)
     {
         Despacho = despacho ?? throw new ArgumentNullException(nameof(despacho));
         Ruteo = ruteo ?? throw new ArgumentNullException(nameof(ruteo));
         _auditoria = auditoria ?? throw new ArgumentNullException(nameof(auditoria));
-        ArgumentNullException.ThrowIfNull(flota);
-        _ordenFlota = new Vehiculo[flota.Length];
-        for (int i = 0; i < flota.Length; i++)
-        {
-            Vehiculo vehiculo = flota[i] ?? throw new ArgumentNullException(nameof(flota), $"El vehiculo {i} es null.");
-            if (_flota.Contiene(vehiculo.Placa))
-            {
-                throw new ArgumentException($"La placa {vehiculo.Placa} esta repetida en la flota.", nameof(flota));
-            }
-
-            _flota.Agregar(vehiculo.Placa, vehiculo);
-            _ordenFlota[i] = vehiculo;
-        }
+        _flota = flota ?? throw new ArgumentNullException(nameof(flota));
     }
 
     /// <summary>Pedidos entregados (confirmados y no deshechos).</summary>
@@ -158,10 +157,11 @@ public sealed class ServicioReparto
     /// <returns>El vehiculo.</returns>
     /// <exception cref="ArgumentNullException">Si la placa es <c>null</c>.</exception>
     /// <exception cref="ClaveNoEncontradaException">Si no existe.</exception>
-    public Vehiculo ObtenerVehiculo(string placa) =>
-        _flota.IntentarObtener(placa, out Vehiculo? vehiculo)
-            ? vehiculo
-            : throw new ClaveNoEncontradaException($"No hay ningun vehiculo con la placa {placa} en la flota.");
+    public Vehiculo ObtenerVehiculo(string placa)
+    {
+        ArgumentNullException.ThrowIfNull(placa);
+        return _flota.Obtener(placa);
+    }
 
     /// <summary>
     /// Vehiculo y pedido EnRuta con el folio indicado. Recorre la carga de la flota: O(f · m).
@@ -170,7 +170,7 @@ public sealed class ServicioReparto
     /// <exception cref="ReglaDeNegocioException">Si esta cargado pero el pedido o el vehiculo no estan en ruta.</exception>
     internal (Vehiculo Vehiculo, Pedido Pedido) LocalizarEnRuta(long folio)
     {
-        foreach (Vehiculo vehiculo in _ordenFlota)
+        foreach (Vehiculo vehiculo in _flota.Vehiculos())
         {
             if (vehiculo.IntentarObtenerPedido(folio, out Pedido? pedido))
             {

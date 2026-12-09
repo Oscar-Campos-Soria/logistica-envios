@@ -9,11 +9,14 @@ generador de este documento se detiene si alguno falta.
 
 ## Requerimientos funcionales
 
-Son 26 requerimientos funcionales: 13 de prioridad Must, 11 Should y 2 Could, según la técnica MoSCoW (Must:
+Son 31 requerimientos funcionales: 15 de prioridad Must, 14 Should y 2 Could, según la técnica MoSCoW (Must:
 indispensable; Should: importante; Could: deseable; Won't: fuera de esta versión)<!-- fuente: docs/reporte/datos/requerimientos.json -->.
 Los RF-01 a RF-19 describen las funciones del sistema y los RF-20 a RF-26 las de la versión web: dashboard, despacho con
 el montículo animado, auditoría visual, red con Dijkstra animado, flota y reparto, errores como ProblemDetails y sesión
-de demostración. Cada función de negocio se realiza tanto por consola como por web sobre los mismos servicios, como
+de demostración. Los RF-27 a RF-31 cubren las altas, consultas, cambios y bajas: alta manual de pedidos, consulta con
+filtros e historial, búsqueda de guía con comparación de tiempos, clientes y vehículos. Las altas y bajas de clientes y
+vehículos no pasan por la auditoría porque son catálogos; la cancelación de un pedido sí, y se puede deshacer. Cada
+función de negocio se realiza tanto por consola como por web sobre los mismos servicios, como
 indica la columna de interfaz de la @tbl:rf-traza.
 
 <!-- incluir: generado/requerimientos_rf.md -->

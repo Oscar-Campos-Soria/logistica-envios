@@ -2,7 +2,9 @@
 """Genera las graficas y el resumen del banco de pruebas.
 
 Lee los CSV de benchmark/resultados/ (modulo csv de la biblioteca estandar, sin pandas) y escribe:
-  - benchmark/graficas/*.png (150 dpi)
+  - benchmark/graficas/*.png (300 dpi, al tamano final de impresion y con el estandar grafico del documento:
+    paleta Okabe-Ito, Liberation Sans, letra de 8 pt o mas y sin titulo dentro de la imagen; cada PNG deja junto un
+    .png.json con su letra minima para el control de figuras)
   - benchmark/resultados/resumen.md (tablas markdown y R^2 de cada ajuste teorico)
 
 Ajuste teorico: para un modelo y = c * f(n) (sin ordenada al origen), la c de minimos cuadrados es
@@ -17,21 +19,20 @@ import math
 import os
 import sys
 
-import matplotlib
-
-matplotlib.use("Agg")  # sin ventana: solo archivos
-import matplotlib.pyplot as plt  # noqa: E402
-
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "scripts", "reporte", "diagramas"))
+import estilo as e  # noqa: E402
+
+plt = e.matplotlib_estilo()
 RESULTADOS = os.path.join(RAIZ, "benchmark", "resultados")
 GRAFICAS = os.path.join(RAIZ, "benchmark", "graficas")
-DPI = 150
+DPI = e.DPI
 
 ALGORITMOS_ORDEN = ["QuickSort", "MergeSort", "HeapSort", "InsercionSort", "Array.Sort"]
 PATRONES = ["aleatorio", "ordenado", "inverso", "urgencia"]
 COLORES = {
-    "QuickSort": "tab:blue", "MergeSort": "tab:green", "HeapSort": "tab:orange",
-    "InsercionSort": "tab:red", "Array.Sort": "tab:gray",
+    "QuickSort": e.AZUL, "MergeSort": e.VERDE, "HeapSort": e.NARANJA,
+    "InsercionSort": e.ROJO, "Array.Sort": e.GRIS,
 }
 
 ajustes = []  # (escenario, serie, modelo, c, r2, puntos)
@@ -79,6 +80,7 @@ def guardar(fig, nombre):
     ruta = os.path.join(GRAFICAS, nombre)
     fig.tight_layout()
     fig.savefig(ruta, dpi=DPI)
+    e.registrar(ruta, e.LETRA_MINIMA_PT, "scripts/graficar.py", fig.get_figwidth() * 2.54)
     plt.close(fig)
     print(f"  {os.path.relpath(ruta, RAIZ)}")
 
@@ -95,7 +97,7 @@ def modelo_insercion(patron):
 
 def graficas_ordenamiento(filas):
     for patron in PATRONES:
-        fig, ejes = plt.subplots(1, 2, figsize=(12, 4.8))
+        fig, ejes = plt.subplots(1, 2, figsize=(e.cm(16), e.cm(7.5)))
         for eje, tipo in zip(ejes, ["Paquete", "int"]):
             for algoritmo in ALGORITMOS_ORDEN:
                 serie = [f for f in medidas(filas) if f["patron"] == patron and f["tipo_dato"] == tipo and f["algoritmo"] == algoritmo]
@@ -114,15 +116,14 @@ def graficas_ordenamiento(filas):
                 eje.plot(xs_finos, [c * modelo(x) for x in xs_finos], ":", color=COLORES[algoritmo], alpha=0.8)
             eje.set_xscale("log")
             eje.set_yscale("log")
-            eje.set_title(f"{tipo}[] - patron {patron}")
+            eje.set_title(f"{tipo}[]", fontsize=9)
             eje.set_xlabel("n (elementos)")
-            eje.set_ylabel("tiempo de CPU (ms, escala log)")
+            eje.set_ylabel("tiempo de CPU (ms, escala log.)")
             eje.grid(True, which="both", alpha=0.3)
-            eje.legend(fontsize=8)
-        fig.suptitle(f"Ordenamiento: tiempo de CPU contra n (patron {patron}); punteado = ajuste c*n*log2(n) (insercion: {modelo_insercion(patron)[1]})")
+        ejes[1].legend(fontsize=8, loc="lower right")
         guardar(fig, f"ordenamiento_tiempo_{patron}.png")
 
-    fig, ejes = plt.subplots(2, 2, figsize=(11, 8), sharex=True)
+    fig, ejes = plt.subplots(2, 2, figsize=(e.cm(16), e.cm(12)), sharex=True)
     for eje, patron in zip(ejes.flat, PATRONES):
         for algoritmo in ["QuickSort", "MergeSort", "HeapSort", "Array.Sort"]:
             serie = [f for f in medidas(filas) if f["patron"] == patron and f["tipo_dato"] == "Paquete" and f["algoritmo"] == algoritmo]
@@ -130,18 +131,17 @@ def graficas_ordenamiento(filas):
             ys = [num(f, "comparaciones") / nlogn(num(f, "n")) for f in serie]
             eje.plot(xs, ys, "o-", color=COLORES[algoritmo], label=algoritmo)
         eje.set_xscale("log")
-        eje.set_title(f"patron {patron}")
+        eje.set_title(f"patrón {patron}", fontsize=9)
         eje.set_xlabel("n (elementos)")
-        eje.set_ylabel("comparaciones / (n log2 n)")
+        eje.set_ylabel("comparaciones / (n log₂ n)")
         eje.set_ylim(bottom=0)
         eje.grid(True, alpha=0.3)
-        eje.legend(fontsize=8)
-    fig.suptitle("Comparaciones medidas divididas entre n*log2(n) (Paquete[]): casi constante = O(n log n)")
+    ejes.flat[0].legend(fontsize=8)
     guardar(fig, "ordenamiento_comparaciones.png")
 
     n_max = max(num(f, "n") for f in filas)
     algoritmos = ["QuickSort", "MergeSort", "HeapSort", "Array.Sort"]
-    fig, eje = plt.subplots(figsize=(10, 5))
+    fig, eje = plt.subplots(figsize=(e.cm(16), e.cm(8)))
     ancho = 0.8 / len(algoritmos)
     for i, algoritmo in enumerate(algoritmos):
         alturas = []
@@ -150,13 +150,12 @@ def graficas_ordenamiento(filas):
             alturas.append(num(fila, "cpu_mediana_ms"))
         posiciones = [p + i * ancho for p in range(len(PATRONES))]
         barras = eje.bar(posiciones, alturas, ancho, color=COLORES[algoritmo], label=algoritmo)
-        eje.bar_label(barras, fmt="%.1f", fontsize=7)
+        eje.bar_label(barras, fmt="%.1f", fontsize=8)
     eje.set_xticks([p + ancho * (len(algoritmos) - 1) / 2 for p in range(len(PATRONES))], PATRONES)
     eje.set_ylabel("tiempo de CPU (ms)")
-    eje.set_xlabel("patron de entrada")
-    eje.set_title(f"Ordenamiento de {int(n_max):,} paquetes por patron (InsercionSort omitido: O(n^2))")
+    eje.set_xlabel("patrón de entrada")
     eje.grid(True, axis="y", alpha=0.3)
-    eje.legend()
+    eje.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.12), frameon=False)
     guardar(fig, "ordenamiento_patrones_100k.png")
 
 
@@ -200,19 +199,18 @@ def graficas_busqueda(filas):
     series = {}
     for f in medidas(filas):
         series.setdefault(etiqueta_busqueda(f), []).append(f)
-    fig, eje = plt.subplots(figsize=(10, 5.5))
+    fig, eje = plt.subplots(figsize=(e.cm(16), e.cm(9)))
     for etiqueta, serie in series.items():
         eje.plot([num(f, "n") for f in serie], [num(f, "ns_por_busqueda") for f in serie], "o-", label=etiqueta)
     eje.set_xscale("log")
     eje.set_yscale("log")
-    eje.set_xlabel("n (guias en el catalogo)")
-    eje.set_ylabel("tiempo por busqueda (ns, escala log)")
-    eje.set_title("Busqueda de guias: 10,000 existentes + 1,000 inexistentes (O(n): 1,000 + 100)")
+    eje.set_xlabel("n (guías en el catálogo)")
+    eje.set_ylabel("tiempo por búsqueda (ns, escala log.)")
     eje.grid(True, which="both", alpha=0.3)
-    eje.legend(fontsize=8)
+    eje.legend(fontsize=8, ncol=2)
     guardar(fig, "busqueda_ns.png")
 
-    fig, eje = plt.subplots(figsize=(9, 5.5))
+    fig, eje = plt.subplots(figsize=(e.cm(16), e.cm(9)))
     for algoritmo, orden, estilo in [("ArbolAvl", "consecutivas", "o-"), ("ArbolAvl", "aleatorias", "s--"),
                                      ("ArbolBinarioBusqueda", "consecutivas", "o-"), ("ArbolBinarioBusqueda", "aleatorias", "s--")]:
         serie = [f for f in medidas(filas) if f["algoritmo"] == algoritmo and f["patron"] == orden]
@@ -220,13 +218,12 @@ def graficas_busqueda(filas):
             eje.plot([num(f, "n") for f in serie], [num(f, "altura") for f in serie], estilo, label=f"{algoritmo} ({orden})")
     ns = sorted({num(f, "n") for f in filas})
     xs = [ns[0] + (ns[-1] - ns[0]) * i / 100 for i in range(101)]
-    eje.plot(xs, [1.44 * math.log2(x + 2) for x in xs], "k:", label="cota AVL 1.44*log2(n+2)")
-    eje.plot(xs, [math.log2(x) for x in xs], color="gray", linestyle="-.", label="log2(n)")
+    eje.plot(xs, [1.44 * math.log2(x + 2) for x in xs], "k:", label="cota AVL 1.44 log₂(n + 2)")
+    eje.plot(xs, [math.log2(x) for x in xs], color=e.GRIS, linestyle="-.", label="log₂ n")
     eje.set_xscale("log")
     eje.set_yscale("log")
-    eje.set_xlabel("n (guias)")
-    eje.set_ylabel("altura del arbol (niveles, escala log)")
-    eje.set_title("Altura: AVL contra ABB simple (guias consecutivas = el ABB degenera en lista)")
+    eje.set_xlabel("n (guías)")
+    eje.set_ylabel("altura del árbol (niveles, escala log.)")
     eje.grid(True, which="both", alpha=0.3)
     eje.legend(fontsize=8)
     guardar(fig, "busqueda_alturas.png")
@@ -261,21 +258,22 @@ def resumen_busqueda(filas):
 # ----------------------------------------------------------------------------- cola de prioridad y Dijkstra
 
 def graficas_cola(filas):
-    fig, eje = plt.subplots(figsize=(9, 5.5))
-    for algoritmo, modelo, texto, color in [("Monticulo", nlogn, "c*n*log2(n)", "tab:blue"), ("ListaOrdenada", lambda n: n * n, "c*n^2", "tab:red")]:
+    fig, eje = plt.subplots(figsize=(e.cm(16), e.cm(8.5)))
+    for algoritmo, modelo, texto, color in [("Monticulo", nlogn, "c*n*log2(n)", e.AZUL), ("ListaOrdenada", lambda n: n * n, "c*n^2", e.ROJO)]:
         serie = [f for f in medidas(filas) if f["algoritmo"] == algoritmo]
         xs = [num(f, "n") for f in serie]
         ys = [num(f, "cpu_mediana_ms") for f in serie]
         c, r2 = ajustar(xs, ys, modelo)
         registrar_ajuste("cola_prioridad", algoritmo, texto, c, r2, len(xs))
-        eje.plot(xs, ys, "o-", color=color, label=f"{algoritmo} (medido)")
+        nombre = {"Monticulo": "montículo", "ListaOrdenada": "lista ordenada"}[algoritmo]
+        eje.plot(xs, ys, "o-", color=color, label=f"{nombre} (medido)")
         xs_finos = [xs[0] + (xs[-1] - xs[0]) * i / 50 for i in range(51)]
-        eje.plot(xs_finos, [c * modelo(x) for x in xs_finos], ":", color=color, label=f"ajuste {texto} (R^2={r2:.4f})")
+        eje.plot(xs_finos, [c * modelo(x) for x in xs_finos], ":", color=color,
+                 label=f"ajuste {texto.replace('*', ' ').replace('log2', 'log₂').replace('^2', '²')} (R² = {r2:.4f})")
     eje.set_xscale("log")
     eje.set_yscale("log")
     eje.set_xlabel("n (elementos encolados y desencolados)")
-    eje.set_ylabel("tiempo de CPU (ms, escala log)")
-    eje.set_title("Cola de prioridad: monticulo binario contra lista enlazada ordenada")
+    eje.set_ylabel("tiempo de CPU (ms, escala log.)")
     eje.grid(True, which="both", alpha=0.3)
     eje.legend(fontsize=8)
     guardar(fig, "cola_prioridad.png")
@@ -289,14 +287,13 @@ def graficas_dijkstra(filas):
     fs = [(v + e) * math.log2(v) for v, e in zip(vs, es)]
     c, r2 = ajustar(fs, ys, lambda f: f)
     registrar_ajuste("dijkstra", "Dijkstra+Monticulo", "c*(V+E)*log2(V)", c, r2, len(vs))
-    fig, eje = plt.subplots(figsize=(9, 5.5))
-    eje.plot(vs, ys, "o-", color="tab:purple", label="Dijkstra (medido)")
-    eje.plot(vs, [c * f for f in fs], ":", color="tab:purple", label=f"ajuste c*(V+E)*log2(V) (R^2={r2:.4f})")
+    fig, eje = plt.subplots(figsize=(e.cm(16), e.cm(8.5)))
+    eje.plot(vs, ys, "o-", color=e.PURPURA, label="Dijkstra (medido)")
+    eje.plot(vs, [c * f for f in fs], ":", color=e.PURPURA, label=f"ajuste c (V + E) log₂ V (R² = {r2:.4f})")
     eje.set_xscale("log")
     eje.set_yscale("log")
-    eje.set_xlabel("V (vertices; E aprox. 4V aristas)")
-    eje.set_ylabel("tiempo de CPU (ms, escala log)")
-    eje.set_title("Dijkstra con monticulo y eliminacion perezosa en grafos aleatorios conexos")
+    eje.set_xlabel("V (vértices; E ≈ 4V aristas)")
+    eje.set_ylabel("tiempo de CPU (ms, escala log.)")
     eje.grid(True, which="both", alpha=0.3)
     eje.legend(fontsize=8)
     guardar(fig, "dijkstra.png")

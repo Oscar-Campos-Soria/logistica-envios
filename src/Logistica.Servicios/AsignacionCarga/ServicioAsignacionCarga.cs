@@ -7,6 +7,7 @@ using Logistica.Estructuras.Lineales;
 using Logistica.Estructuras.NoLineales.Hash;
 using Logistica.Servicios.Auditoria;
 using Logistica.Servicios.Despacho;
+using Logistica.Servicios.Flota;
 
 namespace Logistica.Servicios.AsignacionCarga;
 
@@ -36,43 +37,40 @@ public sealed class ServicioAsignacionCarga
 
     private readonly ServicioDespacho _despacho;
     private readonly ServicioAuditoria _auditoria;
-    private readonly Vehiculo[] _flota;
-    private readonly double _capacidadMaximaKg;
+    private readonly ServicioFlota _flota;
 
-    /// <summary>Crea el servicio.</summary>
+    /// <summary>Crea el servicio sobre una flota fija (se copia en un <see cref="ServicioFlota"/> propio).</summary>
     /// <param name="despacho">Servicio de despacho con la cola de prioridad.</param>
     /// <param name="flota">Vehiculos disponibles (puede estar vacia). El arreglo se copia.</param>
     /// <param name="auditoria">Auditoria que registra cada asignacion.</param>
     /// <exception cref="ArgumentNullException">Si algun argumento o vehiculo es <c>null</c>.</exception>
     /// <exception cref="ArgumentException">Si hay placas repetidas en la flota.</exception>
     public ServicioAsignacionCarga(ServicioDespacho despacho, Vehiculo[] flota, ServicioAuditoria auditoria)
+        : this(despacho, new ServicioFlota(flota ?? throw new ArgumentNullException(nameof(flota))), auditoria)
+    {
+    }
+
+    /// <summary>
+    /// Crea el servicio sobre la flota compartida: cada asignacion consulta los vehiculos vigentes, asi que ve las altas
+    /// y bajas hechas despues de crearlo.
+    /// </summary>
+    /// <param name="despacho">Servicio de despacho con la cola de prioridad.</param>
+    /// <param name="flota">Flota compartida.</param>
+    /// <param name="auditoria">Auditoria que registra cada asignacion.</param>
+    /// <exception cref="ArgumentNullException">Si algun argumento es <c>null</c>.</exception>
+    public ServicioAsignacionCarga(ServicioDespacho despacho, ServicioFlota flota, ServicioAuditoria auditoria)
     {
         _despacho = despacho ?? throw new ArgumentNullException(nameof(despacho));
         _auditoria = auditoria ?? throw new ArgumentNullException(nameof(auditoria));
-        ArgumentNullException.ThrowIfNull(flota);
-
-        _flota = new Vehiculo[flota.Length];
-        var placas = new TablaHash<string, bool>();
-        for (int i = 0; i < flota.Length; i++)
-        {
-            Vehiculo vehiculo = flota[i] ?? throw new ArgumentNullException(nameof(flota), $"El vehiculo {i} es null.");
-            if (placas.Contiene(vehiculo.Placa))
-            {
-                throw new ArgumentException($"La placa {vehiculo.Placa} esta repetida en la flota.", nameof(flota));
-            }
-
-            placas.Agregar(vehiculo.Placa, true);
-            _flota[i] = vehiculo;
-            _capacidadMaximaKg = Math.Max(_capacidadMaximaKg, vehiculo.CapacidadKg);
-        }
+        _flota = flota ?? throw new ArgumentNullException(nameof(flota));
     }
 
     /// <summary>Capacidad del vehiculo mas grande de la flota (0 si esta vacia).</summary>
-    public double CapacidadMaximaFlotaKg => _capacidadMaximaKg;
+    public double CapacidadMaximaFlotaKg => CapacidadMaxima(_flota.Vehiculos());
 
     /// <summary>Copia de la flota.</summary>
     /// <returns>Arreglo nuevo con los vehiculos.</returns>
-    public Vehiculo[] Flota() => (Vehiculo[])_flota.Clone();
+    public Vehiculo[] Flota() => _flota.Vehiculos();
 
     /// <summary>
     /// Consume la cola de despacho en orden de prioridad asignando cada pedido con best-fit, hasta vaciarla o hasta que
@@ -85,30 +83,27 @@ public sealed class ServicioAsignacionCarga
         var rechazados = new ArregloDinamico<PedidoRechazado>();
         while (IntentarVerSiguiente(out Pedido? pedido, out OrigenAsignacion origen))
         {
-            if (_flota.Length == 0)
+            Vehiculo[] flota = _flota.Vehiculos();
+            if (flota.Length == 0)
             {
                 return Resultado(MotivoDetencion.SinVehiculos, pedido.Folio, "No hay vehiculos en la flota.");
             }
 
-            if (pedido.PesoTotalKg > _capacidadMaximaKg + Vehiculo.ToleranciaKg)
+            bool excede = ExcedeLaFlota(pedido, flota, rechazados, out bool historialLleno);
+            Vehiculo? vehiculo = excede ? null : MejorAjuste(flota, pedido.PesoTotalKg);
+            if (historialLleno || (vehiculo is not null && !IntentarEjecutar(new OperacionAsignarAVehiculo(_despacho, vehiculo, pedido, origen))))
             {
-                if (!IntentarRechazarPorPeso(pedido, rechazados))
-                {
-                    return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, HistorialLleno);
-                }
-
-                continue;
+                return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, HistorialLleno);
             }
 
-            Vehiculo? vehiculo = MejorAjuste(pedido.PesoTotalKg);
+            if (excede)
+            {
+                continue; // rechazado por peso: se sigue con el siguiente
+            }
+
             if (vehiculo is null)
             {
                 return Resultado(MotivoDetencion.NoCabeEnNingunVehiculo, pedido.Folio, DescribirSinLugar(pedido));
-            }
-
-            if (!IntentarEjecutar(new OperacionAsignarAVehiculo(_despacho, vehiculo, pedido, origen)))
-            {
-                return Resultado(MotivoDetencion.HistorialAuditoriaLleno, pedido.Folio, HistorialLleno);
             }
 
             asignaciones.Agregar(new AsignacionPedido(pedido.Folio, vehiculo.Placa, pedido.PesoTotalKg, origen));
@@ -143,9 +138,26 @@ public sealed class ServicioAsignacionCarga
     /// Cancela (con auditoria) un pedido que pesa mas que el vehiculo mas grande y lo anota en <paramref name="rechazados"/>.
     /// <c>false</c> si el historial de la auditoria esta lleno (no se cancelo).
     /// </summary>
-    private bool IntentarRechazarPorPeso(Pedido pedido, ArregloDinamico<PedidoRechazado> rechazados)
+    /// <summary>
+    /// Si el pedido pesa mas que el vehiculo mas grande, lo rechaza (cancelacion por la auditoria) y devuelve <c>true</c>;
+    /// <paramref name="historialLleno"/> indica que el rechazo no se pudo registrar.
+    /// </summary>
+    private bool ExcedeLaFlota(Pedido pedido, Vehiculo[] flota, ArregloDinamico<PedidoRechazado> rechazados, out bool historialLleno)
     {
-        string motivo = $"Pesa {Kg(pedido.PesoTotalKg)} kg y el vehiculo mas grande carga {Kg(_capacidadMaximaKg)} kg: nunca cabra.";
+        double capacidadMaxima = CapacidadMaxima(flota);
+        historialLleno = false;
+        if (pedido.PesoTotalKg <= capacidadMaxima + Vehiculo.ToleranciaKg)
+        {
+            return false;
+        }
+
+        historialLleno = !IntentarRechazarPorPeso(pedido, capacidadMaxima, rechazados);
+        return true;
+    }
+
+    private bool IntentarRechazarPorPeso(Pedido pedido, double capacidadMaxima, ArregloDinamico<PedidoRechazado> rechazados)
+    {
+        string motivo = $"Pesa {Kg(pedido.PesoTotalKg)} kg y el vehiculo mas grande carga {Kg(capacidadMaxima)} kg: nunca cabra.";
         if (!IntentarEjecutar(new OperacionCancelarPedido(_despacho, pedido.Folio)))
         {
             return false;
@@ -160,10 +172,21 @@ public sealed class ServicioAsignacionCarga
     /// Los vehiculos en ruta no aceptan carga y se ignoran.
     /// </summary>
     /// <remarks>Tiempo O(f), espacio O(1).</remarks>
-    private Vehiculo? MejorAjuste(double pesoKg)
+    private static double CapacidadMaxima(Vehiculo[] flota)
+    {
+        double maxima = 0;
+        foreach (Vehiculo vehiculo in flota)
+        {
+            maxima = Math.Max(maxima, vehiculo.CapacidadKg);
+        }
+
+        return maxima;
+    }
+
+    private static Vehiculo? MejorAjuste(Vehiculo[] flota, double pesoKg)
     {
         Vehiculo? mejor = null;
-        foreach (Vehiculo vehiculo in _flota)
+        foreach (Vehiculo vehiculo in flota)
         {
             if (vehiculo.Estado == EstadoVehiculo.EnBase && vehiculo.Cabe(pesoKg)
                 && (mejor is null || vehiculo.CapacidadDisponibleKg < mejor.CapacidadDisponibleKg))

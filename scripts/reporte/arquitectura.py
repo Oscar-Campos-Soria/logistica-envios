@@ -11,12 +11,12 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DESCRIPCION = {
-    "Logistica.Estructuras": "TDAs genericos desde cero",
-    "Logistica.Dominio": "entidades y maquina de estados",
-    "Logistica.Servicios": "despacho, catalogo, ruteo,\\ncarga, reparto, auditoria",
-    "Logistica.Consola": "menus, demostracion, E/S",
-    "Logistica.Benchmark": "banco empirico -> CSV",
-    "Logistica.Web": "API minima ASP.NET Core\\n+ HTML/CSS/JS (localhost)",
+    "Logistica.Estructuras": "TDAs genéricos desde cero",
+    "Logistica.Dominio": "entidades y máquina de estados",
+    "Logistica.Servicios": "despacho, catálogo, ruteo,\\ncarga, reparto, auditoría",
+    "Logistica.Consola": "menús, demostración, E/S",
+    "Logistica.Benchmark": "banco empírico → CSV",
+    "Logistica.Web": "API mínima ASP.NET Core\\n+ HTML/CSS/JS (localhost)",
     "Logistica.Tests": "pruebas xUnit",
 }
 

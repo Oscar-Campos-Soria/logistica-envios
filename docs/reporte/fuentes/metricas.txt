@@ -1,8 +1,8 @@
-Archivos analizados: 234 (src/**/*.cs)
+Archivos analizados: 249 (src/**/*.cs)
 
 | regla | hallazgos |
 |---|---:|
-| Metodos de mas de 40 lineas | 0 |
+| Metodos de mas de 40 lineas | 1 |
 | Tipos de mas de 400 lineas | 0 |
 | Metodos con mas de 4 parametros | 3 |
 | Anidamiento de control de mas de 3 niveles | 0 |

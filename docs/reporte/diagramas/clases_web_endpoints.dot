@@ -1,0 +1,15 @@
+digraph "Capa web: endpoints de despacho, auditoria y pedidos" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "EndpointsDashboard" [label="«static»\nEndpointsDashboard||+ static MapearDashboard(IEndpoin…\l"];
+  "EndpointsDespacho" [label="«static»\nEndpointsDespacho|+ const MaximoGenerar : int\l|+ static MapearDespacho(IEndpoint…\l"];
+  "EndpointsAuditoria" [label="«static»\nEndpointsAuditoria||+ static MapearAuditoria(IEndpoin…\l"];
+  "EndpointsPedidos" [label="«static»\nEndpointsPedidos||+ static MapearPedidos(IEndpointR…\l"];
+  "SesionDemo" [label="SesionDemo|- _candado : SemaphoreSlim\l- _estado : EstadoSesion\l|+ EjecutarAsync\<T\>(Func\<EstadoSes…\l+ ReiniciarAsync(int?, string) : …\l+ Dispose() : void\l"];
+  "EndpointsDashboard" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsDespacho" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsAuditoria" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+  "EndpointsPedidos" -> "SesionDemo" [style=dashed, arrowhead=vee, label="«usa»"];
+}

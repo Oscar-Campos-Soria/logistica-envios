@@ -4,19 +4,21 @@
 Calcula el flujo mensual a 12 meses (mes 0 = inversion), el VPN con la tasa anual convertida a mensual, la relacion
 beneficio/costo, el ROI, el periodo de recuperacion (simple y descontado) y la sensibilidad en 3 escenarios. Escribe:
   - docs/reporte/generado/costo_beneficio.md   (tablas que se incluyen en la seccion 04)
-  - docs/reporte/img/generadas/costo_beneficio.png (flujo acumulado de los tres escenarios)
+  - docs/reporte/img/generadas/costo_beneficio.png (G6: flujo acumulado descontado de los tres escenarios y su recuperacion)
+  - docs/reporte/img/generadas/presupuesto_fases.png (G5: presupuesto de desarrollo por fase y rol, barras apiladas)
+  - docs/reporte/img/generadas/tornado_vpn.png (G7: sensibilidad del VPN base a +-20 % en cada supuesto)
 y muestra en la salida estandar todos los resultados.
 
 Uso: python3 scripts/reporte/costo_beneficio.py
 """
 
+import copy
 import json
 import os
+import sys
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "diagramas"))
+import estilo as e  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R = os.path.join(RAIZ, "docs", "reporte")
@@ -78,12 +80,69 @@ def evaluar(s, reduccion_km, factor):
     vp_costos = c["inversion"] + sum(c["mantenimiento"] / (1 + tasa) ** m for m in range(1, meses + 1))
     total_costos = c["inversion"] + c["mantenimiento"] * meses
     return {"tasa_mensual": tasa, "costos": c, "beneficios": b, "neto": neto, "acumulado": acumulado, "acumulado_desc": acumulado_desc,
+            "tir_mensual": tir(neto),
             "vpn": sum(descontado), "bc": vp_beneficios / vp_costos, "roi": (b["total"] * meses - total_costos) / total_costos,
             "pr": recuperacion(acumulado), "prd": recuperacion(acumulado_desc), "meses": meses}
 
 
+def tir(neto):
+    """Tasa interna de retorno mensual (biseccion sobre el VPN); None si el flujo no cambia de signo."""
+    def vpn(tasa):
+        return sum(x / (1 + tasa) ** m for m, x in enumerate(neto))
+
+    bajo, alto = -0.99, 10.0
+    if vpn(bajo) * vpn(alto) > 0:
+        return None
+    for _ in range(200):
+        medio = (bajo + alto) / 2
+        if vpn(bajo) * vpn(medio) <= 0:
+            alto = medio
+        else:
+            bajo = medio
+    return (bajo + alto) / 2
+
+
+def tir_corta(r):
+    return "—" if r["tir_mensual"] is None else f"{r['tir_mensual'] * 100:.1f} %"
+
+
+def tir_texto(r):
+    if r["tir_mensual"] is None:
+        return "no existe"
+    return f"{r['tir_mensual']:.1%} mensual ({(1 + r['tir_mensual']) ** 12 - 1:,.0%} anual)"
+
+
+# Supuestos que se mueven +-20 % en el tornado (G7): (grupo, clave, etiqueta). La reduccion de km es la del escenario base.
+TORNADO = [
+    ("beneficios", "km_por_dia_por_vehiculo", "km por día por vehículo"), (None, "reduccion_km", "reducción de km por rutas mínimas"),
+    ("beneficios", "precio_litro", "precio del litro"), ("beneficios", "rendimiento_km_por_litro", "rendimiento (km/L)"),
+    ("empresa", "vehiculos", "vehículos de la flota"), ("empresa", "envios_por_dia", "envíos por día"),
+    ("beneficios", "tasa_entregas_fallidas", "tasa de entregas fallidas"), ("beneficios", "reduccion_relativa_fallidas", "reducción de fallidas"),
+    ("beneficios", "costo_por_reentrega", "costo por reentrega"), ("beneficios", "minutos_ahorrados_despacho_por_dia", "minutos ahorrados en despacho"),
+    ("beneficios", "costo_hora_despachador", "costo hora del despachador"), ("desarrollo", "tarifa_practicante_por_hora", "tarifa por hora de desarrollo"),
+    ("evaluacion", "tasa_descuento_anual", "tasa de descuento"),
+]
+
+
+def tornado(s, base):
+    """VPN del escenario base con cada supuesto al 80 % y al 120 %, ordenado por amplitud."""
+    filas = []
+    for grupo, clave, etiqueta in TORNADO:
+        vpns = []
+        for factor in (0.8, 1.2):
+            copia = copy.deepcopy(s)
+            reduccion = base["reduccion"]
+            if grupo is None:
+                reduccion *= factor
+            else:
+                copia[grupo][clave]["valor"] *= factor
+            vpns.append(evaluar(copia, reduccion, 1.0)["vpn"])
+        filas.append((etiqueta, vpns[0], vpns[1]))
+    return sorted(filas, key=lambda f: abs(f[2] - f[1]))
+
+
 def tabla_supuestos(s):
-    filas = ["| Parámetro | Valor | Nota |", "|--------------------------|----------:|------------------------------------------------|"]
+    filas = ["| Parámetro | Valor | Justificación |", "|--------------------------|----------:|------------------------------------------------|"]
     for grupo in ("empresa", "capacitacion", "beneficios", "evaluacion"):
         for clave, nodo in s[grupo].items():
             if isinstance(nodo, dict) and "valor" in nodo and not isinstance(nodo["valor"], str):
@@ -124,11 +183,12 @@ def meses_texto(x):
 
 
 def tabla_escenarios(resultados):
-    filas = ["| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | B/C | ROI | Recuperación | Recuperación descontada |",
-             "|-----------|---------:|---------------:|------------:|-----:|------:|------------:|------------:|"]
+    filas = ["| Escenario | Reducción de km | Costo de desarrollo | VPN (MXN) | TIR mensual | B/C | ROI | Recuperación | Recuperación descontada |",
+             "|-----------|---------:|---------------:|------------:|------:|-----:|------:|------------:|------------:|"]
     for nombre, red, factor, r in resultados:
-        filas.append(f"| {nombre} | {red:.0%} | ×{factor:g} ({pesos(r['costos']['desarrollo'])}) | {pesos(r['vpn'])} | {r['bc']:.2f} | "
-                     f"{r['roi']:.0%} | {meses_texto(r['pr'])} | {meses_texto(r['prd'])} |")
+        filas.append(f"| {nombre} | {red * 100:.0f} % | ×{factor:g} ({pesos(r['costos']['desarrollo'])}) | {pesos(r['vpn'])} | "
+                     f"{tir_corta(r)} | {r['bc']:.2f} | "
+                     f"{r['roi'] * 100:.0f} % | {meses_texto(r['pr'])} | {meses_texto(r['prd'])} |")
     return "\n".join(filas) + "\n\n: Indicadores a 12 meses por escenario. {#tbl:cb-sensibilidad}\n"
 
 
@@ -137,20 +197,76 @@ def equilibrio(base):
     return 1 + base["vpn"] / base["costos"]["desarrollo"]
 
 
+COLORES = {"Pesimista": e.ROJO, "Base": e.AZUL, "Optimista": e.VERDE}
+
+
 def grafica(resultados, ruta):
-    fig, eje = plt.subplots(figsize=(8, 4.2), dpi=150)
-    colores = {"Pesimista": "#c5221f", "Base": "#1f5fd6", "Optimista": "#1e8e3e"}
+    """G6: flujo acumulado descontado por escenario; el punto marca el mes (interpolado) en que se recupera la inversion."""
+    plt = e.matplotlib_estilo()
+    figura, eje = plt.subplots(figsize=(e.cm(16), e.cm(8.5)))
     for nombre, _, _, r in resultados:
-        eje.plot(range(r["meses"] + 1), r["acumulado_desc"], marker="o", markersize=3.5, color=colores.get(nombre), label=nombre)
+        meses = range(r["meses"] + 1)
+        eje.plot(meses, [x / 1000 for x in r["acumulado_desc"]], marker="o", markersize=3, color=COLORES[nombre], label=nombre, linewidth=1.4)
+        if r["prd"] is not None:
+            eje.plot([r["prd"]], [0], marker="D", markersize=6, color=COLORES[nombre], markeredgecolor="black", zorder=5)
+            desplazamiento = {"Optimista": (-48, 6), "Base": (6, -13), "Pesimista": (6, -13)}[nombre]
+            eje.annotate(f"{r['prd']:.1f} meses", (r["prd"], 0), textcoords="offset points", xytext=desplazamiento,
+                         fontsize=8, color=COLORES[nombre], fontweight="bold")
     eje.axhline(0, color="black", linewidth=0.8)
     eje.set_xlabel("Mes")
-    eje.set_ylabel("Flujo acumulado descontado (MXN)")
-    eje.set_title("Escenario hipotético: flujo acumulado descontado a 12 meses")
+    eje.set_ylabel("Flujo acumulado descontado (miles de MXN)")
+    eje.set_xticks(range(0, resultados[0][3]["meses"] + 1))
     eje.grid(alpha=0.3)
-    eje.legend()
-    fig.tight_layout()
-    fig.savefig(ruta)
-    plt.close(fig)
+    eje.legend(title="Escenario", title_fontsize=8)
+    figura.tight_layout()
+    e.guardar_matplotlib(figura, os.path.basename(ruta), "scripts/reporte/costo_beneficio.py")
+
+
+def grafica_presupuesto(s):
+    """G5: presupuesto de desarrollo por fase (horas x tarifa), apilado por rol."""
+    plt = e.matplotlib_estilo()
+    fases = s["desarrollo"]["horas_por_fase"]["fases"]
+    tarifa = v(s["desarrollo"]["tarifa_practicante_por_hora"])
+    nombres = [f["fase"] for f in fases]
+    a = [f["A"] * tarifa for f in fases]
+    b = [f["B"] * tarifa for f in fases]
+    figura, eje = plt.subplots(figsize=(e.cm(16), e.cm(8.5)))
+    y = list(range(len(fases)))[::-1]
+    eje.barh(y, a, color=e.AZUL, label="Rol A: estructuras y algoritmos")
+    eje.barh(y, b, left=a, color=e.NARANJA, label="Rol B: ingeniería de software")
+    for yi, x1, x2 in zip(y, a, b):
+        eje.text(x1 + x2 + 40, yi, f"{pesos(x1 + x2)}", va="center", fontsize=8)
+    eje.set_yticks(y)
+    eje.set_yticklabels(nombres)
+    eje.set_xlabel(f"Costo de desarrollo (MXN, {tarifa} MXN por hora)")
+    eje.set_xlim(0, max(x1 + x2 for x1, x2 in zip(a, b)) * 1.18)
+    eje.legend(loc="upper center", bbox_to_anchor=(0.4, -0.16), ncol=2, frameon=False)
+    eje.grid(axis="x", alpha=0.3)
+    figura.tight_layout()
+    e.guardar_matplotlib(figura, "presupuesto_fases.png", "scripts/reporte/costo_beneficio.py")
+
+
+def grafica_tornado(filas, base):
+    """G7: tornado del VPN base; cada barra va del VPN con el supuesto al 80 % al VPN con el supuesto al 120 %."""
+    plt = e.matplotlib_estilo()
+    figura, eje = plt.subplots(figsize=(e.cm(16), e.cm(10)))
+    centro = base["vpn"] / 1000
+    for i, (etiqueta, bajo, alto) in enumerate(filas):
+        bajo, alto = bajo / 1000, alto / 1000
+        eje.barh(i, bajo - centro, left=centro, color=e.ROJO if bajo < centro else e.VERDE, height=0.6)
+        eje.barh(i, alto - centro, left=centro, color=e.VERDE if alto > centro else e.ROJO, height=0.6)
+    eje.axvline(centro, color="black", linewidth=0.9)
+    extremos = [x / 1000 for f in filas for x in f[1:]]
+    eje.set_xlim(min(extremos) - 1.5, max(extremos) + 1.5)
+    eje.set_yticks(range(len(filas)))
+    eje.set_yticklabels([f[0] for f in filas])
+    eje.set_xlabel(f"VPN a 12 meses (miles de MXN); línea negra: escenario base ({centro:,.1f})")
+    from matplotlib.patches import Patch
+
+    eje.legend(handles=[Patch(color=e.VERDE, label="sube el VPN"), Patch(color=e.ROJO, label="baja el VPN")], loc="lower left")
+    eje.grid(axis="x", alpha=0.3)
+    figura.tight_layout()
+    e.guardar_matplotlib(figura, "tornado_vpn.png", "scripts/reporte/costo_beneficio.py")
 
 
 def main():
@@ -159,6 +275,8 @@ def main():
     resultados = [(e["nombre"], e["reduccion_km"], e["factor_costo_desarrollo"], evaluar(s, e["reduccion_km"], e["factor_costo_desarrollo"]))
                   for e in s["sensibilidad"]["escenarios"]]
     base = next(r for n, _, _, r in resultados if n == "Base")
+    base["reduccion"] = next(red for n, red, _, _ in resultados if n == "Base")
+    filas_tornado = tornado(s, base)
     md = [f"<!-- Generado por scripts/reporte/costo_beneficio.py desde {FUENTE}. No editar a mano. -->", "",
           tabla_supuestos(s), tabla_base(base), tabla_flujo(base), tabla_escenarios(resultados),
           f"Punto de equilibrio: con la reducción de km del escenario base, el VPN llega a cero cuando el costo de desarrollo se "
@@ -168,6 +286,8 @@ def main():
         archivo.write("\n".join(md))
     os.makedirs(os.path.join(R, "img", "generadas"), exist_ok=True)
     grafica(resultados, os.path.join(R, "img", "generadas", "costo_beneficio.png"))
+    grafica_presupuesto(s)
+    grafica_tornado(filas_tornado, base)
 
     c, b = base["costos"], base["beneficios"]
     print("ESCENARIO HIPOTETICO (" + FUENTE + ")")
@@ -181,9 +301,12 @@ def main():
         print(f"{m:3d} | {pesos(base['neto'][m], 2)} | {pesos(base['acumulado'][m], 2)} | {pesos(base['acumulado_desc'][m], 2)}")
     for nombre, red, factor, r in resultados:
         print(f"{nombre}: reduccion km {red:.0%}, factor desarrollo x{factor:g}: VPN {pesos(r['vpn'], 2)}, B/C {r['bc']:.2f}, ROI {r['roi']:.1%}, "
-              f"recuperacion {meses_texto(r['pr'])}, descontada {meses_texto(r['prd'])}, viable={'si' if r['vpn'] > 0 else 'no'}")
+              f"recuperacion {meses_texto(r['pr'])}, descontada {meses_texto(r['prd'])}, TIR {tir_texto(r)}, viable={'si' if r['vpn'] > 0 else 'no'}")
+    print("Tornado (VPN base con cada supuesto al 80 % y al 120 %, de menor a mayor amplitud):")
+    for etiqueta, bajo, alto in filas_tornado:
+        print(f"  {etiqueta}: {pesos(bajo, 2)} .. {pesos(alto, 2)} (amplitud {pesos(abs(alto - bajo), 2)})")
     print(f"Equilibrio: el VPN base es 0 con un costo de desarrollo x{equilibrio(base):.2f} = {pesos(equilibrio(base) * c['desarrollo'], 2)} MXN")
-    print("Escrito: docs/reporte/generado/costo_beneficio.md y docs/reporte/img/generadas/costo_beneficio.png")
+    print("Escrito: docs/reporte/generado/costo_beneficio.md y docs/reporte/img/generadas/{costo_beneficio,presupuesto_fases,tornado_vpn}.png")
 
 
 if __name__ == "__main__":

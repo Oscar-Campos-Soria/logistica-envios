@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc;
 namespace Logistica.Web.Api;
 
 /// <summary>
-/// Traduce las excepciones de dominio y de estructuras a ProblemDetails: 400 regla de negocio o argumento invalido,
-/// 404 clave no encontrada, 409 estructura vacia, desbordada, clave duplicada o camino inexistente. Agrega <c>tipo</c> (la excepcion) y
-/// <c>estructura</c> (la clase del proyecto que la lanzo) para que la interfaz los muestre.
+/// Traduce las excepciones de dominio y de estructuras a ProblemDetails: 400 argumento invalido (campo mal capturado),
+/// 404 clave no encontrada, 409 conflicto con el estado actual (regla de negocio o transicion de estado invalida,
+/// estructura vacia o desbordada, clave duplicada, camino inexistente). Agrega <c>tipo</c> (la excepcion),
+/// <c>estructura</c> (la clase del proyecto que la lanzo) y, en los 400, <c>campo</c> (el parametro invalido) para que la
+/// interfaz los muestre.
 /// </summary>
 public sealed class ManejadorExcepciones : IExceptionHandler
 {
@@ -30,7 +32,8 @@ public sealed class ManejadorExcepciones : IExceptionHandler
         BadHttpRequestException solicitud => solicitud.StatusCode,
         ClaveNoEncontradaException or ElementoNoEncontradoException => StatusCodes.Status404NotFound,
         EstructuraVaciaException or DesbordamientoException or ClaveDuplicadaException or CaminoInexistenteException => StatusCodes.Status409Conflict,
-        DominioException or ArgumentException => StatusCodes.Status400BadRequest,
+        DominioException => StatusCodes.Status409Conflict,
+        ArgumentException => StatusCodes.Status400BadRequest,
         _ => null,
     };
 
@@ -95,6 +98,10 @@ public sealed class ManejadorExcepciones : IExceptionHandler
         };
         problema.Extensions["tipo"] = exception.GetType().Name;
         problema.Extensions["estructura"] = Estructura(exception);
+        if (exception is ArgumentException { ParamName: { Length: > 0 } campo })
+        {
+            problema.Extensions["campo"] = campo; // la interfaz muestra el mensaje bajo ese campo
+        }
         return await _problemas.TryWriteAsync(new ProblemDetailsContext { HttpContext = httpContext, ProblemDetails = problema, Exception = exception })
             .ConfigureAwait(false);
     }

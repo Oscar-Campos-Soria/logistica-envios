@@ -1,0 +1,57 @@
+{
+  "_descripcion": "Registro de defectos REALES encontrados durante el desarrollo (sección 9). Cada defecto cita la prueba que lo reproduce y el commit que lo corrige; scripts/reporte/verificar_trazabilidad.py comprueba que ambos existen. fase_deteccion y fase_introduccion usan los identificadores de supuestos/cronograma.json; un commit vacío significa que la corrección forma parte del cierre (aún sin commit).",
+  "defectos": [
+    {
+      "id": "DEF-01",
+      "titulo": "Deshacer una cancelación no devolvía el pedido a la cola de verdad",
+      "descripcion": "Al cancelar un pedido de la cola, el montículo lo descarta por eliminación perezosa; al deshacer la cancelación el pedido quedaba marcado EnColaDespacho pero ya no estaba en el montículo, así que nunca se despachaba.",
+      "fase_introduccion": "F3",
+      "fase_deteccion": "F5",
+      "severidad": "Alta",
+      "pruebas": ["CancelacionTests.DeshacerCancelacion_PedidoYaDescartadoDelMonticulo_VuelveALaColaDeVerdad", "CancelacionTests.DeshacerCancelacion_AntesDeQueSeDescarte_ConservaSuLugarSinDuplicarse"],
+      "commit": "ff15476"
+    },
+    {
+      "id": "DEF-02",
+      "titulo": "Los pedidos despachados a mano nunca se cargaban en un vehículo",
+      "descripcion": "DespacharSiguiente dejaba el pedido Despachado sin vehículo y AsignarPendientes solo consumía la cola de prioridad: el pedido quedaba fuera de toda estructura.",
+      "fase_introduccion": "F5",
+      "fase_deteccion": "F6",
+      "severidad": "Alta",
+      "pruebas": ["PendientesDeCargaTests.AsignarPendientes_DespachadosAMano_SeAsignanPrimero", "PendientesDeCargaTests.Despachar_DejaElPedidoEnPendientesDeCarga_YDeshacerLoRetira"],
+      "commit": "02ab79d"
+    },
+    {
+      "id": "DEF-03",
+      "titulo": "La asignación best-fit aceptaba un vehículo en ruta",
+      "descripcion": "Con el ciclo de reparto, un vehículo EnRuta seguía siendo candidato del best-fit; la operación fallaba después de sacar el pedido del despacho.",
+      "fase_introduccion": "F5",
+      "fase_deteccion": "F7",
+      "severidad": "Alta",
+      "pruebas": ["AsignacionCargaTests.BestFit_VehiculoEnRuta_SeIgnoraAunqueSeaElMasAjustado", "AsignacionCargaTests.OperacionAsignar_VehiculoEnRuta_LanzaSinTocarElDespacho"],
+      "commit": "ad7a8ed"
+    },
+    {
+      "id": "DEF-04",
+      "titulo": "Método de 42 líneas en ServicioAsignacionCarga.AsignarPendientes",
+      "descripcion": "La regla de calidad exige métodos de 40 líneas o menos; el método creció al agregar el rechazo por peso y la entrega anterior reportó 0 métodos largos por error.",
+      "fase_introduccion": "W",
+      "fase_deteccion": "F7",
+      "severidad": "Baja",
+      "pruebas": ["AsignacionCargaTests.Propiedad_200PedidosAleatorios_InvariantesDeLaAsignacion"],
+      "verificacion": "python3 scripts/metricas_codigo.py --sin-detalle (0 métodos de más de 40 líneas)",
+      "commit": ""
+    },
+    {
+      "id": "DEF-05",
+      "titulo": "Tabla de cobertura del README desactualizada",
+      "descripcion": "El README mostraba 96.4 % de líneas y 93.9 % de ramas sin el proyecto Logistica.Web; la medición vigente es 96.8 % y 92.9 % con los seis proyectos.",
+      "fase_introduccion": "W",
+      "fase_deteccion": "F7",
+      "severidad": "Media",
+      "pruebas": [],
+      "verificacion": "python3 scripts/verificar_readme.py y docs/reporte/fuentes/cobertura.txt",
+      "commit": ""
+    }
+  ]
+}

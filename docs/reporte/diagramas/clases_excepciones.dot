@@ -1,6 +1,6 @@
-digraph "Excepciones de estructuras y de dominio" {
+digraph "Excepciones de estructuras" {
   rankdir=RL;
-  graph [fontname="Liberation Sans", fontsize=13, labelloc=t, nodesep=0.3, ranksep=0.55, label="Excepciones de estructuras y de dominio"];
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
   node [shape=record, fontname="Liberation Sans", fontsize=9];
   edge [fontname="Liberation Sans", fontsize=8];
   "EstructuraDatosException" [label="«abstract»\nEstructuraDatosException||"];
@@ -11,9 +11,6 @@ digraph "Excepciones de estructuras y de dominio" {
   "ElementoNoEncontradoException" [label="ElementoNoEncontradoException|+ const MensajePorDefecto : string\l|"];
   "CaminoInexistenteException" [label="CaminoInexistenteException|+ const MensajePorDefecto : string\l|"];
   "InvarianteVioladaException" [label="InvarianteVioladaException|+ const MensajePorDefecto : string\l|"];
-  "DominioException" [label="«abstract»\nDominioException||"];
-  "ReglaDeNegocioException" [label="ReglaDeNegocioException||"];
-  "TransicionEstadoInvalidaException" [label="TransicionEstadoInvalidaException|+ Folio : long\l+ Desde : EstadoPedido\l+ Hacia : EstadoPedido\l|"];
   "EstructuraVaciaException" -> "EstructuraDatosException" [arrowhead=empty];
   "DesbordamientoException" -> "EstructuraDatosException" [arrowhead=empty];
   "ClaveDuplicadaException" -> "EstructuraDatosException" [arrowhead=empty];
@@ -21,6 +18,4 @@ digraph "Excepciones de estructuras y de dominio" {
   "ElementoNoEncontradoException" -> "EstructuraDatosException" [arrowhead=empty];
   "CaminoInexistenteException" -> "EstructuraDatosException" [arrowhead=empty];
   "InvarianteVioladaException" -> "EstructuraDatosException" [arrowhead=empty];
-  "ReglaDeNegocioException" -> "DominioException" [arrowhead=empty];
-  "TransicionEstadoInvalidaException" -> "DominioException" [arrowhead=empty];
 }

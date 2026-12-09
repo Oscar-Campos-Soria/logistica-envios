@@ -16,8 +16,22 @@ Mes | neto | acumulado | acumulado descontado
  10 | 4,434.87 | 37,348.67 | 35,119.39
  11 | 4,434.87 | 41,783.53 | 39,116.67
  12 | 4,434.87 | 46,218.40 | 43,076.37
-Pesimista: reduccion km 3%, factor desarrollo x2: VPN 20,732.80, B/C 2.33, ROI 144.7%, recuperacion 4.4 meses, descontada 4.5 meses, viable=si
-Base: reduccion km 8%, factor desarrollo x1: VPN 43,076.37, B/C 5.54, ROI 479.4%, recuperacion 1.6 meses, descontada 1.6 meses, viable=si
-Optimista: reduccion km 12%, factor desarrollo x0.8: VPN 57,255.22, B/C 7.94, ROI 728.0%, recuperacion 1.0 meses, descontada 1.0 meses, viable=si
+Pesimista: reduccion km 3%, factor desarrollo x2: VPN 20,732.80, B/C 2.33, ROI 144.7%, recuperacion 4.4 meses, descontada 4.5 meses, TIR 20.3% mensual (822% anual), viable=si
+Base: reduccion km 8%, factor desarrollo x1: VPN 43,076.37, B/C 5.54, ROI 479.4%, recuperacion 1.6 meses, descontada 1.6 meses, TIR 63.2% mensual (35,539% anual), viable=si
+Optimista: reduccion km 12%, factor desarrollo x0.8: VPN 57,255.22, B/C 7.94, ROI 728.0%, recuperacion 1.0 meses, descontada 1.0 meses, TIR 96.7% mensual (336,133% anual), viable=si
+Tornado (VPN base con cada supuesto al 80 % y al 120 %, de menor a mayor amplitud):
+  tasa de descuento: 43,658.08 .. 42,515.32 (amplitud 1,142.77)
+  minutos ahorrados en despacho: 41,706.33 .. 44,446.41 (amplitud 2,740.07)
+  costo hora del despachador: 41,706.33 .. 44,446.41 (amplitud 2,740.07)
+  tarifa por hora de desarrollo: 44,805.19 .. 41,347.54 (amplitud 3,457.65)
+  envíos por día: 39,113.05 .. 47,039.69 (amplitud 7,926.64)
+  tasa de entregas fallidas: 39,113.05 .. 47,039.69 (amplitud 7,926.64)
+  reducción de fallidas: 39,113.05 .. 47,039.69 (amplitud 7,926.64)
+  costo por reentrega: 39,113.05 .. 47,039.69 (amplitud 7,926.64)
+  precio del litro: 37,897.63 .. 48,255.11 (amplitud 10,357.48)
+  vehículos de la flota: 37,897.63 .. 48,255.11 (amplitud 10,357.48)
+  km por día por vehículo: 37,897.63 .. 48,255.11 (amplitud 10,357.48)
+  reducción de km por rutas mínimas: 37,897.63 .. 48,255.11 (amplitud 10,357.48)
+  rendimiento (km/L): 49,549.79 .. 38,760.75 (amplitud 10,789.04)
 Equilibrio: el VPN base es 0 con un costo de desarrollo x7.99 = 49,236.37 MXN
-Escrito: docs/reporte/generado/costo_beneficio.md y docs/reporte/img/generadas/costo_beneficio.png
+Escrito: docs/reporte/generado/costo_beneficio.md y docs/reporte/img/generadas/{costo_beneficio,presupuesto_fases,tornado_vpn}.png

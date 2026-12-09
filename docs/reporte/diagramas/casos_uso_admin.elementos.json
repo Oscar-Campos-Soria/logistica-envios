@@ -1,0 +1,26 @@
+{
+ "metodos": [
+  "ServicioClientes.Agregar",
+  "ServicioClientes.Actualizar",
+  "ServicioClientes.Eliminar",
+  "ServicioFlota.Agregar",
+  "ServicioFlota.Eliminar",
+  "ServicioAuditoria.Deshacer",
+  "ServicioAuditoria.Rehacer",
+  "ServicioAuditoria.Bitacora",
+  "GuionDemostracion.Ejecutar"
+ ],
+ "endpoints": [
+  "GET /api/clientes",
+  "POST /api/clientes",
+  "PUT /api/clientes/{id:int}",
+  "DELETE /api/clientes/{id:int}",
+  "POST /api/flota/vehiculos",
+  "DELETE /api/flota/vehiculos/{placa}",
+  "POST /api/auditoria/deshacer",
+  "POST /api/auditoria/rehacer",
+  "GET /api/auditoria",
+  "GET /api/dashboard",
+  "POST /api/sesion/reiniciar"
+ ]
+}

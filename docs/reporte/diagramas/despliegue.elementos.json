@@ -1,0 +1,11 @@
+{
+ "clases": [
+  "SesionDemo"
+ ],
+ "textos": [
+  [
+   "src/Logistica.Web/Program.cs",
+   "http://localhost:5080"
+  ]
+ ]
+}

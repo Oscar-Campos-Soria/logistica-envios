@@ -18,6 +18,11 @@ public static class Formato
     public static string Microsegundos(long inicio, long fin) =>
         Stopwatch.GetElapsedTime(inicio, fin).TotalMicroseconds.ToString("0.0", CultureInfo.InvariantCulture) + " us";
 
+    /// <summary>Microsegundos ya medidos, con el mismo formato que <see cref="Microsegundos(long, long)"/>.</summary>
+    /// <param name="microsegundos">Microsegundos.</param>
+    /// <returns>Texto como "12.3 us".</returns>
+    public static string Microsegundos(double microsegundos) => microsegundos.ToString("0.0", CultureInfo.InvariantCulture) + " us";
+
     /// <summary>Milisegundos transcurridos entre dos marcas de <see cref="Stopwatch.GetTimestamp"/>.</summary>
     /// <param name="inicio">Marca inicial.</param>
     /// <param name="fin">Marca final.</param>

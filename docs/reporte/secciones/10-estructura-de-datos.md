@@ -119,8 +119,8 @@ nunca se libera: es una fuga lógica de memoria. Por eso:
 
 | Configuración | Crecimiento (ciclos 200 a 2,000) | Retenido por diseño | Residual | Residual por ciclo | Umbral |
 |-------|--------:|----------:|-------:|-------:|----------:|
-| Debug | 1,573,488 B | 408,456 + 1,151,232 B | 13,800 B | 7.7 B | 122,400 B (68 B/ciclo) |
-| Release | 1,554,384 B | 408,504 + 1,151,232 B | −5,352 B | −3.0 B | 115,200 B (64 B/ciclo) |
+| Debug | 1,573,464 B | 408,504 + 1,151,232 B | 13,728 B | 7.6 B | 115,200 B (64 B/ciclo) |
+| Release | 1,553,216 B | 408,504 + 1,151,232 B | −6,520 B | −3.6 B | 115,200 B (64 B/ciclo) |
 
 : Prueba de estabilidad de memoria en 2,000 ciclos de vida de pedidos. {#tbl:estabilidad}
 
@@ -379,7 +379,7 @@ improbable con datos naturales. McIlroy (1999) describió un comparador adversar
 comparación sobre la marcha, de modo que el pivote elegido siempre quede junto a un extremo. La prueba
 `Ordenar_EntradaAdversaria_PeorCasoCuadraticoPeroPilaLogaritmica` lo implementa. Con n = 5,000, QuickSort hizo
 6,267,395 comparaciones, es decir, 102.0·n·log₂ n y prácticamente n²/4 = 6,250,000: el comportamiento cuadrático queda
-demostrado<!-- fuente: docs/reporte/fuentes/salidas_pruebas_debug.txt -->. Aun en ese caso la profundidad de recursión
+demostrado<!-- fuente: docs/reporte/fuentes/salidas_pruebas_debug.txt -->. Aún en ese caso la profundidad de recursión
 fue de 2, porque la recursión sobre la zona menor protege la pila de llamadas aunque no pueda proteger el número de
 comparaciones.
 
@@ -607,7 +607,7 @@ pedidos P6 y P7 ocupan las casillas 0 y 1 que liberaron P1 y P2. Un sexto pedido
 
 ## Verificación de las estructuras
 
-La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 1063 pruebas, todas
+La batería de pruebas automatizadas (xUnit, `tests/Logistica.Tests/`) tiene 1087 pruebas, todas
 correctas<!-- fuente: docs/reporte/fuentes/pruebas.txt -->. Cada estructura tiene pruebas de casos de borde: estructura
 vacía, un elemento, duplicados, límites de capacidad y redimensionamiento, y entradas inválidas. La nomenclatura sigue
 el formato `Metodo_Escenario_ResultadoEsperado`. La @tbl:cobertura muestra la cobertura medida con coverlet.

@@ -1,19 +1,21 @@
 digraph "Estados del pedido" {
   rankdir=TB;
-  node [shape=box, style=rounded, fontname="Liberation Sans"];
+  graph [nodesep=0.25, ranksep=0.35];
+  node [shape=box, style="rounded,filled", fillcolor="#D6E8F5", color="#0072B2", fontname="Liberation Sans", fontsize=10];
   edge [fontname="Liberation Sans", fontsize=9];
-  inicio [shape=point];
-  inicio -> "Registrado" [label="recibir"];
-  "Registrado" -> "EnColaDespacho" [label="procesar recepcion"];
-  "Registrado" -> "Cancelado" [label="cancelar"];
-  "EnColaDespacho" -> "Despachado" [label="despachar"];
-  "EnColaDespacho" -> "Cancelado" [label="cancelar"];
-  "Despachado" -> "EnColaDespacho" [label="devolver a la cola"];
-  "Despachado" -> "AsignadoAVehiculo" [label="asignar (best-fit)"];
-  "AsignadoAVehiculo" -> "Despachado" [label="descargar"];
-  "AsignadoAVehiculo" -> "EnRuta" [label="iniciar ruta"];
-  "EnRuta" -> "Despachado" [label="entrega fallida"];
-  "EnRuta" -> "Entregado" [label="confirmar entrega"];
-  "Entregado" [shape=doublecircle];
-  "Cancelado" [shape=doublecircle];
+  inicio [shape=point, width=0.16, color=black];
+  fin [shape=point, width=0.16, peripheries=2, color=black];
+  inicio -> "Registrado" [label="registrar pedido"];
+  "Registrado" -> "EnColaDespacho" [label="procesar recepción\n[frente del buffer]"];
+  "Registrado" -> "Cancelado" [label="cancelar\n[sin despachar]"];
+  "EnColaDespacho" -> "Despachado" [label="despachar\n[raíz del montículo]"];
+  "EnColaDespacho" -> "Cancelado" [label="cancelar\n[sin despachar]"];
+  "Despachado" -> "EnColaDespacho" [label="deshacer despacho\n[pendiente de carga]"];
+  "Despachado" -> "AsignadoAVehiculo" [label="asignar best-fit\n[cabe en un vehículo]"];
+  "AsignadoAVehiculo" -> "Despachado" [label="deshacer asignación\n[a bordo]"];
+  "AsignadoAVehiculo" -> "EnRuta" [label="iniciar ruta\n[vehículo con carga]"];
+  "EnRuta" -> "Despachado" [label="entrega fallida\n[con motivo]"];
+  "EnRuta" -> "Entregado" [label="confirmar entrega\n[a bordo]"];
+  "Entregado" -> fin;
+  "Cancelado" -> fin;
 }

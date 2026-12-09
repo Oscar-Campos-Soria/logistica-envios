@@ -28,7 +28,7 @@ async function solicitar(metodo, ruta, cuerpo) {
     throw new ErrorApi(datos || { status: respuesta.status, title: `HTTP ${respuesta.status}` });
   }
 
-  return datos;
+  return respuesta.status === 204 ? true : datos; // 204 (baja sin cuerpo): exito
 }
 
 export const api = {
@@ -52,4 +52,18 @@ export const api = {
   finalizarRuta: (placa) => solicitar('POST', `/api/flota/${encodeURIComponent(placa)}/finalizar-ruta`),
   entregar: (folio) => solicitar('POST', `/api/reparto/entregar/${encodeURIComponent(folio)}`),
   entregaFallida: (folio, motivo) => solicitar('POST', `/api/reparto/fallida/${encodeURIComponent(folio)}`, { motivo }),
+  clientes: () => solicitar('GET', '/api/clientes'),
+  crearCliente: (nombre, domicilio) => solicitar('POST', '/api/clientes', { nombre, domicilio }),
+  actualizarCliente: (id, nombre, domicilio) => solicitar('PUT', `/api/clientes/${encodeURIComponent(id)}`, { nombre, domicilio }),
+  eliminarCliente: (id) => solicitar('DELETE', `/api/clientes/${encodeURIComponent(id)}`),
+  pedidos: (filtros = {}) => {
+    const q = new URLSearchParams(Object.entries(filtros).filter(([, v]) => v));
+    return solicitar('GET', `/api/pedidos${q.toString() ? `?${q}` : ''}`);
+  },
+  pedido: (folio) => solicitar('GET', `/api/pedidos/${encodeURIComponent(folio)}`),
+  crearPedido: (clienteId, paquetes) => solicitar('POST', '/api/pedidos', { clienteId, paquetes }),
+  cancelarPedido: (folio) => solicitar('POST', `/api/pedidos/${encodeURIComponent(folio)}/cancelar`),
+  guia: (guia) => solicitar('GET', `/api/guias/${encodeURIComponent(guia)}`),
+  agregarVehiculo: (placa, capacidadKg, base) => solicitar('POST', '/api/flota/vehiculos', { placa, capacidadKg, base }),
+  eliminarVehiculo: (placa) => solicitar('DELETE', `/api/flota/vehiculos/${encodeURIComponent(placa)}`),
 };

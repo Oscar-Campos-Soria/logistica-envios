@@ -1,0 +1,17 @@
+digraph "Servicios: flota y asignacion de carga" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "ServicioFlota" [label="{ServicioFlota|+ Contar : int\l- _porPlaca : TablaHash\<string, V…\l- _orden : ArregloDinamico\<Vehicu…\l- _red : RedLogistica\l… (+1 más)\l|+ Vehiculos() : Vehiculo[]\l+ Obtener(string) : Vehiculo\l+ IntentarObtener(string, Vehicul…\l+ Agregar(string, double, string)…\l… (+1 más)\l}"];
+  "ServicioAsignacionCarga" [label="{ServicioAsignacionCarga|+ CapacidadMaximaFlotaKg : double\l- _despacho : ServicioDespacho\l- _auditoria : ServicioAuditoria\l- _flota : ServicioFlota\l… (+1 más)\l|+ Flota() : Vehiculo[]\l+ AsignarPendientes() : Resultado…\l}"];
+  "ResultadoAsignacion" [label="{ResultadoAsignacion|+ Asignaciones : AsignacionPedido…\l+ Rechazados : PedidoRechazado[]\l+ Motivo : MotivoDetencion\l+ FolioDetenido : long?\l… (+3 más)\l|}"];
+  "AsignacionPedido" [label="{«record struct»\nAsignacionPedido|+ Folio : long\l+ Placa : string\l+ PesoKg : double\l+ Origen : OrigenAsignacion\l|}"];
+  "OperacionAsignarAVehiculo" [label="{OperacionAsignarAVehiculo|+ Pedido : Pedido\l+ Vehiculo : Vehiculo\l+ Origen : OrigenAsignacion\l+ Descripcion : string\l… (+4 más)\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "IOperacionRevertible" [label="{«interface»\nIOperacionRevertible|+ Descripcion : string\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "ServicioAsignacionCarga" -> "ServicioFlota" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_flota"];
+  "ServicioAsignacionCarga" -> "ResultadoAsignacion" [style=dashed, arrowhead=vee, label="«usa»"];
+  "ServicioAsignacionCarga" -> "IOperacionRevertible" [style=dashed, arrowhead=vee, label="«usa»"];
+  "ResultadoAsignacion" -> "AsignacionPedido" [dir=both, arrowtail=diamond, arrowhead=vee, label="_asignaciones", headlabel="*"];
+  "OperacionAsignarAVehiculo" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+}

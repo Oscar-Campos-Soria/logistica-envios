@@ -1,0 +1,32 @@
+digraph "PERT" {
+  rankdir=LR;
+  graph [fontname="Liberation Sans", fontsize=10, nodesep=0.35, ranksep=0.45, pad=0.1, nodesep=0.2, ranksep=0.28];
+  node [fontname="Liberation Sans", fontsize=10, color="#000000", penwidth=1.1];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", arrowsize=0.7];
+
+  inicio [shape=circle, width=0.45, fixedsize=true, label="Inicio", fontsize=8, style=filled, fillcolor="#EBEBEB"];
+  fin [shape=circle, width=0.45, fixedsize=true, label="Fin", fontsize=8, style=filled, fillcolor="#EBEBEB"];
+  "F1" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#D55E00"><tr><td>0</td><td>6 h</td><td>6</td></tr><tr><td colspan="3" bgcolor="#F7D7C4"><b>F1</b><br/>Viabilidad y<br/>reglas técnicas</td></tr><tr><td>0</td><td>H = 0</td><td>6</td></tr></table>>];
+  "F2" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#D55E00"><tr><td>6</td><td>18 h</td><td>24</td></tr><tr><td colspan="3" bgcolor="#F7D7C4"><b>F2</b><br/>Arquitectura y<br/>TDAs</td></tr><tr><td>6</td><td>H = 0</td><td>24</td></tr></table>>];
+  "F3" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#D55E00"><tr><td>24</td><td>12 h</td><td>36</td></tr><tr><td colspan="3" bgcolor="#F7D7C4"><b>F3</b><br/>Despacho<br/>priorizado y<br/>auditoría</td></tr><tr><td>24</td><td>H = 0</td><td>36</td></tr></table>>];
+  "F4" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#0072B2"><tr><td>24</td><td>12 h</td><td>36</td></tr><tr><td colspan="3" bgcolor="#D6E8F5"><b>F4</b><br/>Catálogo e<br/>indexación</td></tr><tr><td>40</td><td>H = 16</td><td>52</td></tr></table>>];
+  "F5" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#D55E00"><tr><td>36</td><td>16 h</td><td>52</td></tr><tr><td colspan="3" bgcolor="#F7D7C4"><b>F5</b><br/>Red logística y<br/>ruteo</td></tr><tr><td>36</td><td>H = 0</td><td>52</td></tr></table>>];
+  "F6" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#0072B2"><tr><td>24</td><td>14 h</td><td>38</td></tr><tr><td colspan="3" bgcolor="#D6E8F5"><b>F6</b><br/>Ordenamiento<br/>masivo y<br/>benchmark</td></tr><tr><td>38</td><td>H = 14</td><td>52</td></tr></table>>];
+  "F7" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#D55E00"><tr><td>52</td><td>20 h</td><td>72</td></tr><tr><td colspan="3" bgcolor="#F7D7C4"><b>F7</b><br/>Pruebas,<br/>refactorización<br/>y cierre</td></tr><tr><td>52</td><td>H = 0</td><td>72</td></tr></table>>];
+  "W" [shape=none, margin=0, fontsize=8, label=<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" color="#0072B2"><tr><td>52</td><td>14 h</td><td>66</td></tr><tr><td colspan="3" bgcolor="#D6E8F5"><b>W</b><br/>Versión web<br/>(W1, W2)</td></tr><tr><td>58</td><td>H = 6</td><td>72</td></tr></table>>];
+  "inicio" -> "F1" [color="#D55E00", penwidth=2.0];
+  "F1" -> "F2" [color="#D55E00", penwidth=2.0];
+  "F2" -> "F3" [color="#D55E00", penwidth=2.0];
+  "F2" -> "F4" [color="#555555", penwidth=1.0];
+  "F2" -> "F5" [color="#D55E00", penwidth=2.0];
+  "F3" -> "F5" [color="#D55E00", penwidth=2.0];
+  "F2" -> "F6" [color="#555555", penwidth=1.0];
+  "F3" -> "F7" [color="#D55E00", penwidth=2.0];
+  "F4" -> "F7" [color="#555555", penwidth=1.0];
+  "F5" -> "F7" [color="#D55E00", penwidth=2.0];
+  "F6" -> "F7" [color="#555555", penwidth=1.0];
+  "F3" -> "W" [color="#555555", penwidth=1.0];
+  "F5" -> "W" [color="#555555", penwidth=1.0];
+  "F7" -> fin [color="#D55E00", penwidth=2.0];
+  "W" -> fin [color="#555555", penwidth=1.0];
+}

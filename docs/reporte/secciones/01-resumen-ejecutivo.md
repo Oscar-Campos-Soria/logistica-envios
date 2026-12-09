@@ -22,9 +22,9 @@ de Dijkstra calculan las rutas; QuickSort de tres vías, MergeSort y HeapSort or
 
 **Resultados principales.**
 
-- **Pruebas:** 1063 pruebas automatizadas, todas correctas, de ellas 31 de la versión web (integración HTTP,
+- **Pruebas:** 1087 pruebas automatizadas, todas correctas, de ellas 40 de la versión web (integración HTTP,
   concurrencia y archivos estáticos)<!-- fuente: docs/reporte/fuentes/pruebas.txt y resultados_pruebas.tsv -->.
-- **Cobertura:** 96.7 % de líneas y 93.3 % de ramas<!-- fuente: docs/reporte/fuentes/cobertura.txt -->.
+- **Cobertura:** 96.8 % de líneas y 92.9 % de ramas<!-- fuente: docs/reporte/fuentes/cobertura.txt -->.
 - **Ordenamiento:** con 100,000 paquetes aleatorios, QuickSort tardó 27.7 ms de CPU y la referencia `Array.Sort` de
   .NET 28.1 ms<!-- fuente: benchmark/resultados/resumen.md -->.
 - **Búsqueda:** con 100,000 guías, la tabla hash resolvió cada búsqueda en 219 ns contra 598,660 ns de la búsqueda
@@ -34,10 +34,10 @@ de Dijkstra calculan las rutas; QuickSort de tres vías, MergeSort y HeapSort or
 - **Dijkstra:** resolvió un grafo de 50,000 vértices y 200,000 aristas en 47.8 ms de CPU, con un ajuste
   c·(V+E)·log₂V de R² = 0.9904<!-- fuente: benchmark/resultados/resumen.md -->.
 - **Memoria:** tras 2,000 ciclos de vida de pedidos sobre el mismo contexto, la memoria no explicada por diseño fue de
-  7.7 B por ciclo en Debug y −3.0 B en Release, frente a umbrales de 68 y 64 B por
+  7.6 B por ciclo en Debug y −3.6 B en Release, frente a un umbral de 64 B por
   ciclo<!-- fuente: docs/reporte/fuentes/salidas_pruebas_debug.txt y salidas_pruebas_release.txt -->.
 
-- **Ingeniería de software:** 26 requerimientos funcionales y 12 no funcionales trazados a pruebas y endpoints reales,
+- **Ingeniería de software:** 31 requerimientos funcionales y 12 no funcionales trazados a pruebas y endpoints reales,
   13 riesgos cuantificados y, en un escenario económico hipotético, un VPN a 12 meses de 43,076.37
   MXN<!-- fuente: docs/reporte/datos/requerimientos.json, datos/riesgos.json y fuentes/costo_beneficio.txt -->.
 
@@ -46,6 +46,4 @@ esperada, lo que confirman tanto las pruebas como el análisis empírico. Las po
 se explican por la jerarquía de memoria caché y se documentan en la sección de resultados. La eficiencia del sistema
 depende de elegir la estructura correcta para cada operación: búsqueda exacta, orden, prioridad o caminos mínimos.
 
-**Trabajo individual.** La guía contempla equipos de dos integrantes; este proyecto se desarrolló de forma individual y el alumno asumió las responsabilidades de los roles A y B.
-
-Video demostrativo: {{video_url}}
+**Autoría.** Oscar Uriel Campos Soria, matrícula I22050324. La guía contempla equipos de dos integrantes; este proyecto se desarrolló de forma individual y el alumno asumió las responsabilidades de los roles A y B.

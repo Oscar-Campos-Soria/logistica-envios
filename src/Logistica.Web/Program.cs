@@ -22,6 +22,8 @@ app.MapearAuditoria();
 app.MapearRed();
 app.MapearFlota();
 app.MapearReparto();
+app.MapearClientes();
+app.MapearPedidos();
 app.Lifetime.ApplicationStarted.Register(() => Console.WriteLine($"Logistica web lista en {Direccion} (solo esta computadora). Ctrl+C para detener."));
 app.Run();
 

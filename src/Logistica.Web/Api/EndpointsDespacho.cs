@@ -54,7 +54,11 @@ public static class EndpointsDespacho
             ConvertidorDtos.Pedido(operacion.PedidoDespachado!), ConvertidorDtos.Trazas(grabacion.Operaciones()), ConvertidorDtos.Despacho(estado));
     }
 
-    private static ResultadoCancelarDto Cancelar(EstadoSesion estado, long folio)
+    /// <summary>Cancela un pedido por la auditoria (deshacible); lo reutiliza POST /api/pedidos/{folio}/cancelar.</summary>
+    /// <param name="estado">Sesion.</param>
+    /// <param name="folio">Folio.</param>
+    /// <returns>El pedido cancelado y el estado del despacho.</returns>
+    internal static ResultadoCancelarDto Cancelar(EstadoSesion estado, long folio)
     {
         estado.Sistema.Auditoria.Ejecutar(new OperacionCancelarPedido(estado.Sistema.Despacho, folio));
         return new ResultadoCancelarDto(ConvertidorDtos.Pedido(estado.Pedido(folio)), ConvertidorDtos.Despacho(estado));

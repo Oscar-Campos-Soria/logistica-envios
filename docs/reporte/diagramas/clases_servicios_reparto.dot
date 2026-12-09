@@ -1,0 +1,20 @@
+digraph "Servicios: reparto" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "ServicioReparto" [label="{ServicioReparto|+ CantidadEntregados : int\l+ CantidadEntregasFallidas : int\l- _flota : ServicioFlota\l- _recorridos : TablaHash\<string,…\l… (+1 más)\l|+ IniciarRuta(string) : Recorrido…\l+ ConfirmarEntrega(long) : Pedido\l+ RegistrarEntregaFallida(long, s…\l+ FinalizarRuta(string) : void\l… (+3 más)\l}"];
+  "IOperacionRevertible" [label="{«interface»\nIOperacionRevertible|+ Descripcion : string\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionIniciarRuta" [label="{OperacionIniciarRuta|+ Recorrido : RecorridoVehiculo\l+ Descripcion : string\l- _reparto : ServicioReparto\l- _vehiculo : Vehiculo\l… (+1 más)\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionConfirmarEntrega" [label="{OperacionConfirmarEntrega|+ Pedido : Pedido\l+ Descripcion : string\l- _reparto : ServicioReparto\l- _folio : long\l… (+1 más)\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionEntregaFallida" [label="{OperacionEntregaFallida|+ Pedido : Pedido\l+ Descripcion : string\l- _reparto : ServicioReparto\l- _folio : long\l… (+2 más)\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionFinalizarRuta" [label="{OperacionFinalizarRuta|+ Descripcion : string\l- _reparto : ServicioReparto\l- _vehiculo : Vehiculo\l- _recorrido : RecorridoVehiculo\l|+ Ejecutar() : void\l+ Revertir() : void\l}"];
+  "OperacionIniciarRuta" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionIniciarRuta" -> "ServicioReparto" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reparto"];
+  "OperacionConfirmarEntrega" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionConfirmarEntrega" -> "ServicioReparto" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reparto"];
+  "OperacionEntregaFallida" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionEntregaFallida" -> "ServicioReparto" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reparto"];
+  "OperacionFinalizarRuta" -> "IOperacionRevertible" [style=dashed, arrowhead=empty];
+  "OperacionFinalizarRuta" -> "ServicioReparto" [dir=both, arrowtail=odiamond, arrowhead=vee, label="_reparto"];
+}

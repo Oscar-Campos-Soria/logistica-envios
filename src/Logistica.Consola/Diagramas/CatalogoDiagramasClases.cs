@@ -6,77 +6,102 @@ using Logistica.Servicios.Despacho;
 namespace Logistica.Consola.Diagramas;
 
 /// <summary>
-/// Diagramas de clases por capa que se exportan con <c>--exportar-diagramas</c>. Los tipos de cada diagrama se eligen
-/// por nombre (si uno se renombra, la exportacion falla) y todo su contenido se lee por reflexion. Estructuras y
-/// Servicios se dividen en dos diagramas cada uno para que se puedan leer.
+/// Diagramas de clases por paquete que se exportan con <c>--exportar-diagramas</c>. Los tipos de cada diagrama se eligen
+/// por nombre (si uno se renombra, la exportacion falla) y todo su contenido se lee por reflexion. Cada paquete se divide
+/// en grupos de pocas clases para que el diagrama quepa al ancho de una pagina carta con letra legible.
 /// </summary>
 public static class CatalogoDiagramasClases
 {
-    /// <summary>Archivos que se generan, en orden.</summary>
-    public static readonly string[] Archivos =
+    private static readonly Grupo[] Grupos =
     {
-        "clases_estructuras_lineales.dot", "clases_estructuras_no_lineales.dot", "clases_excepciones.dot", "clases_dominio.dot",
-        "clases_servicios_despacho.dot", "clases_servicios_flota.dot", "clases_web.dot", "clases_web_dtos.dot",
+        new("clases_estructuras_lineales.dot", "Estructuras: colas", Capa.Estructuras, true,
+            "ICola", "ColaCircular", "ColaEnlazada", "IColaPrioridad", "ColaPrioridad"),
+        new("clases_estructuras_pila_listas.dot", "Estructuras: pila, arreglo dinamico y lista doble", Capa.Estructuras, true,
+            "IPila", "Pila", "ArregloDinamico", "ListaEnlazada", "NodoLista"),
+        new("clases_estructuras_no_lineales.dot", "Estructuras: tabla hash", Capa.Estructuras, true,
+            "IDiccionario", "TablaHash", "NodoHash", "IFuncionDispersion", "DispersionFnv1a"),
+        new("clases_estructuras_arboles.dot", "Estructuras: arboles de busqueda", Capa.Estructuras, true,
+            "IDiccionario", "ArbolAvl", "NodoAvl", "ArbolBinarioBusqueda", "NodoAbb"),
+        new("clases_estructuras_grafo.dot", "Estructuras: grafo ponderado", Capa.Estructuras, false,
+            "IGrafoLectura", "IGrafo", "GrafoPonderado", "AristaPonderada"),
+        new("clases_estructuras_dijkstra.dot", "Estructuras: Dijkstra", Capa.Estructuras, false,
+            "IGrafoLectura", "Dijkstra", "ResultadoDijkstra"),
+        new("clases_excepciones.dot", "Excepciones de estructuras", Capa.Excepciones, true),
+        new("clases_excepciones_dominio.dot", "Excepciones de dominio", Capa.Dominio, true,
+            "DominioException", "ReglaDeNegocioException", "TransicionEstadoInvalidaException"),
+        new("clases_dominio.dot", "Dominio: pedidos", Capa.Dominio, false,
+            "Pedido", "Paquete", "Cliente", "ClavePrioridadDespacho", "Prioridad", "EstadoPedido", "TransicionesPedido"),
+        new("clases_dominio_red.dot", "Dominio: red y flota", Capa.Dominio, false,
+            "Vehiculo", "EstadoVehiculo", "NodoDistribucion", "TipoNodo", "ConexionVial"),
+        new("clases_servicios_despacho.dot", "Servicios: recepcion y despacho", Capa.Servicios, false,
+            "IBufferRecepcion", "BufferRecepcionEstatico", "BufferRecepcionDinamico", "ServicioDespacho", "ServicioRegistroPedidos", "IReloj"),
+        new("clases_servicios_auditoria.dot", "Servicios: auditoria", Capa.Servicios, true,
+            "ServicioAuditoria", "IOperacionRevertible", "OperacionDespachar", "OperacionCancelarPedido", "OperacionCambiarEstado", "RegistroAuditoria"),
+        new("clases_servicios_flota.dot", "Servicios: ruteo", Capa.Servicios, false,
+            "RedLogistica", "ServicioRuteo", "RutaEntrega", "RecorridoVehiculo", "TramoEntrega"),
+        new("clases_servicios_carga.dot", "Servicios: flota y asignacion de carga", Capa.Servicios, false,
+            "ServicioFlota", "ServicioAsignacionCarga", "ResultadoAsignacion", "AsignacionPedido", "OperacionAsignarAVehiculo", "IOperacionRevertible"),
+        new("clases_servicios_reparto.dot", "Servicios: reparto", Capa.Servicios, false,
+            "ServicioReparto", "IOperacionRevertible", "OperacionIniciarRuta", "OperacionConfirmarEntrega", "OperacionEntregaFallida",
+            "OperacionFinalizarRuta"),
+        new("clases_servicios_catalogo.dot", "Servicios: clientes y catalogo", Capa.Servicios, false,
+            "ServicioClientes", "ServicioCatalogo", "ComparacionBusqueda", "MetricasCatalogo"),
+        new("clases_web.dot", "Capa web: sesion compartida", Capa.Web, true,
+            "EndpointsSesion", "ManejadorExcepciones", "SesionDemo", "EstadoSesion", "DisposicionRed", "PosicionNodo"),
+        new("clases_web_endpoints.dot", "Capa web: endpoints de despacho, auditoria y pedidos", Capa.Web, true,
+            "EndpointsDashboard", "EndpointsDespacho", "EndpointsAuditoria", "EndpointsPedidos", "SesionDemo"),
+        new("clases_web_endpoints_red.dot", "Capa web: endpoints de red, flota, reparto y clientes", Capa.Web, true,
+            "EndpointsRed", "EndpointsFlota", "EndpointsReparto", "EndpointsClientes", "SesionDemo"),
+        new("clases_web_dtos.dot", "Capa web: DTOs de despacho y flota", Capa.Web, false,
+            "DespachoDto", "BufferDto", "EntradaMonticuloDto", "TrazaMonticuloDto", "FlotaDto", "VehiculoFlotaDto", "PedidoDto"),
+        new("clases_web_dtos_red.dot", "Capa web: DTOs de red y rutas", Capa.Web, false,
+            "RedDto", "NodoRedDto", "AristaRedDto", "ResultadoRutaDto", "PasoDijkstraDto", "EstadoDijkstraDto", "EntradaColaDto"),
     };
 
-    /// <summary>Genera todos los diagramas (incluido el de la capa web, que se carga desde su ensamblado compilado).</summary>
+    private static readonly string[] Excepciones =
+    {
+        "EstructuraDatosException", "EstructuraVaciaException", "DesbordamientoException", "ClaveDuplicadaException", "ClaveNoEncontradaException",
+        "ElementoNoEncontradoException", "CaminoInexistenteException", "InvarianteVioladaException",
+    };
+
+    /// <summary>Capa de la que se leen los tipos de un diagrama.</summary>
+    private enum Capa
+    {
+        Estructuras,
+        Excepciones,
+        Dominio,
+        Servicios,
+        Web,
+    }
+
+    /// <summary>Archivos que se generan, en orden.</summary>
+    public static string[] Archivos => Array.ConvertAll(Grupos, g => g.Archivo);
+
+    /// <summary>Genera todos los diagramas (incluidos los de la capa web, que se cargan desde su ensamblado compilado).</summary>
     /// <returns>Pares archivo y contenido DOT, en el orden de <see cref="Archivos"/>.</returns>
     /// <exception cref="FileNotFoundException">Si no se encuentra Logistica.Web.dll compilado.</exception>
     public static (string Archivo, string Contenido)[] Generar()
     {
-        Assembly estructuras = typeof(ArregloDinamico<>).Assembly;
-        Assembly dominio = typeof(Pedido).Assembly;
-        Assembly servicios = typeof(ServicioDespacho).Assembly;
-        string[] contenidos =
+        using var cargador = new CargadorEnsambladoWeb();
+        var pares = new (string Archivo, string Contenido)[Grupos.Length];
+        for (int i = 0; i < Grupos.Length; i++)
         {
-            DiagramaClases.Generar("Estructuras: contratos y estructuras lineales", DiagramaClases.Tipos(
-                estructuras, "ICola", "IPila", "IColaPrioridad", "ArregloDinamico", "ListaEnlazada", "NodoLista", "Pila", "ColaCircular", "ColaEnlazada", "ColaPrioridad")),
-            DiagramaClases.Generar("Estructuras: tabla hash, arboles y grafo", DiagramaClases.Tipos(
-                estructuras, "IDiccionario", "TablaHash", "NodoHash", "IFuncionDispersion", "DispersionFnv1a", "ArbolAvl", "NodoAvl", "ArbolBinarioBusqueda",
-                "NodoAbb", "IGrafoLectura", "IGrafo", "GrafoPonderado", "AristaPonderada", "Dijkstra", "ResultadoDijkstra")),
-            DiagramaClases.Generar("Excepciones de estructuras y de dominio", Unir(
-                DiagramaClases.Tipos(estructuras, "EstructuraDatosException", "EstructuraVaciaException", "DesbordamientoException", "ClaveDuplicadaException",
-                    "ClaveNoEncontradaException", "ElementoNoEncontradoException", "CaminoInexistenteException", "InvarianteVioladaException"),
-                DiagramaClases.Tipos(dominio, "DominioException", "ReglaDeNegocioException", "TransicionEstadoInvalidaException")), horizontal: true),
-            DiagramaClases.Generar("Dominio", DiagramaClases.Tipos(
-                dominio, "Pedido", "Paquete", "Cliente", "Vehiculo", "NodoDistribucion", "ConexionVial", "ClavePrioridadDespacho", "TransicionesPedido",
-                "EstadoPedido", "EstadoVehiculo", "Prioridad", "TipoNodo")),
-            DiagramaClases.Generar("Servicios: recepcion, despacho y auditoria", DiagramaClases.Tipos(
-                servicios, "IBufferRecepcion", "BufferRecepcionEstatico", "BufferRecepcionDinamico", "ServicioDespacho", "ServicioRegistroPedidos",
-                "ServicioAuditoria", "IOperacionRevertible", "OperacionDespachar", "OperacionCancelarPedido", "OperacionCambiarEstado", "RegistroAuditoria", "IReloj")),
-            DiagramaClases.Generar("Servicios: ruteo, carga y reparto", DiagramaClases.Tipos(
-                servicios, "RedLogistica", "ServicioRuteo", "RutaEntrega", "RecorridoVehiculo", "TramoEntrega", "ServicioAsignacionCarga", "ResultadoAsignacion",
-                "AsignacionPedido", "OperacionAsignarAVehiculo", "ServicioReparto", "OperacionIniciarRuta", "OperacionConfirmarEntrega",
-                "OperacionEntregaFallida", "OperacionFinalizarRuta", "IOperacionRevertible")),
-        };
-        (string web, string dtos) = Web();
-        contenidos = Unir(contenidos, new[] { web, dtos });
-        var pares = new (string Archivo, string Contenido)[Archivos.Length];
-        for (int i = 0; i < pares.Length; i++)
-        {
-            pares[i] = (Archivos[i], contenidos[i]);
+            Grupo g = Grupos[i];
+            pares[i] = (g.Archivo, DiagramaClases.Generar(g.Titulo, Tipos(g, cargador.Ensamblado), g.Horizontal));
         }
 
         return pares;
     }
 
-    private static (string Web, string Dtos) Web()
+    private static Type[] Tipos(Grupo grupo, Assembly web) => grupo.Capa switch
     {
-        using var cargador = new CargadorEnsambladoWeb();
-        string web = DiagramaClases.Generar("Capa web: endpoints, sesion compartida y disposicion del mapa", DiagramaClases.Tipos(
-            cargador.Ensamblado, "EndpointsDashboard", "EndpointsDespacho", "EndpointsAuditoria", "EndpointsRed", "EndpointsFlota", "EndpointsReparto",
-            "EndpointsSesion", "ManejadorExcepciones", "SesionDemo", "EstadoSesion", "DisposicionRed", "PosicionNodo"), horizontal: true);
-        string dtos = DiagramaClases.Generar("Capa web: DTOs principales (solo arreglos, sin estructuras propias)", DiagramaClases.Tipos(
-            cargador.Ensamblado, "DespachoDto", "BufferDto", "EntradaMonticuloDto", "TrazaMonticuloDto", "RedDto", "NodoRedDto", "AristaRedDto",
-            "ResultadoRutaDto", "PasoDijkstraDto", "EstadoDijkstraDto", "EntradaColaDto", "FlotaDto", "VehiculoFlotaDto", "PedidoDto"));
-        return (web, dtos);
-    }
+        Capa.Estructuras => DiagramaClases.Tipos(typeof(ArregloDinamico<>).Assembly, grupo.Nombres),
+        Capa.Dominio => DiagramaClases.Tipos(typeof(Pedido).Assembly, grupo.Nombres),
+        Capa.Servicios => DiagramaClases.Tipos(typeof(ServicioDespacho).Assembly, grupo.Nombres),
+        Capa.Web => DiagramaClases.Tipos(web, grupo.Nombres),
+        _ => DiagramaClases.Tipos(typeof(ArregloDinamico<>).Assembly, Excepciones),
+    };
 
-    private static T[] Unir<T>(T[] a, T[] b)
-    {
-        var todos = new T[a.Length + b.Length];
-        a.CopyTo(todos, 0);
-        b.CopyTo(todos, a.Length);
-        return todos;
-    }
+    /// <summary>Un diagrama: archivo, titulo (nombre interno del grafo), capa, orientacion y tipos.</summary>
+    private sealed record Grupo(string Archivo, string Titulo, Capa Capa, bool Horizontal, params string[] Nombres);
 }

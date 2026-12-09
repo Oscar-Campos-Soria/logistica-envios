@@ -1,0 +1,11 @@
+digraph "Excepciones de dominio" {
+  rankdir=RL;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "DominioException" [label="«abstract»\nDominioException||"];
+  "ReglaDeNegocioException" [label="ReglaDeNegocioException||"];
+  "TransicionEstadoInvalidaException" [label="TransicionEstadoInvalidaException|+ Folio : long\l+ Desde : EstadoPedido\l+ Hacia : EstadoPedido\l|"];
+  "ReglaDeNegocioException" -> "DominioException" [arrowhead=empty];
+  "TransicionEstadoInvalidaException" -> "DominioException" [arrowhead=empty];
+}

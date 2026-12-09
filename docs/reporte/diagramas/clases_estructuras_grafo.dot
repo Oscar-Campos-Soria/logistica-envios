@@ -1,0 +1,13 @@
+digraph "Estructuras: grafo ponderado" {
+  rankdir=BT;
+  graph [fontname="Liberation Sans", nodesep=0.15, ranksep=0.4, pad=0.05];
+  node [shape=record, fontname="Liberation Sans", fontsize=9];
+  edge [fontname="Liberation Sans", fontsize=8];
+  "IGrafoLectura" [label="{«interface»\nIGrafoLectura\<T\>|+ CantidadVertices : int\l+ CantidadAristas : int\l|+ ContieneVertice(T) : bool\l+ ExisteArista(T, T) : bool\l+ ObtenerPeso(T, T) : double\l+ Vecinos(T) : T[]\l… (+1 más)\l}"];
+  "IGrafo" [label="{«interface»\nIGrafo\<T\>||+ AgregarVertice(T) : void\l+ AgregarArista(T, T, double) : v…\l+ AgregarAristaBidireccional(T, T…\l+ EliminarArista(T, T) : bool\l}"];
+  "GrafoPonderado" [label="{GrafoPonderado\<T\>|+ CantidadVertices : int\l+ CantidadAristas : int\l- _vertices : ArregloDinamico\<T\>\l- _adyacencia : ArregloDinamico\<L…\l… (+2 más)\l|+ AgregarVertice(T) : void\l+ ContieneVertice(T) : bool\l+ AgregarArista(T, T, double) : v…\l+ AgregarAristaBidireccional(T, T…\l… (+6 más)\l}"];
+  "AristaPonderada" [label="{«record struct»\nAristaPonderada|+ Destino : int\l+ Peso : double\l|}"];
+  "IGrafo" -> "IGrafoLectura" [style=dashed, arrowhead=empty];
+  "GrafoPonderado" -> "IGrafo" [style=dashed, arrowhead=empty];
+  "GrafoPonderado" -> "AristaPonderada" [dir=both, arrowtail=diamond, arrowhead=vee, label="_adyacencia", headlabel="*"];
+}
